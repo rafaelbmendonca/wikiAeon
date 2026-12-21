@@ -1,0 +1,33 @@
+{
+  "tipos": [
+    { "nome": "Dagger", "hits": 6, "porHit": 9.2, "finisher": 10.1, "total": 56.1, "alcance": 6, "swing": 0.43, "mov": "8 (5 no finisher)" },
+    { "nome": "One-Handed Sword", "hits": 4, "porHit": 13.4, "finisher": 14.7, "total": 54.9, "alcance": 8, "swing": 0.57, "mov": "6 (4 no finisher)" },
+    { "nome": "Rapier", "hits": 4, "porHit": 12.2, "finisher": 13.4, "total": 50, "alcance": 8, "swing": 0.58, "mov": "7" },
+    { "nome": "Katana", "hits": 4, "porHit": 14.1, "finisher": 15.5, "total": 57.8, "alcance": 8, "swing": 0.55, "mov": "6 (4 no finisher)" },
+    { "nome": "Spear", "hits": 4, "porHit": 13.4, "finisher": 14.7, "total": 54.9, "alcance": 9, "swing": 0.59, "mov": "6 (4 no finisher)" },
+    { "nome": "Greatsword", "hits": 3, "porHit": 21.9, "finisher": 24.1, "total": 67.9, "alcance": 9, "swing": 0.83, "mov": "3 (2 no finisher)" },
+    { "nome": "Greathammer", "hits": 2, "porHit": 25, "finisher": 25, "total": 50, "alcance": 9, "swing": 0.83, "mov": "3" }
+  ],
+  "obsTipos": "Valores base, antes de stats da arma e memórias. Slots de sword skill abrem nos níveis 1, 10, 20, 30 e 40. A wiki não informa o tipo de dano (Slash/Pierce/Blunt) de cada arma.",
+  "tiers": "D e C não têm stats extras. B rola 1, A rola 2, S rola 3 e Z rola 4, além dos stats base.",
+  "rolls": [
+    { "nome": "Damage", "faixa": "2–5%", "tags": ["dps"] },
+    { "nome": "Crit Chance", "faixa": "2–5%", "tags": ["critico"] },
+    { "nome": "Crit Damage", "faixa": "4–10%", "tags": ["critico"] },
+    { "nome": "Penetration", "faixa": "3–8%", "tags": ["dps"] },
+    { "nome": "Dano do tipo (Slash/Pierce/Blunt)", "faixa": "3–6%", "tags": ["dps"] },
+    { "nome": "Skill Cooldown", "faixa": "3–8%", "tags": ["dps", "suporte"] },
+    { "nome": "SP Regen", "faixa": "5–15%", "tags": ["suporte"] },
+    { "nome": "SP Max", "faixa": "5 ou 10", "tags": ["suporte"] },
+    { "nome": "Max HP", "faixa": "5–15", "tags": ["tank"] },
+    { "nome": "Speed", "faixa": "2–5", "tags": ["utilidade"] }
+  ],
+  "obsRolls": "A wiki lista os rolls, mas não diz quais são melhores para cada função. A associação por arquétipo aqui é uma sugestão pelo nome do stat. Pendente de validação.",
+  "tierList": {
+    "Z": ["Fairfrozen", "Heartrend", "Heartskewer", "Heartsplinter", "Kingsmaul", "Kurenai", "Lordsplitter", "Sandduster"],
+    "S": ["Blade of Grass", "Peppermint", "Yukibeni", "Yulemaul"],
+    "A": ["Duskfang", "Frostspire", "Gatebreaker", "Goldmaul", "Haymaker", "Heronbeak", "Icicle", "Kingfisher", "Kingshorn", "Kinrou", "Komorebi", "Permafrost", "Pharoh", "Regina's Sting", "Shiden", "Steelmaul", "Stormcrown", "Thicketfang", "Wind Fleuret", "Wolftooth"],
+    "B": ["Anneal Blade", "Hollybrand", "Hollythorn", "Wintergreen"]
+  },
+  "obsTierList": "Tier list de armas do site de referência. Armas Z limitadas (ex.: Kingsmaul, Crimson Blade) dropam como Z até acabar o estoque e depois como S."
+}

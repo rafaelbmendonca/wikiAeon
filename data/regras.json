@@ -1,0 +1,25 @@
+{
+  "regras": [
+    {
+      "id": "foco-profissao",
+      "titulo": "Foco total no stat da profissão",
+      "texto": "Ao seguir uma profissão (traço), o normal no servidor é investir todos os pontos de status no stat daquela profissão, porque são esses pontos que liberam as habilidades de profissão. Exemplo: um Domador de Bestas (Beasttamer) coloca todos os pontos em Domesticação (Taming).",
+      "fonte": "Discord do servidor",
+      "status": "servidor"
+    }
+  ],
+  "divergencias": [
+    {
+      "titulo": "Builds da comunidade dividem pontos entre stats",
+      "servidor": "Todos os pontos vão para o stat da profissão.",
+      "wiki": "Várias builds publicadas na página de builds do site de referência dividem os pontos (ex.: Kindred Survivalist com Survival 45 / Prowess 25 / Command 10 no nível 40).",
+      "decisao": "Prevalece a regra do servidor. As builds da comunidade aparecem apenas como referência."
+    },
+    {
+      "titulo": "Quick Bond (Domesticação 50) descrito de duas formas",
+      "servidor": "Sem posição do servidor ainda.",
+      "wiki": "A página do traço Beasttamer diz que você sacrifica um familiar para reviver após morrer (uma vez por dia do jogo, 1 hora). O guia de Taming diz que o familiar recebe o golpe fatal no seu lugar e que dá para desativar.",
+      "decisao": "Pendente de validação no jogo."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "guerreiro", "cargo": "Guerreiro", "traco": "Warrior", "stat": "prowess", "cap": 100, "simbolo": "╪",
+    "habilidade": { "nome": "Iron Guard", "efeito": "Parry 25% maior." },
+    "arquetipos": ["dps", "critico"],
+    "resumo": "Classe de dano direto. Proeza dá dano, crítico e, no topo, cura por golpe (Bloodlust)."
+  },
+  {
+    "id": "ladrao", "cargo": "Ladrão", "traco": "Rogue", "stat": "agility", "cap": 100, "simbolo": "♜",
+    "habilidade": { "nome": "Venom Blood", "efeito": "Imune a veneno; cada esquiva protege por 0,05 s a mais." },
+    "arquetipos": ["critico", "dps"],
+    "resumo": "Mobilidade e esquiva. Afterimage (75) e Lightning Flash (100) transformam esquivas em dano e segurança."
+  },
+  {
+    "id": "comandante", "cargo": "Comandante", "traco": "Leader", "stat": "command", "cap": 100, "simbolo": "♛",
+    "habilidade": { "nome": "Rally Cry", "efeito": "Tecla G: +20% de dano para todos por perto por 30 s (recarga de 5 min)." },
+    "arquetipos": ["suporte"],
+    "resumo": "Líder de party: redução de dano em grupo, debuff no alvo e proteção contra morte em chefes."
+  },
+  {
+    "id": "ferreiro", "cargo": "Ferreiro", "traco": "Blacksmith", "stat": "craftsmanship", "cap": 100, "simbolo": "⌬",
+    "habilidade": { "nome": "Hammer Followup", "efeito": "De vez em quando um ataque básico invoca um martelo que incendeia o alvo; armas forjadas rolam tier alto com um pouco mais de frequência." },
+    "arquetipos": ["utilidade"],
+    "resumo": "Profissão de forja. Melhora as chances de tier, dobra e adiciona stats nas armas."
+  },
+  {
+    "id": "alquimista", "cargo": "Alquimista", "traco": "Alchemist", "stat": "brewing", "cap": 100, "simbolo": "⚝",
+    "habilidade": { "nome": "Splash Potions", "efeito": "Tecla R com poção na mão: arremessa a poção (algumas não podem ser arremessadas ou ficam mais fracas; aumenta toxicidade)." },
+    "arquetipos": ["utilidade", "suporte"],
+    "resumo": "Poções mais fortes e duradouras, além de bônus contra alvos com Bleed/Burn/Poison."
+  },
+  {
+    "id": "domador", "cargo": "Domador de Bestas", "traco": "Beasttamer", "stat": "taming", "cap": 100, "simbolo": "♞",
+    "habilidade": { "nome": "Beast Whisperer", "efeito": "Bestas domesticáveis se interessam por você 10x mais; chance base de domesticar de 5% (em vez de 0,5%)." },
+    "arquetipos": ["utilidade", "dps"],
+    "resumo": "Luta junto com familiares. Beast Master (100) faz o familiar atacar a cada 3 s."
+  },
+  {
+    "id": "sobrevivente", "cargo": "Sobrevivente", "traco": "Survivalist", "stat": "survival", "cap": 100, "simbolo": "⌖",
+    "habilidade": { "nome": "Second Wind", "efeito": "Abaixo de 20% de HP, recupera 10% em 3 s e remove veneno e queimadura (recarga de 3 min). Pode montar fogueira." },
+    "arquetipos": ["tank"],
+    "resumo": "Base de tanque: HP máximo, resistências e regeneração em combate (Battle Healing)."
+  },
+  {
+    "id": "estrategista", "cargo": "Estrategista", "traco": "Strategist", "stat": "intelligence", "cap": 100, "simbolo": "⊹",
+    "habilidade": { "nome": "Battle Map", "efeito": "Mapeia labirintos inteiros e mostra amigos, guild e party; outros jogadores num raio de 250 studs aparecem como pontos vermelhos." },
+    "arquetipos": ["utilidade", "critico"],
+    "resumo": "SP, penetração e informação (Analyze, Mind's Eye). Tem crítico em 40 e 45 pontos."
+  },
+  {
+    "id": "mestre", "cargo": "Mestre dos truques", "traco": "Jack of All Trades", "stat": null, "cap": 75, "simbolo": "⛧",
+    "habilidade": { "nome": "Pontos extras", "efeito": "+5 pontos de stat a cada 10 níveis (250 no nível 100 em vez de 200). Nenhum stat passa de 75." },
+    "arquetipos": ["utilidade", "suporte"],
+    "resumo": "Sem stat de profissão: ganha mais pontos, mas nenhum stat chega a 100."
+  }
+]

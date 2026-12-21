@@ -1,0 +1,34 @@
+[
+  {
+    "grupo": "Dano", "arquetipo": "dps",
+    "itens": [
+      { "nome": "Mighty Strap of Leather", "slot": "Chestpiece", "nivel": 17, "bonus": "+8% Damage" },
+      { "nome": "Circlet of the Taurus King", "slot": "Helmet", "nivel": 18, "bonus": "+5% Damage" },
+      { "nome": "Goldvein Mantle", "slot": "Underarmor", "nivel": 40, "bonus": "+5% Damage, +22 Max HP, +4,5% Resist" },
+      { "nome": "Moonwell Ring", "slot": "Accessory", "nivel": 22, "bonus": "+3% Damage" }
+    ]
+  },
+  {
+    "grupo": "Crítico", "arquetipo": "critico",
+    "itens": [
+      { "nome": "Ancient Charm", "slot": "Accessory", "nivel": 25, "bonus": "+3% Crit Chance" },
+      { "nome": "Nightrune / Midnight Underarmor", "slot": "Underarmor", "nivel": null, "bonus": "+3% Crit Chance" },
+      { "nome": "Blighted Crown", "slot": "Helmet", "nivel": null, "bonus": "+2% Crit Chance" },
+      { "nome": "Thornback Crest / Mantle", "slot": "—", "nivel": null, "bonus": "+2% Crit Chance" },
+      { "nome": "Moonshade Hood / Jerkin / Leggings", "slot": "Conjunto", "nivel": null, "bonus": "+5% Crit Damage cada" },
+      { "nome": "Colonel's Greaves", "slot": "Leggings", "nivel": null, "bonus": "+6% Crit Damage" }
+    ]
+  },
+  {
+    "grupo": "Vida e defesa", "arquetipo": "tank",
+    "itens": [
+      { "nome": "Hallowed Cuirass", "slot": "Chestpiece", "nivel": 36, "bonus": "+61 Max HP, +4,5% Resist" },
+      { "nome": "Heartstone Harness", "slot": "Chestpiece", "nivel": 40, "bonus": "+52 Max HP, +4,5% Resist" },
+      { "nome": "Hallowed Crown", "slot": "Helmet", "nivel": 36, "bonus": "+37 Max HP, +3,25% Resist" },
+      { "nome": "Rotwalker Greaves", "slot": "Leggings", "nivel": 40, "bonus": "+39 Max HP" },
+      { "nome": "Hallowed Legguards", "slot": "Leggings", "nivel": null, "bonus": "+3,25% Resist" },
+      { "nome": "Pagoda Shield", "slot": "Shield", "nivel": 30, "bonus": "+23 Max HP, Parry +60, Posture Reduction +25%" },
+      { "nome": "Bullwark", "slot": "Shield", "nivel": 18, "bonus": "Parry +50, Posture Reduction +41%" }
+    ]
+  }
+]

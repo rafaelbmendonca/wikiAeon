@@ -1,0 +1,24 @@
+{
+  "nomeServidor": "「イオン」 AEON",
+  "subtitulo": "Wiki de builds do servidor para LinkStart",
+  "discordConvite": "https://discord.gg/mMVj8qZWc2",
+  "wikiReferencia": "https://link-start.co/wiki",
+  "nivelMaximo": 100,
+  "pontosPorNivel": 2,
+  "capPadrao": 75,
+  "capTraco": 100,
+  "jackBonus": { "pontos": 5, "aCadaNiveis": 10 },
+  "atualizadoEm": "2026-12-21",
+  "arquetipos": [
+    { "id": "dps", "nome": "Dano (DPS)", "descricao": "Maximiza dano por golpe e por skill." },
+    { "id": "tank", "nome": "Vida / Sobrevivência (Tank)", "descricao": "HP, resistência e cura para aguentar a linha de frente." },
+    { "id": "critico", "nome": "Crítico", "descricao": "Chance e dano crítico, sangramento a partir de críticos." },
+    { "id": "suporte", "nome": "Suporte / Party", "descricao": "Buffs de grupo, redução de dano e geração de SP." },
+    { "id": "utilidade", "nome": "Utilidade / Profissão", "descricao": "Forja, poções, familiares e informação." }
+  ],
+  "status": {
+    "servidor": { "rotulo": "Validada pelo servidor", "descricao": "Confirmado no Discord do AEON." },
+    "wiki": { "rotulo": "Referência da wiki", "descricao": "Dado da wiki de referência, ainda não validado pelo servidor." },
+    "pendente": { "rotulo": "Pendente de validação", "descricao": "Informação ausente, duvidosa ou não confirmada nas fontes." }
+  }
+}

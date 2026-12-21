@@ -1,0 +1,15 @@
+[
+  { "nome": "Human", "chance": "22%", "bonus": "SP Regen +10%", "tags": ["suporte"] },
+  { "nome": "Varenni", "chance": "16%", "bonus": "Drop Luck +15%", "tags": ["utilidade"] },
+  { "nome": "Kaith", "chance": "15%", "bonus": "HP Regen +0,15%, Speed +2", "tags": ["tank"] },
+  { "nome": "Saelith", "chance": "15%", "bonus": "SP Max +10, Skill Cooldown -8%", "tags": ["dps"] },
+  { "nome": "Dark Elf", "chance": "7%", "bonus": "Max HP +10", "tags": ["tank"] },
+  { "nome": "Elf", "chance": "7%", "bonus": "Crit Chance +8%", "tags": ["critico"] },
+  { "nome": "Dwarf", "chance": "5%", "bonus": "Blunt Resist +10%", "tags": ["tank"] },
+  { "nome": "Treant", "chance": "5%", "bonus": "Root: cura em dobro e metade do dano recebido enquanto enraizado sob uma árvore; cura 10% mais rápida ao ar livre de dia", "tags": ["tank"] },
+  { "nome": "Teyl", "chance": "4%", "bonus": "Pierce Damage +12%, Fishing Luck +25%", "tags": ["dps"] },
+  { "nome": "Kindred", "chance": "2%", "bonus": "Max HP +10, Healing +12%", "tags": ["tank"] },
+  { "nome": "Revenant", "chance": "2%", "bonus": "Resist +5%", "tags": ["tank"] },
+  { "nome": "Snowfolk", "chance": "2%", "bonus": "Imune a Frost, cura mais rápida na neve, cura do nariz de cenoura a cada 20 min, 20% de chance de drop extra de Candy Cane/Silver Bell. Só no evento de Natal.", "tags": ["utilidade"] },
+  { "nome": "Renegade", "chance": "não informada", "bonus": "Max HP +10", "tags": ["tank"] }
+]

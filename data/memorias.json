@@ -1,0 +1,32 @@
+{
+  "regras": [
+    "Capacidade do set do personagem: 9 + nível. Slots: 8 General, 1 Party, 1 Utility. Algumas memórias Party de 0 strain dão +2 de capacidade.",
+    "Cada tipo de arma tem um set próprio com 6 slots e 5 slots de sword skill. A capacidade cresce com a proficiência (0 a 1000). Só o set da arma em mãos fica ativo. Golpes em zona segura não sobem proficiência.",
+    "Há 3 loadouts (A, B, C).",
+    "Memórias inatas liberam a cada 5 pontos num stat, mas custam capacidade. Habilidades de traço e de stat (25/50/75/100) são permanentes e não custam capacidade.",
+    "Rank máximo por tier: C 5, B 7, A 10, S 15, Z 20. Nunca acima do maior floor que você alcançou."
+  ],
+  "lista": [
+    { "nome": "Final Stand", "tier": "Z", "categoria": "General", "efeito": "Uma vez por vida, um golpe fatal deixa você vivo com HP cheio. Consumida permanentemente.", "tags": ["tank"] },
+    { "nome": "Whiteout", "tier": "S", "categoria": "General", "efeito": "Uma vez por luta, com metade do HP, monstros próximos recebem mais dano de você e ficam lentos.", "tags": ["dps", "tank"] },
+    { "nome": "Heartsap", "tier": "S", "categoria": "General", "efeito": "Ataques leves curam uma pequena parte do dano causado.", "tags": ["tank", "dps"] },
+    { "nome": "King's Hammer", "tier": "S", "categoria": "General", "efeito": "Aumenta o dano do ataque pesado contra monstros com postura quebrada.", "tags": ["dps"] },
+    { "nome": "Poison Heart", "tier": "S", "categoria": "General", "efeito": "Sword skills que envenenam causam dano extra ao longo do tempo.", "tags": ["dps"] },
+    { "nome": "Opportunist", "tier": "S", "categoria": "General", "efeito": "Matar com sword skill tem chance de zerar o cooldown dela.", "tags": ["dps"] },
+    { "nome": "Iron Will", "tier": "A", "categoria": "General", "efeito": "Uma vez por luta, com metade do HP, ganha resistência temporária.", "tags": ["tank"] },
+    { "nome": "Bloodletting", "tier": "A", "categoria": "General", "efeito": "Parte do dano de um crítico vira sangramento atrasado.", "tags": ["critico"] },
+    { "nome": "Bandages", "tier": "A", "categoria": "General", "efeito": "Cura uma parte do HP máximo ao longo do tempo; cancela se você for atingido.", "tags": ["tank"] },
+    { "nome": "Lifeforce", "tier": "A", "categoria": "Party", "efeito": "Capacidade extra de party e regeneração de HP para aliados próximos.", "tags": ["suporte"] },
+    { "nome": "Taurus Roar", "tier": "A", "categoria": "Party", "efeito": "Uma vez por luta, buff de resistência para a party quando você chega a metade do HP. Faz parte do set Asterius.", "tags": ["suporte", "tank"] },
+    { "nome": "Fresh Kill", "tier": "B", "categoria": "General", "efeito": "Pequena cura ao matar.", "tags": ["tank"] },
+    { "nome": "Fine Edge", "tier": "B", "categoria": "General", "efeito": "Dano crítico.", "tags": ["critico"] },
+    { "nome": "Smith's Arm", "tier": "B", "categoria": "General", "efeito": "Pequeno bônus de dano.", "tags": ["dps"] },
+    { "nome": "Memórias de skill", "tier": "S", "categoria": "Skill", "efeito": "Ex.: Horizontal Square, Mother's Rosario, Shadow Stitch, Skybreaker. Cada uma adiciona dano fixo a uma sword skill específica.", "tags": ["dps"] }
+  ],
+  "sets": [
+    { "nome": "Illfang", "chefe": "Illfang the Kobold Lord (Floor 1)", "pecas": ["Lord's Command (A)", "Illfang's Rage (A)", "Kobold Lord's Buckler (B)"], "bonus": null },
+    { "nome": "Asterius", "chefe": "Asterius the Taurus King (Floor 2)", "pecas": ["Taurus Roar"], "bonus": null },
+    { "nome": "Nerius", "chefe": "Nerius the Evil Treant (Floor 3)", "pecas": [], "bonus": null }
+  ],
+  "obsSets": "Os sets dão bônus com 2 e 4 peças, mas a wiki não informa os valores. Pendente de validação."
+}
