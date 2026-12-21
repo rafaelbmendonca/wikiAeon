@@ -1,17 +1,17 @@
-/* AEON Wiki — toda a interface é gerada a partir dos arquivos em /data.
-   Para atualizar conteúdo, edite os JSONs; este arquivo não precisa mudar. */
+/* AEON Wiki — a interface de todas as páginas é gerada a partir dos arquivos em /data.
+   Para atualizar conteúdo, edite os JSONs; este arquivo não precisa mudar.
+   Cada página declara <body data-pagina="..."> e só o trecho dela é executado. */
 (function () {
   "use strict";
 
   const ARQUIVOS = ["config", "classes", "stats", "builds", "memorias", "equipamentos", "racas", "armas", "regras"];
   const D = {};
-  const estado = { arquetipo: "", classe: "" };
-  const calc = { classe: "", nivel: 40, pontos: {} };
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const norm = (v) => String(v ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const params = new URLSearchParams(location.search);
 
   async function carregar() {
     const res = await Promise.all(ARQUIVOS.map((n) => fetch(`data/${n}.json`).then((r) => {
@@ -21,8 +21,9 @@
     ARQUIVOS.forEach((n, i) => (D[n] = res[i]));
   }
 
-  // ---------- utilidades de dados ----------
+  // ---------- utilidades ----------
   const statPorId = (id) => D.stats.find((s) => s.id === id);
+  const statPorOriginal = (nome) => D.stats.find((s) => s.original === nome);
   const classePorId = (id) => D.classes.find((c) => c.id === id);
   const arqNome = (id) => (D.config.arquetipos.find((a) => a.id === id) || {}).nome || id;
   const memoria = (nome) => D.memorias.lista.find((m) => m.nome === nome);
@@ -31,6 +32,9 @@
     return null;
   };
   const statRotulo = (s) => (s ? `${s.nome} (${s.original})` : "—");
+  const pontosMaxTraco = () => Math.min(D.config.capTraco, D.config.nivelMaximo * D.config.pontosPorNivel);
+  const alcancavel = (pontos) => pontos <= pontosMaxTraco();
+  const avisoInalcancavel = () => `<span class="inalcancavel">não alcançável no nível ${D.config.nivelMaximo}</span>`;
 
   function selo(status) {
     const s = D.config.status[status];
@@ -53,30 +57,109 @@
     }
   }
 
-  // ---------- config ----------
+  function destacar(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView();
+    el.classList.remove("destaque"); void el.offsetWidth; el.classList.add("destaque");
+  }
+
+  const linkCalc = (classe, dist) => {
+    const p = new URLSearchParams({ classe });
+    if (dist) p.set("d", Object.entries(dist).map(([k, v]) => `${k}:${v}`).join(","));
+    return `calculadora.html?${p}`;
+  };
+
+  // ---------- comum a todas as páginas ----------
   function aplicarConfig() {
     $$("[data-bind]").forEach((el) => (el.textContent = D.config[el.dataset.bind] ?? ""));
     $$("[data-bind-href]").forEach((el) => (el.href = D.config[el.dataset.bindHref] ?? "#"));
-    document.title = `${D.config.nomeServidor} · Wiki de builds`;
   }
 
-  // ---------- hero ----------
-  function renderAtalhos() {
+  function iniciarMenu() {
+    const btn = $(".menu-btn"), nav = $("#nav");
+    if (!btn) return;
+    btn.addEventListener("click", () => { const ab = nav.classList.toggle("aberto"); btn.setAttribute("aria-expanded", ab); });
+  }
+
+  function renderRegras() {
+    const lista = $("#lista-regras");
+    if (lista) {
+      lista.innerHTML = D.regras.regras.map((r) => `<article class="card regra" id="regra-${esc(r.id)}">
+        <h3>${esc(r.titulo)} ${selo(r.status)}</h3><p>${esc(r.texto)}</p><p class="card__meta">Fonte: ${esc(r.fonte)}</p></article>`).join("");
+    }
+    const bloco = $("#bloco-divergencias");
+    if (bloco) {
+      const div = D.regras.divergencias || [];
+      bloco.hidden = div.length === 0;
+      $("#lista-divergencias").innerHTML = div.map((d) => `<article class="card divergencia">
+        <h3>${esc(d.titulo)}</h3>
+        <dl><dt>Servidor</dt><dd>${esc(d.servidor)}</dd><dt>Wiki</dt><dd>${esc(d.wiki)}</dd><dt>Decisão</dt><dd>${esc(d.decisao)}</dd></dl>
+      </article>`).join("");
+    }
+  }
+
+  // ---------- início ----------
+  const PAGINAS = [
+    { href: "classes.html", titulo: "Classes", desc: "Os 9 cargos do servidor, o traço de cada um e as habilidades por pontos.", conta: () => `${D.classes.length} classes` },
+    { href: "builds.html", titulo: "Builds", desc: "Builds com foco na profissão e alternativas que dividem pontos.", conta: () => `${D.builds.length} builds` },
+    { href: "calculadora.html", titulo: "Calculadora", desc: "Distribua pontos até o nível máximo e veja o que cada stat libera.", conta: () => `Nível máx. ${D.config.nivelMaximo}` },
+    { href: "mecanicas.html", titulo: "Mecânicas", desc: "Stats, memórias e capacidade, armas, rolls e raças.", conta: () => "4 seções" },
+    { href: "equipamentos.html", titulo: "Equipamentos", desc: "Peças de destaque para dano, crítico e defesa.", conta: () => `${D.equipamentos.reduce((a, g) => a + g.itens.length, 0)} itens` },
+    { href: "regras.html", titulo: "Regras", desc: "Sugestões e avisos do servidor.", conta: () => `${D.regras.regras.length} avisos` }
+  ];
+
+  function paginaInicio() {
     $("#atalhos").innerHTML = D.config.arquetipos.map((a) => {
       const n = D.builds.filter((b) => b.arquetipos.includes(a.id)).length;
-      return `<button type="button" class="atalho" data-arq="${esc(a.id)}"><strong>${esc(a.nome)}</strong><span>${n} build${n === 1 ? "" : "s"}</span></button>`;
+      return `<a class="atalho" href="builds.html?arquetipo=${esc(a.id)}"><strong>${esc(a.nome)}</strong><span>${n} build${n === 1 ? "" : "s"}</span></a>`;
     }).join("");
-    $$("#atalhos .atalho").forEach((b) => b.addEventListener("click", () => {
-      estado.arquetipo = b.dataset.arq; estado.classe = ""; $("#filtro-classe").value = "";
-      renderFiltros(); renderBuilds(); $("#builds").scrollIntoView();
-    }));
+    $("#lista-paginas").innerHTML = PAGINAS.map((p) => `<a class="card card--link" href="${p.href}">
+      <h3>${esc(p.titulo)}</h3><p>${esc(p.desc)}</p><span class="card__meta">${esc(p.conta())}</span></a>`).join("");
+    renderRegras();
+    iniciarBusca();
+  }
+
+  function indiceBusca() {
+    const itens = [];
+    D.builds.forEach((b) => {
+      const c = classePorId(b.classe);
+      itens.push({ tipo: b.tipo === "alternativa" ? "Build alternativa" : "Build", titulo: b.nome, href: `builds.html#build-${b.id}`,
+        texto: [b.nome, c && c.cargo, c && c.traco, ...b.memorias, ...b.memoriasComunidade, ...b.equipamento, ...b.rolls, ...b.raca.map((r) => r.nome), b.arma.texto, b.pontos.foco].join(" ") });
+    });
+    D.classes.forEach((c) => itens.push({ tipo: "Classe", titulo: `${c.cargo} (${c.traco})`, href: `classes.html#classe-${c.id}`, texto: [c.cargo, c.traco, c.habilidade.nome, c.resumo, c.stat].join(" ") }));
+    D.stats.forEach((s) => s.marcos.forEach((m) => itens.push({ tipo: "Habilidade de stat", titulo: `${m.nome} (${s.original} ${m.pontos})`, href: "mecanicas.html#stats", texto: [m.nome, m.efeito, s.nome, s.original].join(" ") })));
+    D.memorias.lista.forEach((m) => itens.push({ tipo: "Memória", titulo: `${m.nome} (${m.tier})`, href: "mecanicas.html#memorias", texto: [m.nome, m.efeito].join(" ") }));
+    D.equipamentos.forEach((g) => g.itens.forEach((i) => itens.push({ tipo: "Equipamento", titulo: i.nome, href: "equipamentos.html", texto: [i.nome, i.slot, i.bonus].join(" ") })));
+    D.racas.forEach((r) => itens.push({ tipo: "Raça", titulo: r.nome, href: "mecanicas.html#racas", texto: [r.nome, r.bonus].join(" ") }));
+    Object.entries(D.armas.tierList).forEach(([t, l]) => l.forEach((n) => itens.push({ tipo: `Arma tier ${t}`, titulo: n, href: "mecanicas.html#armas", texto: n })));
+    D.armas.tipos.forEach((t) => itens.push({ tipo: "Tipo de arma", titulo: t.nome, href: "mecanicas.html#armas", texto: t.nome }));
+    D.regras.regras.forEach((r) => itens.push({ tipo: "Regra", titulo: r.titulo, href: `regras.html#regra-${r.id}`, texto: [r.titulo, r.texto].join(" ") }));
+    itens.forEach((i) => (i.n = norm(i.texto + " " + i.titulo)));
+    return itens;
+  }
+
+  function iniciarBusca() {
+    const idx = indiceBusca();
+    const input = $("#busca"), caixa = $("#resultados-busca"), lista = $("#lista-resultados");
+    let ultimos = [];
+    input.addEventListener("input", () => {
+      const termos = norm(input.value).split(/\s+/).filter(Boolean);
+      if (!termos.length) { caixa.hidden = true; return; }
+      ultimos = idx.filter((i) => termos.every((t) => i.n.includes(t))).slice(0, 12);
+      caixa.hidden = false;
+      lista.innerHTML = ultimos.length
+        ? ultimos.map((r) => `<a href="${esc(r.href)}" class="card resultado"><span class="item-nome">${esc(r.titulo)}</span><span class="tag">${esc(r.tipo)}</span></a>`).join("")
+        : `<p class="vazio">Nada encontrado para "${esc(input.value)}".</p>`;
+    });
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter" && ultimos.length) location.href = ultimos[0].href; });
   }
 
   // ---------- classes ----------
-  function renderClasses() {
+  function paginaClasses() {
     $("#lista-classes").innerHTML = D.classes.map((c) => {
       const s = statPorId(c.stat);
-      const marcos = s ? s.marcos.map((m) => `<li><b>${m.pontos}</b> ${esc(m.nome)}</li>`).join("") : "";
+      const marcos = s ? s.marcos.map((m) => `<li><b>${m.pontos}</b> ${esc(m.nome)}${alcancavel(m.pontos) ? "" : ` ${avisoInalcancavel()}`}</li>`).join("") : "";
       return `<article class="card" id="classe-${esc(c.id)}">
         <h3><span class="card__simbolo" aria-hidden="true">${esc(c.simbolo)}</span>${esc(c.cargo)}</h3>
         <p class="card__meta">Traço: ${esc(c.traco)} · Stat: ${esc(statRotulo(s))} · Limite ${c.cap}</p>
@@ -85,33 +168,21 @@
         ${marcos ? `<ul class="lista-regras">${marcos}</ul>` : ""}
         <div>${c.arquetipos.map((a) => `<span class="tag">${esc(arqNome(a))}</span>`).join("")}</div>
         <div class="card__rodape">
-          <button class="btn btn--fantasma btn--mini" data-ver-classe="${esc(c.id)}" type="button">Ver builds</button>
-          <button class="btn btn--fantasma btn--mini" data-calc-classe="${esc(c.id)}" type="button">Abrir na calculadora</button>
+          <a class="btn btn--fantasma btn--mini" href="builds.html?classe=${esc(c.id)}">Ver builds</a>
+          <a class="btn btn--fantasma btn--mini" href="${linkCalc(c.id)}">Abrir na calculadora</a>
         </div>
       </article>`;
     }).join("");
-    $$("[data-ver-classe]").forEach((b) => b.addEventListener("click", () => {
-      estado.classe = b.dataset.verClasse; estado.arquetipo = ""; $("#filtro-classe").value = estado.classe;
-      renderFiltros(); renderBuilds(); $("#builds").scrollIntoView();
-    }));
-    $$("[data-calc-classe]").forEach((b) => b.addEventListener("click", () => {
-      $("#calc-classe").value = b.dataset.calcClasse; calc.classe = b.dataset.calcClasse; aplicarFoco(); $("#calculadora").scrollIntoView();
-    }));
+    if (location.hash) destacar(location.hash.slice(1));
   }
 
   // ---------- builds ----------
-  function renderFiltros() {
-    const chips = [{ id: "", nome: "Todos" }, ...D.config.arquetipos];
-    $("#filtro-arquetipo").innerHTML = chips.map((a) =>
-      `<button type="button" class="chip" data-arq="${esc(a.id)}" aria-pressed="${estado.arquetipo === a.id}">${esc(a.nome)}</button>`).join("");
-    $$("#filtro-arquetipo .chip").forEach((c) => c.addEventListener("click", () => { estado.arquetipo = c.dataset.arq; renderFiltros(); renderBuilds(); }));
-  }
+  const filtro = { arquetipo: params.get("arquetipo") || "", classe: params.get("classe") || "", tipo: params.get("tipo") || "" };
 
-  function preencherSelectClasse() {
-    const sel = $("#filtro-classe");
-    sel.insertAdjacentHTML("beforeend", D.classes.map((c) => `<option value="${esc(c.id)}">${esc(c.cargo)}</option>`).join(""));
-    sel.addEventListener("change", () => { estado.classe = sel.value; renderBuilds(); });
-    $("#legenda").innerHTML = "Selos: " + ["servidor", "wiki", "pendente"].map(selo).join("") + `<span class="selo selo--comunidade">Comunidade</span>`;
+  function atualizarUrlBuilds() {
+    const p = new URLSearchParams();
+    Object.entries(filtro).forEach(([k, v]) => v && p.set(k, v));
+    history.replaceState(null, "", `${location.pathname}${p.toString() ? `?${p}` : ""}${location.hash}`);
   }
 
   function listaMemorias(nomes) {
@@ -130,11 +201,12 @@
 
   function buildCard(b) {
     const c = classePorId(b.classe);
-    const regraServidor = c && c.stat;
+    const alternativa = b.tipo === "alternativa";
     const bloco = (titulo, conteudo) => conteudo ? `<div class="build__bloco"><h4>${titulo}</h4>${conteudo}</div>` : "";
     const racas = b.raca.length ? `<ul>${b.raca.map((r) =>
       `<li><span class="item-nome">${esc(r.nome)}</span>: ${esc(r.motivo)} ${r.status !== "wiki" ? selo(r.status) : ""}${r.obs ? `<br><span class="item-efeito">${esc(r.obs)}</span>` : ""}</li>`).join("")}</ul>` : "";
-    return `<article class="card build" id="build-${esc(b.id)}">
+    const relacionadas = (b.relacionadas || []).map((id) => D.builds.find((x) => x.id === id)).filter(Boolean);
+    return `<article class="card build ${alternativa ? "build--alt" : ""}" id="build-${esc(b.id)}">
       <div class="build__topo">
         <div>
           <h3><span class="card__simbolo" aria-hidden="true">${esc(c ? c.simbolo : "")}</span>${esc(b.nome)}</h3>
@@ -142,10 +214,10 @@
         </div>
         ${selo(b.status)}
       </div>
-      <div>${b.arquetipos.map((a) => `<span class="tag">${esc(arqNome(a))}</span>`).join("")}</div>
+      <div>${alternativa ? `<span class="tag tag--alt">Alternativa</span>` : `<span class="tag tag--foco">Foco na profissão</span>`}${b.arquetipos.map((a) => `<span class="tag">${esc(arqNome(a))}</span>`).join("")}</div>
       <div class="build__foco">
-        <strong>Pontos:</strong> ${esc(b.pontos.foco)} ${regraServidor ? selo("servidor") : ""}
-        <div class="item-efeito">${esc(b.pontos.depois)}</div>
+        <strong>Pontos:</strong> ${esc(b.pontos.foco)} ${alternativa ? "" : selo("sugestao")}
+        ${!alternativa && c && c.stat ? `<div class="item-efeito">A habilidade de 100 pontos ainda não é alcançável no nível ${D.config.nivelMaximo}.</div>` : ""}
       </div>
       ${bloco("Marcos-chave", `<ul>${b.marcosChave.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>`)}
       ${bloco("Raça", racas)}
@@ -157,11 +229,12 @@
         ${bloco("Rolls de arma", b.rolls.length ? `<p>${b.rolls.map((r) => `<span class="tag">${esc(r)}</span>`).join("")}</p>` : "")}
         ${bloco("Memórias vistas na comunidade", b.memoriasComunidade.length ? `<p>${b.memoriasComunidade.map((r) => `<span class="tag">${esc(r)}</span>`).join("")}</p><p class="item-efeito">Efeito não confirmado na wiki. Pendente de validação.</p>` : "")}
         ${bloco("Observações", b.notas.length ? `<ul>${b.notas.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : "")}
-        ${b.comunidade ? bloco("Referência da comunidade", `<p><span class="selo selo--comunidade">Comunidade</span> <span class="item-nome">${esc(b.comunidade.titulo)}</span><br><span class="item-efeito">${esc(b.comunidade.resumo)}</span></p>`) : ""}
+        ${b.comunidade ? bloco("Origem", `<p><span class="selo selo--comunidade">Comunidade</span> <span class="item-nome">${esc(b.comunidade.titulo)}</span><br><span class="item-efeito">${esc(b.comunidade.resumo)}</span></p>`) : ""}
       </details>
+      ${relacionadas.length ? `<p class="build__rel">${alternativa ? "Versão com foco total:" : "Versão alternativa:"} ${relacionadas.map((r) => `<a href="#build-${esc(r.id)}" data-rel="${esc(r.id)}">${esc(r.nome)}</a>`).join(", ")}</p>` : ""}
       <div class="card__rodape">
         <button class="btn btn--primario btn--mini" data-copiar="${esc(b.id)}" type="button">Copiar build</button>
-        ${regraServidor ? `<button class="btn btn--fantasma btn--mini" data-calc-classe="${esc(b.classe)}" type="button">Abrir na calculadora</button>` : ""}
+        <a class="btn btn--fantasma btn--mini" href="${linkCalc(b.classe, b.pontos.distribuicao)}">Abrir na calculadora</a>
       </div>
     </article>`;
   }
@@ -170,6 +243,7 @@
     const c = classePorId(b.classe);
     const linhas = [
       `**${b.nome}** (${c ? `${c.cargo} / ${c.traco}` : ""})`,
+      `Tipo: ${b.tipo === "alternativa" ? "Alternativa (pontos divididos)" : "Foco na profissão"}`,
       `Arquétipos: ${b.arquetipos.map(arqNome).join(", ")}`,
       `Pontos: ${b.pontos.foco}`,
       `Marcos: ${b.marcosChave.join(" · ")}`
@@ -179,24 +253,56 @@
     if (b.equipamento.length) linhas.push(`Equipamento: ${b.equipamento.join(", ")}`);
     if (b.rolls.length) linhas.push(`Rolls: ${b.rolls.join(", ")}`);
     linhas.push(`Status: ${D.config.status[b.status].rotulo}`);
-    linhas.push(`Fonte: ${location.href.split("#")[0]}#build-${b.id}`);
+    linhas.push(`Link: ${location.href.split(/[?#]/)[0]}#build-${b.id}`);
     return linhas.join("\n");
   }
 
+  function renderChips() {
+    const chips = [{ id: "", nome: "Todos" }, ...D.config.arquetipos];
+    $("#filtro-arquetipo").innerHTML = chips.map((a) =>
+      `<button type="button" class="chip" data-arq="${esc(a.id)}" aria-pressed="${filtro.arquetipo === a.id}">${esc(a.nome)}</button>`).join("");
+    $$("#filtro-arquetipo .chip").forEach((ch) => ch.addEventListener("click", () => { filtro.arquetipo = ch.dataset.arq; renderChips(); renderBuilds(); }));
+  }
+
   function renderBuilds() {
+    atualizarUrlBuilds();
     const lista = D.builds.filter((b) =>
-      (!estado.arquetipo || b.arquetipos.includes(estado.arquetipo)) && (!estado.classe || b.classe === estado.classe));
+      (!filtro.arquetipo || b.arquetipos.includes(filtro.arquetipo)) && (!filtro.classe || b.classe === filtro.classe) && (!filtro.tipo || b.tipo === filtro.tipo));
     $("#lista-builds").innerHTML = lista.map(buildCard).join("");
     $("#builds-vazio").hidden = lista.length > 0;
-    $$("#lista-builds [data-copiar]").forEach((btn) => btn.addEventListener("click", () => {
-      copiar(textoBuild(D.builds.find((b) => b.id === btn.dataset.copiar)));
-    }));
-    $$("#lista-builds [data-calc-classe]").forEach((btn) => btn.addEventListener("click", () => {
-      $("#calc-classe").value = btn.dataset.calcClasse; calc.classe = btn.dataset.calcClasse; aplicarFoco(); $("#calculadora").scrollIntoView();
+    $$("#lista-builds [data-copiar]").forEach((btn) => btn.addEventListener("click", () => copiar(textoBuild(D.builds.find((b) => b.id === btn.dataset.copiar)))));
+    $$("#lista-builds [data-rel]").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (!document.getElementById(`build-${a.dataset.rel}`)) { limparFiltros(); }
+      destacar(`build-${a.dataset.rel}`);
     }));
   }
 
+  function limparFiltros() {
+    filtro.arquetipo = filtro.classe = filtro.tipo = "";
+    $("#filtro-classe").value = ""; $("#filtro-tipo").value = "";
+    renderChips(); renderBuilds();
+  }
+
+  function paginaBuilds() {
+    const selC = $("#filtro-classe"), selT = $("#filtro-tipo");
+    selC.insertAdjacentHTML("beforeend", D.classes.map((c) => `<option value="${esc(c.id)}">${esc(c.cargo)}</option>`).join(""));
+    selC.value = filtro.classe; selT.value = filtro.tipo;
+    selC.addEventListener("change", () => { filtro.classe = selC.value; renderBuilds(); });
+    selT.addEventListener("change", () => { filtro.tipo = selT.value; renderBuilds(); });
+    $("#legenda").innerHTML = "Selos: " + ["servidor", "sugestao", "wiki", "pendente"].map(selo).join("") + `<span class="selo selo--comunidade">Comunidade</span>`;
+    const hashInicial = location.hash;
+    renderChips(); renderBuilds();
+    if (hashInicial) {
+      const id = hashInicial.slice(1);
+      if (!document.getElementById(id)) limparFiltros();
+      destacar(id);
+    }
+  }
+
   // ---------- calculadora ----------
+  const calc = { classe: "", nivel: 40, pontos: {} };
+
   function totalPontos() {
     const c = classePorId(calc.classe);
     let t = calc.nivel * D.config.pontosPorNivel;
@@ -206,21 +312,31 @@
   const capDe = (statId) => { const c = classePorId(calc.classe); return c && c.stat === statId ? D.config.capTraco : D.config.capPadrao; };
   const usados = () => Object.values(calc.pontos).reduce((a, b) => a + b, 0);
 
-  function iniciarCalc() {
-    const sel = $("#calc-classe");
+  function paginaCalculadora() {
+    const sel = $("#calc-classe"), nivel = $("#calc-nivel");
     sel.innerHTML = D.classes.map((c) => `<option value="${esc(c.id)}">${esc(c.cargo)} (${esc(c.traco)})</option>`).join("");
-    calc.classe = D.classes[0].id;
+    nivel.max = D.config.nivelMaximo;
+    calc.nivel = D.config.nivelMaximo; nivel.value = calc.nivel;
+    calc.classe = classePorId(params.get("classe")) ? params.get("classe") : D.classes[0].id;
+    sel.value = calc.classe;
     D.stats.forEach((s) => (calc.pontos[s.id] = 0));
+
     sel.addEventListener("change", () => { calc.classe = sel.value; limitarPontos(); renderCalc(); });
-    $("#calc-nivel").addEventListener("input", (e) => {
-      const n = Math.max(1, Math.min(D.config.nivelMaximo, parseInt(e.target.value, 10) || 1));
-      calc.nivel = n; limitarPontos(); renderCalc();
+    nivel.addEventListener("input", () => {
+      calc.nivel = Math.max(1, Math.min(D.config.nivelMaximo, parseInt(nivel.value, 10) || 1));
+      limitarPontos(); renderCalc();
     });
-    $("#calc-nivel").addEventListener("blur", (e) => (e.target.value = calc.nivel));
+    nivel.addEventListener("blur", () => (nivel.value = calc.nivel));
     $("#calc-foco").addEventListener("click", aplicarFoco);
     $("#calc-zerar").addEventListener("click", () => { D.stats.forEach((s) => (calc.pontos[s.id] = 0)); renderCalc(); });
     $("#calc-copiar").addEventListener("click", () => copiar(textoCalc()));
-    renderCalc();
+
+    const d = params.get("d");
+    if (d) {
+      d.split(",").forEach((par) => { const [k, v] = par.split(":"); const s = statPorOriginal(k); if (s) calc.pontos[s.id] = parseInt(v, 10) || 0; });
+      limitarPontos(); renderCalc();
+    } else if (params.get("classe")) aplicarFoco();
+    else renderCalc();
   }
 
   function limitarPontos() {
@@ -288,14 +404,14 @@
   }
 
   // ---------- mecânicas ----------
-  function renderMecanicas() {
+  function paginaMecanicas() {
     $("#aba-stats").innerHTML = `<div class="tabela-wrap"><table>
       <thead><tr><th>Stat</th><th>A cada 10 pontos</th><th>25</th><th>50</th><th>75</th><th>100</th></tr></thead>
       <tbody>${D.stats.map((s) => `<tr><td><span class="item-nome">${esc(s.nome)}</span><br><span class="item-efeito">${esc(s.original)}</span></td>
         <td>${esc(s.por10)}</td>
-        ${s.marcos.map((m) => `<td><span class="item-nome">${esc(m.nome)}</span>${m.status ? ` ${selo(m.status)}` : ""}<br><span class="item-efeito">${esc(m.efeito)}</span></td>`).join("")}</tr>`).join("")}
+        ${s.marcos.map((m) => `<td><span class="item-nome">${esc(m.nome)}</span>${m.status ? ` ${selo(m.status)}` : ""}${alcancavel(m.pontos) ? "" : `<br>${avisoInalcancavel()}`}<br><span class="item-efeito">${esc(m.efeito)}</span></td>`).join("")}</tr>`).join("")}
       </tbody></table></div>
-      <p class="nota">Cada nível dá 2 pontos. Limite de 75 por stat, exceto o stat do seu traço (100). ${esc(statPorId("taming").obs)}</p>`;
+      <p class="nota">Cada nível dá 2 pontos. Limite de 75 por stat, exceto o stat do seu traço (100). ${esc(D.config.nivelMaximoNota)} ${esc(statPorId("taming").obs)}</p>`;
 
     const m = D.memorias;
     $("#aba-memorias").innerHTML = `<ul class="lista-regras">${m.regras.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
@@ -324,98 +440,40 @@
       <tbody>${D.racas.map((r) => `<tr><td class="item-nome">${esc(r.nome)}</td><td>${esc(r.chance)}</td><td>${esc(r.bonus)}</td><td>${r.tags.map((t) => `<span class="tag">${esc(arqNome(t))}</span>`).join("")}</td></tr>`).join("")}</tbody></table></div>
       <p class="nota">A raça é sorteada na criação do personagem e só muda com reroll (vindo de códigos). O slot mantém a raça mesmo após wipes. A coluna "Combina com" é uma sugestão pelo bônus.</p>`;
 
-    $$("#abas-mecanicas button").forEach((btn) => btn.addEventListener("click", () => abrirAba(btn.dataset.aba)));
+    const abrir = (id) => {
+      if (!$(`#aba-${id}`)) id = "stats";
+      $$("#abas-mecanicas button").forEach((b) => b.setAttribute("aria-selected", b.dataset.aba === id));
+      $$(".aba").forEach((p) => (p.hidden = p.id !== `aba-${id}`));
+    };
+    $$("#abas-mecanicas button").forEach((btn) => btn.addEventListener("click", () => { abrir(btn.dataset.aba); history.replaceState(null, "", `#${btn.dataset.aba}`); }));
+    abrir(location.hash.slice(1));
+    window.addEventListener("hashchange", () => abrir(location.hash.slice(1)));
   }
 
-  function abrirAba(id) {
-    $$("#abas-mecanicas button").forEach((b) => b.setAttribute("aria-selected", b.dataset.aba === id));
-    $$(".aba").forEach((p) => (p.hidden = p.id !== id));
-  }
-
-  // ---------- equipamentos e regras ----------
-  function renderEquip() {
+  // ---------- equipamentos ----------
+  function paginaEquipamentos() {
     $("#lista-equip").innerHTML = D.equipamentos.map((g) => `<article class="card">
       <h3>${esc(g.grupo)}</h3><p class="card__meta">${esc(arqNome(g.arquetipo))}</p>
       <ul class="lista-regras">${g.itens.map((i) => `<li><span class="item-nome">${esc(i.nome)}</span> <span class="item-efeito">(${esc(i.slot)}${i.nivel ? `, Nv ${i.nivel}` : ""})</span><br>${esc(i.bonus)}</li>`).join("")}</ul>
     </article>`).join("");
   }
 
-  function renderRegras() {
-    $("#lista-regras").innerHTML = D.regras.regras.map((r) => `<article class="card regra">
-      <h3>${esc(r.titulo)} ${selo(r.status)}</h3><p>${esc(r.texto)}</p><p class="card__meta">Fonte: ${esc(r.fonte)}</p></article>`).join("");
-    $("#lista-divergencias").innerHTML = D.regras.divergencias.map((d) => `<article class="card divergencia">
-      <h3>${esc(d.titulo)}</h3>
-      <dl><dt>Servidor</dt><dd>${esc(d.servidor)}</dd><dt>Wiki</dt><dd>${esc(d.wiki)}</dd><dt>Decisão</dt><dd>${esc(d.decisao)}</dd></dl>
-    </article>`).join("");
-  }
-
-  // ---------- busca ----------
-  function indice() {
-    const itens = [];
-    D.builds.forEach((b) => {
-      const c = classePorId(b.classe);
-      itens.push({ tipo: "Build", titulo: b.nome, alvo: `build-${b.id}`, acao: () => { estado.arquetipo = ""; estado.classe = ""; $("#filtro-classe").value = ""; renderFiltros(); renderBuilds(); },
-        texto: [b.nome, c && c.cargo, c && c.traco, ...b.memorias, ...b.memoriasComunidade, ...b.equipamento, ...b.rolls, ...b.raca.map((r) => r.nome), b.arma.texto, b.pontos.foco].join(" ") });
-    });
-    D.classes.forEach((c) => itens.push({ tipo: "Classe", titulo: `${c.cargo} (${c.traco})`, alvo: `classe-${c.id}`, texto: [c.cargo, c.traco, c.habilidade.nome, c.resumo, c.stat].join(" ") }));
-    D.stats.forEach((s) => s.marcos.forEach((m) => itens.push({ tipo: "Habilidade de stat", titulo: `${m.nome} (${s.original} ${m.pontos})`, alvo: "mecanicas", aba: "aba-stats", texto: [m.nome, m.efeito, s.nome, s.original].join(" ") })));
-    D.memorias.lista.forEach((m) => itens.push({ tipo: "Memória", titulo: `${m.nome} (${m.tier})`, alvo: "mecanicas", aba: "aba-memorias", texto: [m.nome, m.efeito].join(" ") }));
-    D.equipamentos.forEach((g) => g.itens.forEach((i) => itens.push({ tipo: "Equipamento", titulo: i.nome, alvo: "equipamentos", texto: [i.nome, i.slot, i.bonus].join(" ") })));
-    D.racas.forEach((r) => itens.push({ tipo: "Raça", titulo: r.nome, alvo: "mecanicas", aba: "aba-racas", texto: [r.nome, r.bonus].join(" ") }));
-    Object.entries(D.armas.tierList).forEach(([t, l]) => l.forEach((n) => itens.push({ tipo: `Arma tier ${t}`, titulo: n, alvo: "mecanicas", aba: "aba-armas", texto: n })));
-    D.armas.tipos.forEach((t) => itens.push({ tipo: "Tipo de arma", titulo: t.nome, alvo: "mecanicas", aba: "aba-armas", texto: t.nome }));
-    itens.forEach((i) => (i.n = norm(i.texto + " " + i.titulo)));
-    return itens;
-  }
-
-  function iniciarBusca() {
-    const idx = indice();
-    const input = $("#busca"), secao = $("#resultados-busca"), lista = $("#lista-resultados");
-    let ultimos = [];
-    const buscar = () => {
-      const termos = norm(input.value).split(/\s+/).filter(Boolean);
-      if (!termos.length) { secao.hidden = true; return; }
-      ultimos = idx.filter((i) => termos.every((t) => i.n.includes(t))).slice(0, 30);
-      secao.hidden = false;
-      lista.innerHTML = ultimos.length ? ultimos.map((r, k) =>
-        `<a href="#${esc(r.alvo)}" class="card resultado" data-k="${k}"><span class="item-nome">${esc(r.titulo)}</span><span class="tag">${esc(r.tipo)}</span></a>`).join("")
-        : `<p class="vazio">Nada encontrado para "${esc(input.value)}".</p>`;
-      $$(".resultado", lista).forEach((a) => a.addEventListener("click", (e) => {
-        e.preventDefault();
-        const r = ultimos[+a.dataset.k];
-        if (r.acao) r.acao();
-        if (r.aba) abrirAba(r.aba);
-        const el = document.getElementById(r.alvo);
-        if (el) { el.scrollIntoView(); el.classList.remove("destaque"); void el.offsetWidth; el.classList.add("destaque"); }
-      }));
-    };
-    input.addEventListener("input", buscar);
-    input.addEventListener("keydown", (e) => { if (e.key === "Enter" && ultimos.length) $(".resultado", lista).click(); });
-    $("#limpar-busca").addEventListener("click", () => { input.value = ""; secao.hidden = true; input.focus(); });
-  }
-
-  // ---------- menu ----------
-  function iniciarMenu() {
-    const btn = $(".menu-btn"), nav = $("#nav");
-    btn.addEventListener("click", () => { const ab = nav.classList.toggle("aberto"); btn.setAttribute("aria-expanded", ab); });
-    $$("#nav a").forEach((a) => a.addEventListener("click", () => { nav.classList.remove("aberto"); btn.setAttribute("aria-expanded", "false"); }));
+  // ---------- regras ----------
+  function paginaRegras() {
+    renderRegras();
+    if (location.hash) destacar(location.hash.slice(1));
   }
 
   // ---------- início ----------
+  const PAGINA = {
+    inicio: paginaInicio, classes: paginaClasses, builds: paginaBuilds, calculadora: paginaCalculadora,
+    mecanicas: paginaMecanicas, equipamentos: paginaEquipamentos, regras: paginaRegras
+  };
+
+  iniciarMenu();
   carregar().then(() => {
     aplicarConfig();
-    renderAtalhos();
-    renderClasses();
-    preencherSelectClasse();
-    renderFiltros();
-    renderBuilds();
-    iniciarCalc();
-    renderMecanicas();
-    renderEquip();
-    renderRegras();
-    iniciarBusca();
-    iniciarMenu();
-    if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+    (PAGINA[document.body.dataset.pagina] || (() => {}))();
   }).catch((err) => {
     console.error(err);
     document.getElementById("conteudo").insertAdjacentHTML("afterbegin",

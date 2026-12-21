@@ -3,189 +3,698 @@
     "id": "guerreiro-dps",
     "nome": "Guerreiro de Dano",
     "classe": "guerreiro",
-    "arquetipos": ["dps"],
-    "status": "wiki",
-    "pontos": { "foco": "Prowess até 100 (nível 50)", "depois": "Pontos após o nível 50: pendente de validação pelo servidor." },
-    "marcosChave": ["25 Battle Rhythm", "50 Skill Mastery", "75 Overdrive", "100 Bloodlust"],
-    "raca": [
-      { "nome": "Teyl", "motivo": "Pierce Damage +12%", "status": "pendente", "obs": "Só vale com arma de dano Pierce; a wiki não diz quais armas são Pierce." },
-      { "nome": "Saelith", "motivo": "SP Max +10, Skill Cooldown -8% (mais sword skills)", "status": "wiki" }
+    "arquetipos": [
+      "dps"
     ],
-    "arma": { "texto": "Arma livre. Use a tier list (Z/S) como referência; o tipo ideal está pendente de validação.", "status": "pendente" },
-    "memorias": ["King's Hammer", "Opportunist", "Poison Heart", "Memórias de skill", "Smith's Arm"],
+    "status": "wiki",
+    "pontos": {
+      "foco": "Prowess 80 (todos os pontos no nível 40)",
+      "distribuicao": {
+        "Prowess": 80
+      }
+    },
+    "marcosChave": [
+      "25 Battle Rhythm",
+      "50 Skill Mastery",
+      "75 Overdrive"
+    ],
+    "raca": [
+      {
+        "nome": "Teyl",
+        "motivo": "Pierce Damage +12%",
+        "status": "pendente",
+        "obs": "Só vale com arma de dano Pierce; a wiki não diz quais armas são Pierce."
+      },
+      {
+        "nome": "Saelith",
+        "motivo": "SP Max +10, Skill Cooldown -8% (mais sword skills)",
+        "status": "wiki"
+      }
+    ],
+    "arma": {
+      "texto": "Arma livre. Use a tier list (Z/S) como referência; o tipo ideal está pendente de validação.",
+      "status": "pendente"
+    },
+    "memorias": [
+      "King's Hammer",
+      "Opportunist",
+      "Poison Heart",
+      "Memórias de skill",
+      "Smith's Arm"
+    ],
     "memoriasComunidade": [],
-    "equipamento": ["Mighty Strap of Leather", "Circlet of the Taurus King", "Goldvein Mantle", "Moonwell Ring"],
-    "rolls": ["Damage", "Penetration", "Dano do tipo (Slash/Pierce/Blunt)"],
+    "equipamento": [
+      "Mighty Strap of Leather",
+      "Circlet of the Taurus King",
+      "Goldvein Mantle",
+      "Moonwell Ring"
+    ],
+    "rolls": [
+      "Damage",
+      "Penetration",
+      "Dano do tipo (Slash/Pierce/Blunt)"
+    ],
     "notas": [
       "Battle Rhythm recompensa completar a sequência básica: cada golpe aumenta o dano em 3%, até 15%.",
       "Overdrive (75) reduz o custo de SP das skills pela metade, o que combina com memórias de skill."
     ],
-    "comunidade": null
+    "comunidade": null,
+    "tipo": "foco",
+    "relacionadas": []
   },
   {
     "id": "guerreiro-critico",
     "nome": "Guerreiro Crítico",
     "classe": "guerreiro",
-    "arquetipos": ["critico", "dps"],
+    "arquetipos": [
+      "critico",
+      "dps"
+    ],
     "status": "wiki",
-    "pontos": { "foco": "Prowess até 100 (nível 50)", "depois": "Pontos após o nível 50: pendente de validação pelo servidor." },
-    "marcosChave": ["5/60: Crit Chance", "15/55: Crit Damage", "40: Crit Chance que acumula após críticos", "100 Bloodlust"],
-    "raca": [ { "nome": "Elf", "motivo": "Crit Chance +8%", "status": "wiki" } ],
-    "arma": { "texto": "Pendente de validação.", "status": "pendente" },
-    "memorias": ["Bloodletting", "Fine Edge", "Heartsap"],
-    "memoriasComunidade": ["Back Cut", "Regina's Venom"],
-    "equipamento": ["Ancient Charm", "Nightrune / Midnight Underarmor", "Moonshade Hood / Jerkin / Leggings", "Colonel's Greaves"],
-    "rolls": ["Crit Chance", "Crit Damage", "Damage"],
-    "notas": [ "Proeza tem vários desbloqueios de crítico ao longo do caminho, o que torna a classe boa para crítico mesmo focando só no stat da profissão." ],
-    "comunidade": { "titulo": "Experiment (Elf Warrior)", "resumo": "Nível 40, Prowess 80, arma Fairylight com Fire, memórias Heartsap, Bloodletting, Regina's Venom e Back Cut." }
+    "pontos": {
+      "foco": "Prowess 80 (todos os pontos no nível 40)",
+      "distribuicao": {
+        "Prowess": 80
+      }
+    },
+    "marcosChave": [
+      "5/60: Crit Chance",
+      "15/55: Crit Damage",
+      "40: Crit Chance que acumula após críticos"
+    ],
+    "raca": [
+      {
+        "nome": "Elf",
+        "motivo": "Crit Chance +8%",
+        "status": "wiki"
+      }
+    ],
+    "arma": {
+      "texto": "Pendente de validação.",
+      "status": "pendente"
+    },
+    "memorias": [
+      "Bloodletting",
+      "Fine Edge",
+      "Heartsap"
+    ],
+    "memoriasComunidade": [
+      "Back Cut",
+      "Regina's Venom"
+    ],
+    "equipamento": [
+      "Ancient Charm",
+      "Nightrune / Midnight Underarmor",
+      "Moonshade Hood / Jerkin / Leggings",
+      "Colonel's Greaves"
+    ],
+    "rolls": [
+      "Crit Chance",
+      "Crit Damage",
+      "Damage"
+    ],
+    "notas": [
+      "Proeza tem vários desbloqueios de crítico ao longo do caminho, o que torna a classe boa para crítico mesmo focando só no stat da profissão."
+    ],
+    "comunidade": {
+      "titulo": "Experiment (Elf Warrior)",
+      "resumo": "Nível 40, Prowess 80, arma Fairylight com Fire, memórias Heartsap, Bloodletting, Regina's Venom e Back Cut."
+    },
+    "tipo": "foco",
+    "relacionadas": []
   },
   {
     "id": "ladrao-critico",
     "nome": "Ladrão Crítico",
     "classe": "ladrao",
-    "arquetipos": ["critico", "dps"],
-    "status": "wiki",
-    "pontos": { "foco": "Agility até 100 (nível 50)", "depois": "Pontos após o nível 50: pendente de validação pelo servidor." },
-    "marcosChave": ["25 Light Feet", "45/60: Crit Chance", "75 Afterimage", "100 Lightning Flash"],
-    "raca": [
-      { "nome": "Elf", "motivo": "Crit Chance +8%", "status": "wiki" },
-      { "nome": "Revenant", "motivo": "Resist +5% (usado em builds Rogue da comunidade)", "status": "wiki" }
+    "arquetipos": [
+      "critico",
+      "dps"
     ],
-    "arma": { "texto": "Comunidade usa Dagger ou Rapier (ex.: Heartsplinter, tier Z). Pendente de validação.", "status": "pendente" },
-    "memorias": ["Bloodletting", "Bandages", "Fine Edge"],
-    "memoriasComunidade": ["Air Dash", "Back Cut"],
-    "equipamento": ["Ancient Charm", "Nightrune / Midnight Underarmor", "Moonshade Hood / Jerkin / Leggings", "Colonel's Greaves"],
-    "rolls": ["Crit Chance", "Crit Damage"],
+    "status": "wiki",
+    "pontos": {
+      "foco": "Agility 80 (todos os pontos no nível 40)",
+      "distribuicao": {
+        "Agility": 80
+      }
+    },
+    "marcosChave": [
+      "25 Light Feet",
+      "45/60: Crit Chance",
+      "75 Afterimage"
+    ],
+    "raca": [
+      {
+        "nome": "Elf",
+        "motivo": "Crit Chance +8%",
+        "status": "wiki"
+      },
+      {
+        "nome": "Revenant",
+        "motivo": "Resist +5% (usado em builds Rogue da comunidade)",
+        "status": "wiki"
+      }
+    ],
+    "arma": {
+      "texto": "Comunidade usa Dagger ou Rapier (ex.: Heartsplinter, tier Z). Pendente de validação.",
+      "status": "pendente"
+    },
+    "memorias": [
+      "Bloodletting",
+      "Bandages",
+      "Fine Edge"
+    ],
+    "memoriasComunidade": [
+      "Air Dash",
+      "Back Cut"
+    ],
+    "equipamento": [
+      "Ancient Charm",
+      "Nightrune / Midnight Underarmor",
+      "Moonshade Hood / Jerkin / Leggings",
+      "Colonel's Greaves"
+    ],
+    "rolls": [
+      "Crit Chance",
+      "Crit Damage"
+    ],
     "notas": [
       "Agilidade não dá crítico direto a cada 10 pontos (dá esquiva e velocidade). O crítico vem dos desbloqueios de 45 e 60, da raça, das memórias e do equipamento.",
       "Afterimage transforma esquivas perfeitas em golpes extras."
     ],
-    "comunidade": { "titulo": "ROGUE REVENANT crits (dagger or rapier)", "resumo": "Nível 40, Revenant, Agility 55 / Prowess 25, Heartsplinter, memórias Air Dash, Bandages, Bloodletting e Back Cut. Divide pontos, o que diverge da regra do servidor." }
+    "comunidade": null,
+    "tipo": "foco",
+    "relacionadas": [
+      "ladrao-critico-hibrido"
+    ]
   },
   {
     "id": "sobrevivente-tank",
     "nome": "Sobrevivente Tanque",
     "classe": "sobrevivente",
-    "arquetipos": ["tank"],
-    "status": "wiki",
-    "pontos": { "foco": "Survival até 100 (nível 50)", "depois": "Pontos após o nível 50: pendente de validação pelo servidor." },
-    "marcosChave": ["+2% HP a cada 10 pontos", "30/35/40: resistências por tipo", "65: +12,9 Max HP", "100 Battle Healing"],
-    "raca": [
-      { "nome": "Kindred", "motivo": "Max HP +10, Healing +12%", "status": "wiki" },
-      { "nome": "Revenant", "motivo": "Resist +5%", "status": "wiki" },
-      { "nome": "Dark Elf", "motivo": "Max HP +10", "status": "wiki" }
+    "arquetipos": [
+      "tank"
     ],
-    "arma": { "texto": "Escudo recomendado: Pagoda Shield ou Bullwark. Arma pendente de validação.", "status": "pendente" },
-    "memorias": ["Final Stand", "Iron Will", "Bandages", "Heartsap", "Fresh Kill"],
-    "memoriasComunidade": ["Counter Guard", "Open Wounds"],
-    "equipamento": ["Hallowed Cuirass", "Heartstone Harness", "Hallowed Crown", "Rotwalker Greaves", "Pagoda Shield", "Bullwark"],
-    "rolls": ["Max HP"],
-    "notas": [ "Second Wind (habilidade do traço) cura 10% abaixo de 20% de HP e limpa veneno e queimadura." ],
-    "comunidade": { "titulo": "Kindred Survivalist Bleed/Burn Tank Dagger (Lv 40)", "resumo": "Survival 45 / Prowess 25 / Command 10, Heartsplinter com Fire, memórias Bloodletting, Open Wounds, Bandages, Final Stand, Iron Will e Counter Guard. Divide pontos, o que diverge da regra do servidor." }
+    "status": "wiki",
+    "pontos": {
+      "foco": "Survival 80 (todos os pontos no nível 40)",
+      "distribuicao": {
+        "Survival": 80
+      }
+    },
+    "marcosChave": [
+      "+2% HP a cada 10 pontos",
+      "30/35/40: resistências por tipo",
+      "65: +12,9 Max HP"
+    ],
+    "raca": [
+      {
+        "nome": "Kindred",
+        "motivo": "Max HP +10, Healing +12%",
+        "status": "wiki"
+      },
+      {
+        "nome": "Revenant",
+        "motivo": "Resist +5%",
+        "status": "wiki"
+      },
+      {
+        "nome": "Dark Elf",
+        "motivo": "Max HP +10",
+        "status": "wiki"
+      }
+    ],
+    "arma": {
+      "texto": "Escudo recomendado: Pagoda Shield ou Bullwark. Arma pendente de validação.",
+      "status": "pendente"
+    },
+    "memorias": [
+      "Final Stand",
+      "Iron Will",
+      "Bandages",
+      "Heartsap",
+      "Fresh Kill"
+    ],
+    "memoriasComunidade": [
+      "Counter Guard",
+      "Open Wounds"
+    ],
+    "equipamento": [
+      "Hallowed Cuirass",
+      "Heartstone Harness",
+      "Hallowed Crown",
+      "Rotwalker Greaves",
+      "Pagoda Shield",
+      "Bullwark"
+    ],
+    "rolls": [
+      "Max HP"
+    ],
+    "notas": [
+      "Second Wind (habilidade do traço) cura 10% abaixo de 20% de HP e limpa veneno e queimadura."
+    ],
+    "comunidade": null,
+    "tipo": "foco",
+    "relacionadas": [
+      "sobrevivente-hibrido"
+    ]
   },
   {
     "id": "comandante-suporte",
     "nome": "Comandante de Party",
     "classe": "comandante",
-    "arquetipos": ["suporte"],
+    "arquetipos": [
+      "suporte"
+    ],
     "status": "wiki",
-    "pontos": { "foco": "Command até 100 (nível 50)", "depois": "Pontos após o nível 50: pendente de validação pelo servidor." },
-    "marcosChave": ["25 Formation", "50 Expose", "75 Inspire", "100 Hold the Line"],
-    "raca": [ { "nome": "Human", "motivo": "SP Regen +10%", "status": "pendente", "obs": "Sugestão pelo bônus; não confirmada por build validada." } ],
-    "arma": { "texto": "Pendente de validação.", "status": "pendente" },
-    "memorias": ["Lifeforce", "Taurus Roar"],
-    "memoriasComunidade": ["Lord's Command", "Pack Leader"],
+    "pontos": {
+      "foco": "Command 80 (todos os pontos no nível 40)",
+      "distribuicao": {
+        "Command": 80
+      }
+    },
+    "marcosChave": [
+      "25 Formation",
+      "50 Expose",
+      "75 Inspire"
+    ],
+    "raca": [
+      {
+        "nome": "Human",
+        "motivo": "SP Regen +10%",
+        "status": "pendente",
+        "obs": "Sugestão pelo bônus; não confirmada por build validada."
+      }
+    ],
+    "arma": {
+      "texto": "Pendente de validação.",
+      "status": "pendente"
+    },
+    "memorias": [
+      "Lifeforce",
+      "Taurus Roar"
+    ],
+    "memoriasComunidade": [
+      "Lord's Command",
+      "Pack Leader"
+    ],
     "equipamento": [],
-    "rolls": ["SP Regen", "Skill Cooldown"],
-    "notas": [ "Rally Cry (tecla G) dá +20% de dano à party por 30 s. Combine com Expose (50) no chefe." ],
-    "comunidade": null
+    "rolls": [
+      "SP Regen",
+      "Skill Cooldown"
+    ],
+    "notas": [
+      "Rally Cry (tecla G) dá +20% de dano à party por 30 s. Combine com Expose (50) no chefe."
+    ],
+    "comunidade": null,
+    "tipo": "foco",
+    "relacionadas": []
   },
   {
     "id": "domador-familiar",
     "nome": "Domador com Familiar",
     "classe": "domador",
-    "arquetipos": ["utilidade", "dps"],
+    "arquetipos": [
+      "utilidade",
+      "dps"
+    ],
     "status": "wiki",
-    "pontos": { "foco": "Taming até 100 (nível 50)", "depois": "Pontos após o nível 50: pendente de validação pelo servidor." },
-    "marcosChave": ["25: cooldown do familiar -25%", "50 Quick Bond", "75 Long Heart (montarias)", "100 Beast Master"],
+    "pontos": {
+      "foco": "Taming 80 (todos os pontos no nível 40)",
+      "distribuicao": {
+        "Taming": 80
+      }
+    },
+    "marcosChave": [
+      "25: cooldown do familiar -25%",
+      "50 Quick Bond",
+      "75 Long Heart (montarias)"
+    ],
     "raca": [],
-    "arma": { "texto": "Pendente de validação.", "status": "pendente" },
+    "arma": {
+      "texto": "Pendente de validação.",
+      "status": "pendente"
+    },
     "memorias": [],
-    "memoriasComunidade": ["Beast Whisperer", "Boarbane", "Shrug It Off", "Trophy Hunter"],
+    "memoriasComunidade": [
+      "Beast Whisperer",
+      "Boarbane",
+      "Shrug It Off",
+      "Trophy Hunter"
+    ],
     "equipamento": [],
     "rolls": [],
     "notas": [
       "Foco em Taming confirmado no Discord do servidor.",
       "Monstros do Floor 2 exigem 10 de Taming e os do Floor 3 exigem 20."
     ],
-    "comunidade": { "titulo": "Combat Beasttamer", "resumo": "Saelith, Taming 50 / Prowess 30, Boxing Day, memórias Final Stand, King's Hammer, Heartsap, Poison Heart e Opportunist. Divide pontos, o que diverge da regra do servidor." }
+    "comunidade": null,
+    "tipo": "foco",
+    "relacionadas": [
+      "domador-combate"
+    ]
   },
   {
     "id": "estrategista-penetracao",
     "nome": "Estrategista",
     "classe": "estrategista",
-    "arquetipos": ["utilidade", "critico"],
+    "arquetipos": [
+      "utilidade",
+      "critico"
+    ],
     "status": "wiki",
-    "pontos": { "foco": "Intelligence até 100 (nível 50)", "depois": "Pontos após o nível 50: pendente de validação pelo servidor." },
-    "marcosChave": ["10/70: Penetration", "40/45: Crit Chance e Crit Damage", "50 Analyze", "100 Bestiary Mastery"],
+    "pontos": {
+      "foco": "Intelligence 80 (todos os pontos no nível 40)",
+      "distribuicao": {
+        "Intelligence": 80
+      }
+    },
+    "marcosChave": [
+      "10/70: Penetration",
+      "40/45: Crit Chance e Crit Damage",
+      "50 Analyze"
+    ],
     "raca": [],
-    "arma": { "texto": "Pendente de validação.", "status": "pendente" },
-    "memorias": ["Bloodletting"],
+    "arma": {
+      "texto": "Pendente de validação.",
+      "status": "pendente"
+    },
+    "memorias": [
+      "Bloodletting"
+    ],
     "memoriasComunidade": [],
     "equipamento": [],
-    "rolls": ["Penetration", "SP Max"],
-    "notas": [ "Bônus por Bleed/Burn/Poison no alvo (60) combinam com Bloodletting e armas encantadas." ],
-    "comunidade": null
+    "rolls": [
+      "Penetration",
+      "SP Max"
+    ],
+    "notas": [
+      "Bônus por Bleed/Burn/Poison no alvo (60) combinam com Bloodletting e armas encantadas."
+    ],
+    "comunidade": null,
+    "tipo": "foco",
+    "relacionadas": []
   },
   {
     "id": "ferreiro-forja",
     "nome": "Ferreiro de Forja",
     "classe": "ferreiro",
-    "arquetipos": ["utilidade"],
+    "arquetipos": [
+      "utilidade"
+    ],
     "status": "wiki",
-    "pontos": { "foco": "Craftsmanship até 100 (nível 50)", "depois": "Pontos após o nível 50: pendente de validação pelo servidor." },
-    "marcosChave": ["25 Thrift", "50 Fine Make", "75 Enchant", "100 Masterpiece"],
+    "pontos": {
+      "foco": "Craftsmanship 80 (todos os pontos no nível 40)",
+      "distribuicao": {
+        "Craftsmanship": 80
+      }
+    },
+    "marcosChave": [
+      "25 Thrift",
+      "50 Fine Make",
+      "75 Enchant"
+    ],
     "raca": [],
-    "arma": { "texto": "Com 100 de Craftsmanship: 20% B, 9% A e 1% S na forja (Blacksmith tem 1,1x essas chances).", "status": "wiki" },
-    "memorias": ["Smith's Arm", "Fine Edge"],
+    "arma": {
+      "texto": "Com 100 de Craftsmanship: 20% B, 9% A e 1% S na forja (Blacksmith tem 1,1x essas chances).",
+      "status": "wiki"
+    },
+    "memorias": [
+      "Smith's Arm",
+      "Fine Edge"
+    ],
     "memoriasComunidade": [],
     "equipamento": [],
     "rolls": [],
-    "notas": [ "Hammer Followup às vezes incendeia o alvo com um ataque básico." ],
-    "comunidade": null
+    "notas": [
+      "Hammer Followup às vezes incendeia o alvo com um ataque básico."
+    ],
+    "comunidade": null,
+    "tipo": "foco",
+    "relacionadas": []
   },
   {
     "id": "alquimista-pocoes",
     "nome": "Alquimista",
     "classe": "alquimista",
-    "arquetipos": ["utilidade", "suporte"],
+    "arquetipos": [
+      "utilidade",
+      "suporte"
+    ],
     "status": "wiki",
-    "pontos": { "foco": "Brewing até 100 (nível 50)", "depois": "Pontos após o nível 50: pendente de validação pelo servidor." },
-    "marcosChave": ["25 Slow Steep", "50 Hidden Brew", "75 Potent Brews", "100 Philosophers' Draught"],
+    "pontos": {
+      "foco": "Brewing 80 (todos os pontos no nível 40)",
+      "distribuicao": {
+        "Brewing": 80
+      }
+    },
+    "marcosChave": [
+      "25 Slow Steep",
+      "50 Hidden Brew",
+      "75 Potent Brews"
+    ],
     "raca": [],
-    "arma": { "texto": "Pendente de validação.", "status": "pendente" },
+    "arma": {
+      "texto": "Pendente de validação.",
+      "status": "pendente"
+    },
     "memorias": [],
     "memoriasComunidade": [],
     "equipamento": [],
     "rolls": [],
-    "notas": [ "Splash Potions (tecla R) arremessa poções em aliados; aumenta a toxicidade." ],
-    "comunidade": null
+    "notas": [
+      "Splash Potions (tecla R) arremessa poções em aliados; aumenta a toxicidade."
+    ],
+    "comunidade": null,
+    "tipo": "foco",
+    "relacionadas": []
   },
   {
-    "id": "mestre-hibrido",
-    "nome": "Mestre dos Truques",
+    "id": "sobrevivente-hibrido",
+    "nome": "Sobrevivente Tanque Híbrido",
+    "classe": "sobrevivente",
+    "arquetipos": [
+      "tank"
+    ],
+    "status": "wiki",
+    "tipo": "alternativa",
+    "pontos": {
+      "foco": "Survival 45 / Prowess 25 / Command 10 (nível 40)",
+      "distribuicao": {
+        "Survival": 45,
+        "Prowess": 25,
+        "Command": 10
+      }
+    },
+    "marcosChave": [
+      "Survival 25 Danger Sense",
+      "Prowess 25 Battle Rhythm",
+      "Command 10: +0,4% dano para a party"
+    ],
+    "raca": [
+      {
+        "nome": "Kindred",
+        "motivo": "Max HP +10, Healing +12%",
+        "status": "wiki"
+      }
+    ],
+    "arma": {
+      "texto": "Heartsplinter (Dagger, tier Z) com encantamento Fire.",
+      "status": "wiki"
+    },
+    "memorias": [
+      "Final Stand",
+      "Iron Will",
+      "Bandages",
+      "Bloodletting"
+    ],
+    "memoriasComunidade": [
+      "Open Wounds",
+      "Counter Guard"
+    ],
+    "equipamento": [
+      "Hallowed Cuirass",
+      "Heartstone Harness"
+    ],
+    "rolls": [
+      "Max HP"
+    ],
+    "notas": [
+      "Tanque que também causa dano com sangramento e queimadura."
+    ],
+    "comunidade": {
+      "titulo": "Kindred Survivalist Bleed/Burn Tank Dagger (Lv 40)",
+      "resumo": "Build publicada na página de builds do site de referência."
+    },
+    "relacionadas": [
+      "sobrevivente-tank"
+    ]
+  },
+  {
+    "id": "ladrao-critico-hibrido",
+    "nome": "Ladrão Crítico Híbrido",
+    "classe": "ladrao",
+    "arquetipos": [
+      "critico",
+      "dps"
+    ],
+    "status": "wiki",
+    "tipo": "alternativa",
+    "pontos": {
+      "foco": "Agility 55 / Prowess 25 (nível 40)",
+      "distribuicao": {
+        "Agility": 55,
+        "Prowess": 25
+      }
+    },
+    "marcosChave": [
+      "Agility 25 Light Feet",
+      "Agility 45: +1,2% Crit Chance",
+      "Agility 50 Windrunner",
+      "Prowess 25 Battle Rhythm"
+    ],
+    "raca": [
+      {
+        "nome": "Revenant",
+        "motivo": "Resist +5%",
+        "status": "wiki"
+      },
+      {
+        "nome": "Elf",
+        "motivo": "Crit Chance +8%",
+        "status": "wiki"
+      }
+    ],
+    "arma": {
+      "texto": "Dagger ou Rapier. A comunidade usa Heartsplinter (tier Z).",
+      "status": "wiki"
+    },
+    "memorias": [
+      "Bandages",
+      "Bloodletting"
+    ],
+    "memoriasComunidade": [
+      "Air Dash",
+      "Back Cut"
+    ],
+    "equipamento": [
+      "Ancient Charm",
+      "Moonshade Hood / Jerkin / Leggings"
+    ],
+    "rolls": [
+      "Crit Chance",
+      "Crit Damage"
+    ],
+    "notas": [
+      "Abre mão de Afterimage (Agility 75) para ganhar Battle Rhythm."
+    ],
+    "comunidade": {
+      "titulo": "ROGUE REVENANT crits (dagger or rapier)",
+      "resumo": "Build publicada na página de builds do site de referência."
+    },
+    "relacionadas": [
+      "ladrao-critico"
+    ]
+  },
+  {
+    "id": "domador-combate",
+    "nome": "Domador de Combate",
+    "classe": "domador",
+    "arquetipos": [
+      "dps",
+      "utilidade"
+    ],
+    "status": "wiki",
+    "tipo": "alternativa",
+    "pontos": {
+      "foco": "Taming 50 / Prowess 30 (nível 40)",
+      "distribuicao": {
+        "Taming": 50,
+        "Prowess": 30
+      }
+    },
+    "marcosChave": [
+      "Taming 25: cooldown do familiar -25%",
+      "Taming 50 Quick Bond",
+      "Prowess 25 Battle Rhythm"
+    ],
+    "raca": [
+      {
+        "nome": "Saelith",
+        "motivo": "SP Max +10, Skill Cooldown -8%",
+        "status": "wiki"
+      }
+    ],
+    "arma": {
+      "texto": "A comunidade usa Boxing Day.",
+      "status": "wiki"
+    },
+    "memorias": [
+      "Final Stand",
+      "King's Hammer",
+      "Heartsap",
+      "Poison Heart",
+      "Opportunist"
+    ],
+    "memoriasComunidade": [
+      "Feint Reader"
+    ],
+    "equipamento": [],
+    "rolls": [
+      "Damage"
+    ],
+    "notas": [
+      "Abre mão de Long Heart (Taming 75, montarias) para lutar melhor junto com o familiar."
+    ],
+    "comunidade": {
+      "titulo": "Combat Beasttamer",
+      "resumo": "Build publicada na página de builds do site de referência."
+    },
+    "relacionadas": [
+      "domador-familiar"
+    ]
+  },
+  {
+    "id": "mestre-taming-command",
+    "nome": "Mestre dos Truques: Domesticação e Comando",
     "classe": "mestre",
-    "arquetipos": ["utilidade", "suporte"],
-    "status": "pendente",
-    "pontos": { "foco": "Sem stat de profissão: até 75 em cada stat, com +5 pontos a cada 10 níveis.", "depois": "Como a regra de foco do servidor se aplica a esta classe: pendente de validação." },
-    "marcosChave": ["Nenhum stat passa de 75 (sem habilidades de 100)"],
+    "arquetipos": [
+      "suporte",
+      "utilidade"
+    ],
+    "status": "wiki",
+    "tipo": "alternativa",
+    "pontos": {
+      "foco": "Taming 65 / Command 35 (nível 40, 100 pontos)",
+      "distribuicao": {
+        "Taming": 65,
+        "Command": 35
+      }
+    },
+    "marcosChave": [
+      "Taming 25 e 50 (Quick Bond)",
+      "Command 25 Formation",
+      "Nenhum stat passa de 75"
+    ],
     "raca": [],
-    "arma": { "texto": "Pendente de validação.", "status": "pendente" },
+    "arma": {
+      "texto": "A comunidade usa Peppermint (tier S) ou Hollybrand (tier B).",
+      "status": "wiki"
+    },
     "memorias": [],
-    "memoriasComunidade": ["Lord's Command", "Trophy Hunter"],
+    "memoriasComunidade": [
+      "Lord's Command",
+      "Trophy Hunter"
+    ],
     "equipamento": [],
     "rolls": [],
-    "notas": [],
-    "comunidade": { "titulo": "Jack of All Trades (vários autores)", "resumo": "Padrão mais repetido: nível 40 com Taming 65 / Command 35." }
+    "notas": [
+      "Mestre dos truques não tem stat de profissão, então divide pontos por natureza. Ganha +5 pontos a cada 10 níveis."
+    ],
+    "comunidade": {
+      "titulo": "Jack of All Trades (vários autores)",
+      "resumo": "Distribuição mais repetida na página de builds do site de referência."
+    },
+    "relacionadas": []
   }
 ]

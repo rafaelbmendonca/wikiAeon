@@ -1,126 +1,576 @@
 [
   {
-    "id": "prowess", "nome": "Proeza", "original": "Prowess",
+    "id": "prowess",
+    "nome": "Proeza",
+    "original": "Prowess",
     "por10": "+1% de dano",
     "marcos": [
-      { "pontos": 25, "nome": "Battle Rhythm", "efeito": "Cada golpe da sequência básica bate mais forte que o anterior, até +15% (3% por golpe)." },
-      { "pontos": 50, "nome": "Skill Mastery", "efeito": "Espera entre sword skills cai de 0,5 s para 0,4 s." },
-      { "pontos": 75, "nome": "Overdrive", "efeito": "Acertar uma skill custa 1 segmento de SP em vez de 2." },
-      { "pontos": 100, "nome": "Bloodlust", "efeito": "Cada golpe cura 3% do dano causado." }
+      {
+        "pontos": 25,
+        "nome": "Battle Rhythm",
+        "efeito": "Cada golpe da sequência básica bate mais forte que o anterior, até +15% (3% por golpe)."
+      },
+      {
+        "pontos": 50,
+        "nome": "Skill Mastery",
+        "efeito": "Espera entre sword skills cai de 0,5 s para 0,4 s."
+      },
+      {
+        "pontos": 75,
+        "nome": "Overdrive",
+        "efeito": "Acertar uma skill custa 1 segmento de SP em vez de 2."
+      },
+      {
+        "pontos": 100,
+        "nome": "Bloodlust",
+        "efeito": "Cada golpe cura 3% do dano causado."
+      }
     ],
     "desbloqueios": [
-      [5, "+0,65% Crit Chance"], [10, "+1,15% Damage"], [15, "+2,45% Crit Damage"], [20, "+3,15% Posture Damage"],
-      [30, "+5,1% SP de ataques básicos"], [35, "+4,3% dano em inimigos com postura quebrada"],
-      [40, "Após um crítico, +0,55% Crit Chance por 3 s (acumula 3x)"], [45, "+6% duração de Bleed/Burn/Poison"],
-      [55, "+2,7% Crit Damage, +1,65% Slash Damage"], [60, "+0,9% Crit Chance, +1,8% Pierce Damage"],
-      [65, "+1,95% Blunt Damage, +3,85% Posture Damage"], [70, "+1,75% Damage, +1,4% Penetration"]
+      [
+        5,
+        "+0,65% Crit Chance"
+      ],
+      [
+        10,
+        "+1,15% Damage"
+      ],
+      [
+        15,
+        "+2,45% Crit Damage"
+      ],
+      [
+        20,
+        "+3,15% Posture Damage"
+      ],
+      [
+        30,
+        "+5,1% SP de ataques básicos"
+      ],
+      [
+        35,
+        "+4,3% dano em inimigos com postura quebrada"
+      ],
+      [
+        40,
+        "Após um crítico, +0,55% Crit Chance por 3 s (acumula 3x)"
+      ],
+      [
+        45,
+        "+6% duração de Bleed/Burn/Poison"
+      ],
+      [
+        55,
+        "+2,7% Crit Damage, +1,65% Slash Damage"
+      ],
+      [
+        60,
+        "+0,9% Crit Chance, +1,8% Pierce Damage"
+      ],
+      [
+        65,
+        "+1,95% Blunt Damage, +3,85% Posture Damage"
+      ],
+      [
+        70,
+        "+1,75% Damage, +1,4% Penetration"
+      ]
     ]
   },
   {
-    "id": "agility", "nome": "Agilidade", "original": "Agility",
+    "id": "agility",
+    "nome": "Agilidade",
+    "original": "Agility",
     "por10": "-2% cooldown de esquiva, +1 de velocidade",
     "marcos": [
-      { "pontos": 25, "nome": "Light Feet", "efeito": "Cooldown de esquiva -20%." },
-      { "pontos": 50, "nome": "Windrunner", "efeito": "Corrida por 5 s fora de combate: 3x a velocidade de caminhada até parar ou entrar em luta." },
-      { "pontos": 75, "nome": "Afterimage", "efeito": "Esquivas deixam uma imagem que ataca uma vez com 100% do dano do ataque básico." },
-      { "pontos": 100, "nome": "Lightning Flash", "efeito": "Permite esquivar duas vezes seguidas." }
+      {
+        "pontos": 25,
+        "nome": "Light Feet",
+        "efeito": "Cooldown de esquiva -20%."
+      },
+      {
+        "pontos": 50,
+        "nome": "Windrunner",
+        "efeito": "Corrida por 5 s fora de combate: 3x a velocidade de caminhada até parar ou entrar em luta."
+      },
+      {
+        "pontos": 75,
+        "nome": "Afterimage",
+        "efeito": "Esquivas deixam uma imagem que ataca uma vez com 100% do dano do ataque básico."
+      },
+      {
+        "pontos": 100,
+        "nome": "Lightning Flash",
+        "efeito": "Permite esquivar duas vezes seguidas."
+      }
     ],
     "desbloqueios": [
-      [5, "+0,65 Speed"], [10, "+1,8% distância de esquiva"], [15, "+3,7% frames de esquiva"], [20, "-2,65% cooldown de esquiva"],
-      [30, "+1,7% Posture Reduction"], [35, "-1,8% Skill Cooldown"], [40, "+4,5% Posture Damage em parries"],
-      [45, "+1,2% Crit Chance"], [55, "+2,2% SP Regen, +0,8 Speed"], [60, "+0,9% Crit Chance, +4,45% SP de ataques básicos"],
-      [65, "+1,95% Pierce Damage, -3,2% cooldown de esquiva"], [70, "+4,14 SP Max, +2,75% SP Regen"]
+      [
+        5,
+        "+0,65 Speed"
+      ],
+      [
+        10,
+        "+1,8% distância de esquiva"
+      ],
+      [
+        15,
+        "+3,7% frames de esquiva"
+      ],
+      [
+        20,
+        "-2,65% cooldown de esquiva"
+      ],
+      [
+        30,
+        "+1,7% Posture Reduction"
+      ],
+      [
+        35,
+        "-1,8% Skill Cooldown"
+      ],
+      [
+        40,
+        "+4,5% Posture Damage em parries"
+      ],
+      [
+        45,
+        "+1,2% Crit Chance"
+      ],
+      [
+        55,
+        "+2,2% SP Regen, +0,8 Speed"
+      ],
+      [
+        60,
+        "+0,9% Crit Chance, +4,45% SP de ataques básicos"
+      ],
+      [
+        65,
+        "+1,95% Pierce Damage, -3,2% cooldown de esquiva"
+      ],
+      [
+        70,
+        "+4,14 SP Max, +2,75% SP Regen"
+      ]
     ]
   },
   {
-    "id": "craftsmanship", "nome": "Artesanato", "original": "Craftsmanship",
+    "id": "craftsmanship",
+    "nome": "Artesanato",
+    "original": "Craftsmanship",
     "por10": "Reparos mais baratos e melhores chances na forja",
     "marcos": [
-      { "pontos": 25, "nome": "Thrift", "efeito": "25% de chance de lingote extra ao fundir; reparos custam metade." },
-      { "pontos": 50, "nome": "Fine Make", "efeito": "Dobra um stat extra das armas que você forja." },
-      { "pontos": 75, "nome": "Enchant", "efeito": "Aplica Fire, Poison ou Paralysis a uma arma no ferreiro." },
-      { "pontos": 100, "nome": "Masterpiece", "efeito": "Armas forjadas ganham um stat extra (50% mais forte, Fine Make pode dobrá-lo) e podem receber nome." }
+      {
+        "pontos": 25,
+        "nome": "Thrift",
+        "efeito": "25% de chance de lingote extra ao fundir; reparos custam metade."
+      },
+      {
+        "pontos": 50,
+        "nome": "Fine Make",
+        "efeito": "Dobra um stat extra das armas que você forja."
+      },
+      {
+        "pontos": 75,
+        "nome": "Enchant",
+        "efeito": "Aplica Fire, Poison ou Paralysis a uma arma no ferreiro."
+      },
+      {
+        "pontos": 100,
+        "nome": "Masterpiece",
+        "efeito": "Armas forjadas ganham um stat extra (50% mais forte, Fine Make pode dobrá-lo) e podem receber nome."
+      }
     ],
     "desbloqueios": [
-      [5, "Whetstone Habit: +0,85% Penetration"], [10, "True Balance: +1,35% Blunt Damage"], [15, "Keen Point: +1,45% Pierce Damage"],
-      [20, "True Edge: +1,9% Slash Damage"], [30, "Forge Sense: mais chance de tier alto na forja"], [35, "Smith's Arm: +2,1% Damage"],
-      [40, "Fine Edge: +3,8% Crit Damage"], [45, "+4,8% Posture Damage"], [55, "+10,9 Max HP, +0,55% Resist"],
-      [60, "+1,5% Posture Reduction, +1,5% Slash Resist"], [65, "+1,6% Pierce Resist, +0,65% Resist"], [70, "+1,75% Blunt Resist, +0,14% HP Regen"]
+      [
+        5,
+        "Whetstone Habit: +0,85% Penetration"
+      ],
+      [
+        10,
+        "True Balance: +1,35% Blunt Damage"
+      ],
+      [
+        15,
+        "Keen Point: +1,45% Pierce Damage"
+      ],
+      [
+        20,
+        "True Edge: +1,9% Slash Damage"
+      ],
+      [
+        30,
+        "Forge Sense: mais chance de tier alto na forja"
+      ],
+      [
+        35,
+        "Smith's Arm: +2,1% Damage"
+      ],
+      [
+        40,
+        "Fine Edge: +3,8% Crit Damage"
+      ],
+      [
+        45,
+        "+4,8% Posture Damage"
+      ],
+      [
+        55,
+        "+10,9 Max HP, +0,55% Resist"
+      ],
+      [
+        60,
+        "+1,5% Posture Reduction, +1,5% Slash Resist"
+      ],
+      [
+        65,
+        "+1,6% Pierce Resist, +0,65% Resist"
+      ],
+      [
+        70,
+        "+1,75% Blunt Resist, +0,14% HP Regen"
+      ]
     ]
   },
   {
-    "id": "command", "nome": "Comando", "original": "Command",
+    "id": "command",
+    "nome": "Comando",
+    "original": "Command",
     "por10": "+0,5% de dano para a party",
     "marcos": [
-      { "pontos": 25, "nome": "Formation", "efeito": "Você e a party num raio de 40 studs recebem 5% menos dano." },
-      { "pontos": 50, "nome": "Expose", "efeito": "Tecla X no monstro travado: ele causa 10% menos e recebe 10% mais dano por 30 s (recarga de 5 min)." },
-      { "pontos": 75, "nome": "Inspire", "efeito": "Você e a party próxima ganham 20% mais SP." },
-      { "pontos": 100, "nome": "Hold the Line", "efeito": "Ninguém da party cai abaixo de 1 HP por 30 s, uma vez por luta de chefe." }
+      {
+        "pontos": 25,
+        "nome": "Formation",
+        "efeito": "Você e a party num raio de 40 studs recebem 5% menos dano."
+      },
+      {
+        "pontos": 50,
+        "nome": "Expose",
+        "efeito": "Tecla X no monstro travado: ele causa 10% menos e recebe 10% mais dano por 30 s (recarga de 5 min)."
+      },
+      {
+        "pontos": 75,
+        "nome": "Inspire",
+        "efeito": "Você e a party próxima ganham 20% mais SP."
+      },
+      {
+        "pontos": 100,
+        "nome": "Hold the Line",
+        "efeito": "Ninguém da party cai abaixo de 1 HP por 30 s, uma vez por luta de chefe."
+      }
     ],
     "desbloqueios": [
-      [5, "+1,7% SP Regen"], [10, "+0,4% dano para você e a party (40 studs)"], [15, "+3,7% Paralysis Resist"], [20, "+0,5% Resist"],
-      [30, "+15,8 Max HP"], [35, "+4,2% Healing"], [40, "+1,9% Posture Reduction"], [45, "+4,8% Posture Damage"],
-      [55, "+1,35% Posture Reduction, +3,25% Posture Damage em parries"], [60, "+2,35% SP Regen, +4,45% SP de ataques básicos"],
-      [65, "-1,6% Skill Cooldown, +0,8 SP ao acertar skill"], [70, "+0,14% HP Regen, +4,15 SP Max"]
+      [
+        5,
+        "+1,7% SP Regen"
+      ],
+      [
+        10,
+        "+0,4% dano para você e a party (40 studs)"
+      ],
+      [
+        15,
+        "+3,7% Paralysis Resist"
+      ],
+      [
+        20,
+        "+0,5% Resist"
+      ],
+      [
+        30,
+        "+15,8 Max HP"
+      ],
+      [
+        35,
+        "+4,2% Healing"
+      ],
+      [
+        40,
+        "+1,9% Posture Reduction"
+      ],
+      [
+        45,
+        "+4,8% Posture Damage"
+      ],
+      [
+        55,
+        "+1,35% Posture Reduction, +3,25% Posture Damage em parries"
+      ],
+      [
+        60,
+        "+2,35% SP Regen, +4,45% SP de ataques básicos"
+      ],
+      [
+        65,
+        "-1,6% Skill Cooldown, +0,8 SP ao acertar skill"
+      ],
+      [
+        70,
+        "+0,14% HP Regen, +4,15 SP Max"
+      ]
     ]
   },
   {
-    "id": "survival", "nome": "Sobrevivência", "original": "Survival",
+    "id": "survival",
+    "nome": "Sobrevivência",
+    "original": "Survival",
     "por10": "+2% de HP máximo",
     "marcos": [
-      { "pontos": 25, "nome": "Danger Sense", "efeito": "Aviso quando um monstro (não chefe) prepara um golpe em você." },
-      { "pontos": 50, "nome": "Hiding", "efeito": "Tecla C: fica invisível para monstros e para a maioria dos jogadores por 30 s." },
-      { "pontos": 75, "nome": "Searching", "efeito": "Tecla Z: revela pegadas, emboscadas e jogadores escondidos por 60 s." },
-      { "pontos": 100, "nome": "Battle Healing", "efeito": "Em combate, recupera 1% do HP máximo a cada 3 s." }
+      {
+        "pontos": 25,
+        "nome": "Danger Sense",
+        "efeito": "Aviso quando um monstro (não chefe) prepara um golpe em você."
+      },
+      {
+        "pontos": 50,
+        "nome": "Hiding",
+        "efeito": "Tecla C: fica invisível para monstros e para a maioria dos jogadores por 30 s."
+      },
+      {
+        "pontos": 75,
+        "nome": "Searching",
+        "efeito": "Tecla Z: revela pegadas, emboscadas e jogadores escondidos por 60 s."
+      },
+      {
+        "pontos": 100,
+        "nome": "Battle Healing",
+        "efeito": "Em combate, recupera 1% do HP máximo a cada 3 s."
+      }
     ],
     "desbloqueios": [
-      [5, "Weathered: +8,4 Max HP"], [10, "+0,45% Resist"], [15, "+0,1% HP Regen"], [20, "+2,65% Healing"],
-      [30, "+1,7% Slash Resist"], [35, "+1,8% Blunt Resist"], [40, "+1,9% Pierce Resist"], [45, "+6% Poison Resist"],
-      [55, "+4,1% Poison e Paralysis Resist"], [60, "+1,5% Blunt Resist, +1,5% Posture Reduction"],
-      [65, "+12,9 Max HP, +3,85% Posture Damage"], [70, "+0,14% HP Regen, +5,2% frames de esquiva"]
+      [
+        5,
+        "Weathered: +8,4 Max HP"
+      ],
+      [
+        10,
+        "+0,45% Resist"
+      ],
+      [
+        15,
+        "+0,1% HP Regen"
+      ],
+      [
+        20,
+        "+2,65% Healing"
+      ],
+      [
+        30,
+        "+1,7% Slash Resist"
+      ],
+      [
+        35,
+        "+1,8% Blunt Resist"
+      ],
+      [
+        40,
+        "+1,9% Pierce Resist"
+      ],
+      [
+        45,
+        "+6% Poison Resist"
+      ],
+      [
+        55,
+        "+4,1% Poison e Paralysis Resist"
+      ],
+      [
+        60,
+        "+1,5% Blunt Resist, +1,5% Posture Reduction"
+      ],
+      [
+        65,
+        "+12,9 Max HP, +3,85% Posture Damage"
+      ],
+      [
+        70,
+        "+0,14% HP Regen, +5,2% frames de esquiva"
+      ]
     ]
   },
   {
-    "id": "intelligence", "nome": "Inteligência", "original": "Intelligence",
+    "id": "intelligence",
+    "nome": "Inteligência",
+    "original": "Intelligence",
     "por10": "+4 de SP máximo (cada 10 de SP Max = 1 segmento)",
     "marcos": [
-      { "pontos": 25, "nome": "Appraisal", "efeito": "Mostra detalhes de itens de outros (Bazaar, bolsas caídas) e o equipamento de jogadores travados." },
-      { "pontos": 50, "nome": "Analyze", "efeito": "Ao travar num monstro (incluindo chefes), vê nível, HP, postura e tipo de dano." },
-      { "pontos": 75, "nome": "Mind's Eye", "efeito": "Vê monstros e jogadores através de paredes num raio de 40 studs (quem usa Hiding continua oculto)." },
-      { "pontos": 100, "nome": "Bestiary Mastery", "efeito": "Monstros dominados dropam loot 25% mais vezes, e itens raros o dobro." }
+      {
+        "pontos": 25,
+        "nome": "Appraisal",
+        "efeito": "Mostra detalhes de itens de outros (Bazaar, bolsas caídas) e o equipamento de jogadores travados."
+      },
+      {
+        "pontos": 50,
+        "nome": "Analyze",
+        "efeito": "Ao travar num monstro (incluindo chefes), vê nível, HP, postura e tipo de dano."
+      },
+      {
+        "pontos": 75,
+        "nome": "Mind's Eye",
+        "efeito": "Vê monstros e jogadores através de paredes num raio de 40 studs (quem usa Hiding continua oculto)."
+      },
+      {
+        "pontos": 100,
+        "nome": "Bestiary Mastery",
+        "efeito": "Monstros dominados dropam loot 25% mais vezes, e itens raros o dobro."
+      }
     ],
     "desbloqueios": [
-      [5, "+2,5 SP Max"], [10, "+0,9% Penetration"], [15, "+1,95% SP Regen"], [20, "+0,65 SP quando uma skill acerta"],
-      [30, "+5,1% duração de Bleed/Burn/Poison"], [35, "-1,8% Skill Cooldown"], [40, "+1,15% Crit Chance"], [45, "+4% Crit Damage"],
-      [55, "+3,25% Posture Damage e dano em postura quebrada"], [60, "+0,75% dano por Bleed/Burn/Poison no alvo; +4,45% duração"],
-      [65, "+3,85% Posture Damage em parries; -3,2% cooldown de esquiva"], [70, "+1,4% Penetration; +4,15% Posture Damage"]
+      [
+        5,
+        "+2,5 SP Max"
+      ],
+      [
+        10,
+        "+0,9% Penetration"
+      ],
+      [
+        15,
+        "+1,95% SP Regen"
+      ],
+      [
+        20,
+        "+0,65 SP quando uma skill acerta"
+      ],
+      [
+        30,
+        "+5,1% duração de Bleed/Burn/Poison"
+      ],
+      [
+        35,
+        "-1,8% Skill Cooldown"
+      ],
+      [
+        40,
+        "+1,15% Crit Chance"
+      ],
+      [
+        45,
+        "+4% Crit Damage"
+      ],
+      [
+        55,
+        "+3,25% Posture Damage e dano em postura quebrada"
+      ],
+      [
+        60,
+        "+0,75% dano por Bleed/Burn/Poison no alvo; +4,45% duração"
+      ],
+      [
+        65,
+        "+3,85% Posture Damage em parries; -3,2% cooldown de esquiva"
+      ],
+      [
+        70,
+        "+1,4% Penetration; +4,15% Posture Damage"
+      ]
     ]
   },
   {
-    "id": "brewing", "nome": "Preparo", "original": "Brewing",
+    "id": "brewing",
+    "nome": "Preparo",
+    "original": "Brewing",
     "por10": "+1,5% de força das poções",
     "marcos": [
-      { "pontos": 25, "nome": "Slow Steep", "efeito": "Poções bebidas duram 50% mais." },
-      { "pontos": 50, "nome": "Hidden Brew", "efeito": "Permite preparar poções contaminadas (tainted)." },
-      { "pontos": 75, "nome": "Potent Brews", "efeito": "Poções que você prepara ficam 20% mais fortes para quem beber." },
-      { "pontos": 100, "nome": "Philosophers' Draught", "efeito": "A barra de Toxicidade comporta o dobro." }
+      {
+        "pontos": 25,
+        "nome": "Slow Steep",
+        "efeito": "Poções bebidas duram 50% mais."
+      },
+      {
+        "pontos": 50,
+        "nome": "Hidden Brew",
+        "efeito": "Permite preparar poções contaminadas (tainted)."
+      },
+      {
+        "pontos": 75,
+        "nome": "Potent Brews",
+        "efeito": "Poções que você prepara ficam 20% mais fortes para quem beber."
+      },
+      {
+        "pontos": 100,
+        "nome": "Philosophers' Draught",
+        "efeito": "A barra de Toxicidade comporta o dobro."
+      }
     ],
     "desbloqueios": [
-      [5, "+2,1% Healing"], [10, "+3,4% Poison Resist"], [15, "+1,95% SP Regen"], [20, "+1,5% Potion Strength"],
-      [30, "+0,85% dano por Bleed/Burn/Poison no alvo"], [35, "+5,4% duração de Bleed/Burn/Poison"],
-      [40, "+0,95% dano por Bleed/Burn/Poison no alvo"], [45, "+0,16% HP Regen"], [55, "+4,1% Poison e Paralysis Resist"],
-      [60, "+0,12% HP Regen, +11,9 Max HP"], [65, "+3,85% dano em postura quebrada, +0,8% dano por Bleed/Burn/Poison"],
-      [70, "+4,15 SP Max, +2,75% SP Regen"]
+      [
+        5,
+        "+2,1% Healing"
+      ],
+      [
+        10,
+        "+3,4% Poison Resist"
+      ],
+      [
+        15,
+        "+1,95% SP Regen"
+      ],
+      [
+        20,
+        "+1,5% Potion Strength"
+      ],
+      [
+        30,
+        "+0,85% dano por Bleed/Burn/Poison no alvo"
+      ],
+      [
+        35,
+        "+5,4% duração de Bleed/Burn/Poison"
+      ],
+      [
+        40,
+        "+0,95% dano por Bleed/Burn/Poison no alvo"
+      ],
+      [
+        45,
+        "+0,16% HP Regen"
+      ],
+      [
+        55,
+        "+4,1% Poison e Paralysis Resist"
+      ],
+      [
+        60,
+        "+0,12% HP Regen, +11,9 Max HP"
+      ],
+      [
+        65,
+        "+3,85% dano em postura quebrada, +0,8% dano por Bleed/Burn/Poison"
+      ],
+      [
+        70,
+        "+4,15 SP Max, +2,75% SP Regen"
+      ]
     ]
   },
   {
-    "id": "taming", "nome": "Domesticação", "original": "Taming",
+    "id": "taming",
+    "nome": "Domesticação",
+    "original": "Taming",
     "por10": "+10% na habilidade do familiar; animais gostam 4% mais de você",
     "marcos": [
-      { "pontos": 25, "nome": "Taming 25", "efeito": "Cooldown da habilidade do familiar -25%." },
-      { "pontos": 50, "nome": "Quick Bond", "efeito": "Descrição diverge entre as páginas da wiki (ver Divergências). Pendente de validação.", "status": "pendente" },
-      { "pontos": 75, "nome": "Long Heart", "efeito": "Permite domesticar montarias." },
-      { "pontos": 100, "nome": "Beast Master", "efeito": "A cada 3 s o familiar ataca o último alvo que você acertou (até 60 studs) ou o chefe. Contra duelistas ou quem está fora da sua party/guild, ataca a cada 6 s com metade do dano." }
+      {
+        "pontos": 25,
+        "nome": "Taming 25",
+        "efeito": "Cooldown da habilidade do familiar -25%."
+      },
+      {
+        "pontos": 50,
+        "nome": "Quick Bond",
+        "efeito": "Opcional: ao morrer, você pode sacrificar o familiar no seu lugar e renascer exatamente onde morreu, economizando um Coração Cardinal (Cardinal Heart). Recarga de 1 hora."
+      },
+      {
+        "pontos": 75,
+        "nome": "Long Heart",
+        "efeito": "Permite domesticar montarias."
+      },
+      {
+        "pontos": 100,
+        "nome": "Beast Master",
+        "efeito": "A cada 3 s o familiar ataca o último alvo que você acertou (até 60 studs) ou o chefe. Contra duelistas ou quem está fora da sua party/guild, ataca a cada 6 s com metade do dano."
+      }
     ],
     "desbloqueios": [],
     "obs": "Monstros do Floor 2 exigem 10 de Taming e os do Floor 3 exigem 20. Desbloqueios a cada 5 pontos não estão listados na wiki."

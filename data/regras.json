@@ -2,24 +2,25 @@
   "regras": [
     {
       "id": "foco-profissao",
-      "titulo": "Foco total no stat da profissão",
-      "texto": "Ao seguir uma profissão (traço), o normal no servidor é investir todos os pontos de status no stat daquela profissão, porque são esses pontos que liberam as habilidades de profissão. Exemplo: um Domador de Bestas (Beasttamer) coloca todos os pontos em Domesticação (Taming).",
+      "titulo": "Sugestão: foco no stat da profissão",
+      "texto": "O servidor sugere investir todos os pontos de status no stat da profissão (traço), porque são esses pontos que liberam as habilidades dela. Exemplo: um Domador de Bestas (Beasttamer) coloca tudo em Domesticação (Taming). Não é obrigatório: a página de builds também traz builds alternativas que dividem pontos entre stats.",
+      "fonte": "Discord do servidor",
+      "status": "sugestao"
+    },
+    {
+      "id": "nivel-maximo",
+      "titulo": "Nível máximo atual: 40",
+      "texto": "Com 2 pontos por nível, o máximo hoje é 80 pontos (100 para o Mestre dos truques). O stat da profissão chega a 80, então as habilidades de 75 pontos já são alcançáveis e as de 100 ainda não. A calculadora respeita esse limite.",
+      "fonte": "Discord do servidor",
+      "status": "servidor"
+    },
+    {
+      "id": "quick-bond",
+      "titulo": "Quick Bond (Domesticação 50)",
+      "texto": "Habilidade opcional: ao morrer, você escolhe sacrificar o familiar no seu lugar e renasce exatamente onde morreu, economizando um Coração Cardinal (Cardinal Heart). Recarga de 1 hora.",
       "fonte": "Discord do servidor",
       "status": "servidor"
     }
   ],
-  "divergencias": [
-    {
-      "titulo": "Builds da comunidade dividem pontos entre stats",
-      "servidor": "Todos os pontos vão para o stat da profissão.",
-      "wiki": "Várias builds publicadas na página de builds do site de referência dividem os pontos (ex.: Kindred Survivalist com Survival 45 / Prowess 25 / Command 10 no nível 40).",
-      "decisao": "Prevalece a regra do servidor. As builds da comunidade aparecem apenas como referência."
-    },
-    {
-      "titulo": "Quick Bond (Domesticação 50) descrito de duas formas",
-      "servidor": "Sem posição do servidor ainda.",
-      "wiki": "A página do traço Beasttamer diz que você sacrifica um familiar para reviver após morrer (uma vez por dia do jogo, 1 hora). O guia de Taming diz que o familiar recebe o golpe fatal no seu lugar e que dá para desativar.",
-      "decisao": "Pendente de validação no jogo."
-    }
-  ]
+  "divergencias": []
 }

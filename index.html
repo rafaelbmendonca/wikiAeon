@@ -3,152 +3,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AEON Wiki · Builds de LinkStart</title>
-  <meta name="description" content="Wiki de builds do servidor AEON para LinkStart: classes, builds por arquétipo, mecânicas e calculadora de stats.">
+  <title>Início · AEON Wiki</title>
+  <meta name="description" content="Wiki de builds do servidor AEON para LinkStart.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0a12'/%3E%3Cpath d='M16 4l3 9 9 3-9 3-3 9-3-9-9-3 9-3z' fill='%239b7bff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-pagina="inicio">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-
   <header class="topo">
     <div class="topo__inner">
-      <a href="#inicio" class="marca" aria-label="Início">
+      <a href="index.html" class="marca" aria-label="Início">
         <span class="marca__emblema" aria-hidden="true">✧</span>
         <span class="marca__nome" data-bind="nomeServidor">AEON</span>
       </a>
       <button class="menu-btn" aria-expanded="false" aria-controls="nav" type="button">Menu</button>
       <nav id="nav" class="nav">
-        <a href="#classes">Classes</a>
-        <a href="#builds">Builds</a>
-        <a href="#calculadora">Calculadora</a>
-        <a href="#mecanicas">Mecânicas</a>
-        <a href="#equipamentos">Equipamentos</a>
-        <a href="#regras">Regras</a>
+        <a href="index.html" aria-current="page">Início</a>
+        <a href="classes.html">Classes</a>
+        <a href="builds.html">Builds</a>
+        <a href="calculadora.html">Calculadora</a>
+        <a href="mecanicas.html">Mecânicas</a>
+        <a href="equipamentos.html">Equipamentos</a>
+        <a href="regras.html">Regras</a>
         <a class="btn btn--discord nav__discord" data-bind-href="discordConvite" target="_blank" rel="noopener">Discord</a>
       </nav>
     </div>
   </header>
 
   <main id="conteudo">
-    <section id="inicio" class="hero">
+    <section class="hero">
       <div class="hero__fundo" aria-hidden="true">イオン</div>
       <div class="hero__inner">
         <p class="hero__kicker">Wiki do servidor · LinkStart</p>
         <h1 class="hero__titulo"><span data-bind="nomeServidor">AEON</span></h1>
         <p class="hero__sub">Builds, classes e mecânicas reunidas num só lugar. O que vem do nosso Discord tem prioridade sobre a wiki externa.</p>
-
         <form class="busca" role="search" onsubmit="return false">
           <label for="busca" class="sr">Buscar builds, classes, memórias ou equipamentos</label>
           <input id="busca" type="search" placeholder="Buscar: Prowess, Elf, Final Stand, Heartsplinter..." autocomplete="off">
         </form>
-
+        <div id="resultados-busca" class="resultados-hero" hidden>
+          <div id="lista-resultados" class="resultados"></div>
+        </div>
+        <p class="hero__rotulo">Builds por arquétipo</p>
         <div class="atalhos" id="atalhos" aria-label="Atalhos por arquétipo"></div>
-
         <div class="hero__acoes">
-          <a class="btn btn--primario" href="#builds">Ver builds</a>
+          <a class="btn btn--primario" href="builds.html">Ver todas as builds</a>
           <a class="btn btn--discord" data-bind-href="discordConvite" target="_blank" rel="noopener">Entrar no Discord</a>
         </div>
       </div>
     </section>
-
-    <section id="resultados-busca" class="secao" hidden>
-      <div class="secao__cab">
-        <h2>Resultados da busca</h2>
-        <button class="btn btn--fantasma" id="limpar-busca" type="button">Limpar busca</button>
-      </div>
-      <div id="lista-resultados" class="resultados"></div>
+    <section class="secao">
+      <div class="secao__cab"><h2>Explorar a wiki</h2></div>
+      <div class="grade grade--paginas" id="lista-paginas"></div>
     </section>
-
-    <section id="classes" class="secao">
-      <div class="secao__cab">
-        <h2>Classes do servidor</h2>
-        <p class="secao__desc">Cada cargo de classe do Discord corresponde a um traço (Trait) do jogo. O traço eleva o limite do seu stat de 75 para 100.</p>
-      </div>
-      <div class="grade grade--classes" id="lista-classes"></div>
-    </section>
-
-    <section id="builds" class="secao">
-      <div class="secao__cab">
-        <h2>Builds</h2>
-        <p class="secao__desc">Filtre por arquétipo ou classe. Cada informação tem um selo que indica de onde ela vem.</p>
-      </div>
-      <div class="filtros" role="group" aria-label="Filtros de builds">
-        <div class="chips" id="filtro-arquetipo"></div>
-        <label class="select">
-          <span class="sr">Filtrar por classe</span>
-          <select id="filtro-classe"><option value="">Todas as classes</option></select>
-        </label>
-      </div>
-      <div class="legenda" id="legenda"></div>
-      <div class="grade grade--builds" id="lista-builds"></div>
-      <p class="vazio" id="builds-vazio" hidden>Nenhuma build com esses filtros.</p>
-    </section>
-
-    <section id="calculadora" class="secao">
-      <div class="secao__cab">
-        <h2>Calculadora de pontos de stat</h2>
-        <p class="secao__desc">2 pontos por nível. Limite de 75 por stat, ou 100 no stat do seu traço. Mestre dos truques ganha +5 pontos a cada 10 níveis.</p>
-      </div>
-      <div class="calc">
-        <div class="calc__controles">
-          <label>Classe
-            <select id="calc-classe"></select>
-          </label>
-          <label>Nível
-            <input id="calc-nivel" type="number" min="1" max="100" value="40" inputmode="numeric">
-          </label>
-          <button class="btn btn--fantasma" id="calc-foco" type="button">Aplicar regra do servidor (foco na profissão)</button>
-          <button class="btn btn--fantasma" id="calc-zerar" type="button">Zerar</button>
-        </div>
-        <div class="calc__resumo" id="calc-resumo" aria-live="polite"></div>
-        <div class="calc__stats" id="calc-stats"></div>
-        <div class="calc__saida">
-          <h3>Habilidades liberadas</h3>
-          <ul id="calc-habilidades" class="lista-hab"></ul>
-          <button class="btn btn--primario" id="calc-copiar" type="button">Copiar distribuição</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="mecanicas" class="secao">
-      <div class="secao__cab">
-        <h2>Mecânicas rápidas</h2>
-        <p class="secao__desc">Resumo da wiki de referência para consulta rápida.</p>
-      </div>
-      <div class="abas" role="tablist" id="abas-mecanicas">
-        <button role="tab" aria-selected="true" data-aba="aba-stats">Stats</button>
-        <button role="tab" aria-selected="false" data-aba="aba-memorias">Memórias</button>
-        <button role="tab" aria-selected="false" data-aba="aba-armas">Armas</button>
-        <button role="tab" aria-selected="false" data-aba="aba-racas">Raças</button>
-      </div>
-      <div class="aba" id="aba-stats" role="tabpanel"></div>
-      <div class="aba" id="aba-memorias" role="tabpanel" hidden></div>
-      <div class="aba" id="aba-armas" role="tabpanel" hidden></div>
-      <div class="aba" id="aba-racas" role="tabpanel" hidden></div>
-    </section>
-
-    <section id="equipamentos" class="secao">
-      <div class="secao__cab">
-        <h2>Equipamentos de destaque</h2>
-        <p class="secao__desc">Peças com bônus relevantes para cada arquétipo, segundo a wiki de referência.</p>
-      </div>
-      <div class="grade grade--equip" id="lista-equip"></div>
-    </section>
-
-    <section id="regras" class="secao">
-      <div class="secao__cab">
-        <h2>Regras do servidor e divergências</h2>
-        <p class="secao__desc">Quando a wiki externa e o Discord discordam, vale o Discord.</p>
-      </div>
+    <section class="secao">
+      <div class="secao__cab"><h2>Avisos do servidor</h2></div>
       <div id="lista-regras" class="regras"></div>
-      <h3 class="sub">Divergências encontradas</h3>
-      <div id="lista-divergencias" class="regras"></div>
     </section>
   </main>
 
   <footer class="rodape">
-    <p><span data-bind="nomeServidor">AEON</span> · atualizado em <span data-bind="atualizadoEm"></span></p>
+    <p><span data-bind="nomeServidor">AEON</span> · atualizado em <span data-bind="atualizadoEm"></span> · <span data-bind="nivelMaximoNota"></span></p>
     <p>Dados técnicos de <a data-bind-href="wikiReferencia" target="_blank" rel="noopener">link-start.co/wiki</a> (site feito por fãs). Este site não é oficial.</p>
   </footer>
 

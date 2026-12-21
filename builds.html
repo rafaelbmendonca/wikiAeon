@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Builds · AEON Wiki</title>
+  <meta name="description" content="Wiki de builds do servidor AEON para LinkStart.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0a12'/%3E%3Cpath d='M16 4l3 9 9 3-9 3-3 9-3-9-9-3 9-3z' fill='%239b7bff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-pagina="builds">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="topo__inner">
+      <a href="index.html" class="marca" aria-label="Início">
+        <span class="marca__emblema" aria-hidden="true">✧</span>
+        <span class="marca__nome" data-bind="nomeServidor">AEON</span>
+      </a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav" type="button">Menu</button>
+      <nav id="nav" class="nav">
+        <a href="index.html">Início</a>
+        <a href="classes.html">Classes</a>
+        <a href="builds.html" aria-current="page">Builds</a>
+        <a href="calculadora.html">Calculadora</a>
+        <a href="mecanicas.html">Mecânicas</a>
+        <a href="equipamentos.html">Equipamentos</a>
+        <a href="regras.html">Regras</a>
+        <a class="btn btn--discord nav__discord" data-bind-href="discordConvite" target="_blank" rel="noopener">Discord</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="secao">
+    <div class="secao__cab">
+      <h1 class="titulo-pagina">Builds</h1>
+      <p class="secao__desc">Builds com foco no stat da profissão (sugestão do servidor) e builds alternativas que dividem pontos. Filtre por arquétipo, classe ou tipo.</p>
+    </div>
+      <div class="filtros" role="group" aria-label="Filtros de builds">
+        <div class="chips" id="filtro-arquetipo"></div>
+        <div class="filtros__selects">
+          <label class="select"><span class="sr">Filtrar por classe</span>
+            <select id="filtro-classe"><option value="">Todas as classes</option></select>
+          </label>
+          <label class="select"><span class="sr">Filtrar por tipo</span>
+            <select id="filtro-tipo">
+              <option value="">Todos os tipos</option>
+              <option value="foco">Foco na profissão</option>
+              <option value="alternativa">Alternativas (pontos divididos)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="legenda" id="legenda"></div>
+      <div class="grade grade--builds" id="lista-builds"></div>
+      <p class="vazio" id="builds-vazio" hidden>Nenhuma build com esses filtros.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p><span data-bind="nomeServidor">AEON</span> · atualizado em <span data-bind="atualizadoEm"></span> · <span data-bind="nivelMaximoNota"></span></p>
+    <p>Dados técnicos de <a data-bind-href="wikiReferencia" target="_blank" rel="noopener">link-start.co/wiki</a> (site feito por fãs). Este site não é oficial.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

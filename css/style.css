@@ -232,3 +232,27 @@ td.num { font-variant-numeric: tabular-nums; }
 @keyframes destaque { 0% { box-shadow: 0 0 0 3px var(--roxo); } 100% { box-shadow: 0 0 0 0 transparent; } }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* ---- Multipágina ---- */
+.nav a[aria-current="page"] { color: #fff; background: var(--card-2); }
+.titulo-pagina { font-size: clamp(1.7rem, 5vw, 2.4rem); margin: 0; letter-spacing: -.01em; }
+.h3 { font-size: 1.05rem; }
+.secao { padding-top: 40px; }
+.hero__rotulo { color: var(--texto-3); font-size: .82rem; text-transform: uppercase; letter-spacing: .1em; margin: 22px 0 0; }
+.resultados-hero { max-width: 620px; margin-top: 10px; }
+.resultados-hero .resultados { max-height: 360px; overflow-y: auto; }
+.grade--paginas { grid-template-columns: 1fr; }
+@media (min-width: 640px) { .grade--paginas { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .grade--paginas { grid-template-columns: repeat(3, 1fr); } }
+.card--link { display: block; text-decoration: none; color: var(--texto); transition: border-color .12s, transform .12s; }
+.card--link:hover { border-color: var(--roxo); transform: translateY(-2px); color: var(--texto); }
+.filtros__selects { display: flex; gap: 8px; flex-wrap: wrap; }
+.selo--sugestao { color: #b9a6ff; border-color: rgba(185, 166, 255, .5); background: rgba(185, 166, 255, .1); }
+.tag--foco { color: var(--verde); background: rgba(95, 211, 160, .1); }
+.tag--alt { color: var(--ambar); background: rgba(242, 195, 107, .1); }
+.build--alt { border-style: dashed; }
+.build__rel { margin: 0; font-size: .9rem; color: var(--texto-3); }
+.inalcancavel { display: inline-block; font-size: .72rem; color: var(--ambar); border: 1px dashed rgba(242, 195, 107, .5); border-radius: 6px; padding: 1px 6px; }
+.filtros, .filtros:is(*) { flex-direction: column; align-items: stretch; justify-content: flex-start; }
+.filtros__selects { flex-wrap: nowrap; }
+@media (max-width: 520px) { .filtros__selects { flex-direction: column; } }
