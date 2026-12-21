@@ -256,3 +256,12 @@ td.num { font-variant-numeric: tabular-nums; }
 .filtros, .filtros:is(*) { flex-direction: column; align-items: stretch; justify-content: flex-start; }
 .filtros__selects { flex-wrap: nowrap; }
 @media (max-width: 520px) { .filtros__selects { flex-direction: column; } }
+
+/* Regras da guilda */
+.sub--primeiro { margin-top: 8px; }
+.regras-guilda { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 10px; }
+.regra-guilda { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start;
+  background: var(--card); border: 1px solid var(--borda); border-left: 3px solid var(--roxo); border-radius: var(--raio); padding: 14px 16px; }
+.regra-guilda__num { font-weight: 800; font-size: 1.1rem; color: var(--roxo-2); width: 3.4em; white-space: nowrap; }
+.regra-guilda__num::after { content: " ✦"; font-size: .8rem; color: var(--texto-3); }
+.regra-guilda p { margin: 0; color: var(--texto-2); }

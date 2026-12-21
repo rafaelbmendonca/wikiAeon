@@ -1,4 +1,42 @@
 {
+  "guilda": [
+    {
+      "numero": "01",
+      "texto": "Trate todos os membros com respeito, independentemente de cargo, divisão ou posição dentro da guilda. Diferenças de opinião e rivalidades não justificam desrespeito ou atitudes inadequadas."
+    },
+    {
+      "numero": "02",
+      "texto": "Mantenha uma postura respeitosa dentro e fora do jogo. Atitudes pessoais que envolvam outros membros ou prejudiquem diretamente a convivência da guilda também estarão sujeitas a avaliação dos superiores."
+    },
+    {
+      "numero": "03",
+      "texto": "Não utilize informações internas, conversas privadas ou assuntos administrativos da AEON para benefício próprio ou para prejudicar outros integrantes. A privacidade dos membros e da organização deve ser preservada."
+    },
+    {
+      "numero": "04",
+      "texto": "Não serão toleradas provocações excessivas, perseguições, ameaças, ofensas ou qualquer comportamento que comprometa a convivência entre os integrantes, seja no Discord, no jogo ou em outros ambientes."
+    },
+    {
+      "numero": "05",
+      "texto": "Nas calls, respeite os participantes e evite interrupções constantes, gritaria, excesso de ruído ou qualquer comportamento que atrapalhe a comunicação. O ambiente deve permanecer adequado para todos."
+    },
+    {
+      "numero": "06",
+      "texto": "Respeite a organização hierárquica da AEON. Oficiais e demais responsáveis possuem atribuições específicas dentro de suas respectivas divisões, e suas orientações devem ser consideradas e respeitadas."
+    },
+    {
+      "numero": "07",
+      "texto": "A participação e o comprometimento com a guilda são fundamentais. Procure manter uma presença adequada nas atividades, demonstrando interesse pelo desenvolvimento coletivo e pela organização da Aeon. Caso esteja desanimado, tenha perdido o interesse pelo jogo ou pretenda deixar de jogar, comunique os superiores com antecedência. Contar com membros que não participam ativamente dificulta a organização, o planejamento e o desenvolvimento da guilda. A transparência é essencial para mantermos uma estrutura organizada e saber com quem realmente podemos contar."
+    },
+    {
+      "numero": "08",
+      "texto": "Os superiores existem para garantir o funcionamento, a organização e a integridade da guilda. Em caso de dúvidas, problemas ou conflitos, procure os responsáveis de maneira respeitosa e objetiva."
+    },
+    {
+      "numero": "09",
+      "texto": "As decisões administrativas deverão ser respeitadas. Caso exista discordância, qualquer questionamento deverá ser apresentado de maneira adequada a liderança. Em situações de conflito entre membros, a avaliação será realizada pela administração, considerando as circunstâncias e os envolvidos."
+    }
+  ],
   "regras": [
     {
       "id": "foco-profissao",

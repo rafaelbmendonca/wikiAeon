@@ -83,6 +83,11 @@
   }
 
   function renderRegras() {
+    const guilda = $("#lista-guilda");
+    if (guilda) {
+      guilda.innerHTML = (D.regras.guilda || []).map((r) => `<li class="regra-guilda" id="regra-guilda-${esc(r.numero)}">
+        <span class="regra-guilda__num" aria-hidden="true">${esc(r.numero)}°</span><p>${esc(r.texto)}</p></li>`).join("");
+    }
     const lista = $("#lista-regras");
     if (lista) {
       lista.innerHTML = D.regras.regras.map((r) => `<article class="card regra" id="regra-${esc(r.id)}">
@@ -106,7 +111,7 @@
     { href: "calculadora.html", titulo: "Calculadora", desc: "Distribua pontos até o nível máximo e veja o que cada stat libera.", conta: () => `Nível máx. ${D.config.nivelMaximo}` },
     { href: "mecanicas.html", titulo: "Mecânicas", desc: "Stats, memórias e capacidade, armas, rolls e raças.", conta: () => "4 seções" },
     { href: "equipamentos.html", titulo: "Equipamentos", desc: "Peças de destaque para dano, crítico e defesa.", conta: () => `${D.equipamentos.reduce((a, g) => a + g.itens.length, 0)} itens` },
-    { href: "regras.html", titulo: "Regras", desc: "Sugestões e avisos do servidor.", conta: () => `${D.regras.regras.length} avisos` }
+    { href: "regras.html", titulo: "Regras", desc: "Regras da guilda, sugestões e avisos do servidor.", conta: () => `${(D.regras.guilda || []).length} regras da guilda` }
   ];
 
   function paginaInicio() {
@@ -134,6 +139,7 @@
     D.racas.forEach((r) => itens.push({ tipo: "Raça", titulo: r.nome, href: "mecanicas.html#racas", texto: [r.nome, r.bonus].join(" ") }));
     Object.entries(D.armas.tierList).forEach(([t, l]) => l.forEach((n) => itens.push({ tipo: `Arma tier ${t}`, titulo: n, href: "mecanicas.html#armas", texto: n })));
     D.armas.tipos.forEach((t) => itens.push({ tipo: "Tipo de arma", titulo: t.nome, href: "mecanicas.html#armas", texto: t.nome }));
+    (D.regras.guilda || []).forEach((r) => itens.push({ tipo: "Regra da guilda", titulo: `Regra ${r.numero}`, href: `regras.html#regra-guilda-${r.numero}`, texto: r.texto }));
     D.regras.regras.forEach((r) => itens.push({ tipo: "Regra", titulo: r.titulo, href: `regras.html#regra-${r.id}`, texto: [r.titulo, r.texto].join(" ") }));
     itens.forEach((i) => (i.n = norm(i.texto + " " + i.titulo)));
     return itens;
