@@ -5,25 +5,31 @@ Wiki de builds do servidor 「イオン」 AEON para LinkStart. Site estático (
 ## Estrutura
 
 ```
-index.html         Início: busca, atalhos e avisos do servidor
+index.html         Início: emblema, busca, mapa do andar 1, builds e avisos
+andares.html       Andares 1, 2, 3 e 35: mapa, chefes, monstros, zonas, NPCs e missões principais
 classes.html       Classes do servidor
-builds.html        Builds com filtros (arquétipo, classe, tipo)
+builds.html        Builds com filtros (função, classe, tipo)
 calculadora.html   Calculadora de pontos de stat
 mecanicas.html     Stats, memórias, armas e raças (abas)
 equipamentos.html  Equipamentos de destaque
-regras.html        Regras, avisos e divergências
-css/style.css      Visual (tema escuro roxo/branco)
-js/app.js          Lógica de todas as páginas
-data/             Todo o conteúdo editável
-  config.json       Nome do servidor, link do Discord, nível máximo, arquétipos, selos, regras da calculadora
+regras.html        Regras da guilda, avisos e divergências
+DESIGN.md          Cores, fontes e regras visuais. Leia antes de mexer no CSS
+css/style.css      Visual
+js/app.js          Lógica de todas as páginas (modal, skeleton, mapa, busca)
+fontes/            Fontes do site, com as licenças
+img/mapas/         Mapas dos andares (mini/ são as miniaturas)
+img/simbolos.svg   Emblema e símbolos das classes
+data/              Todo o conteúdo editável
+  config.json       Nome do servidor, link do Discord, nível máximo, funções, selos, regras da calculadora
   classes.json      Os 9 cargos de classe e o traço (Trait) de cada um
-  stats.json        Os 8 stats, bônus a cada 10 pontos, habilidades de 25/50/75/100 e memórias inatas
-  builds.json       Builds exibidas nos cards
+  stats.json        Os 8 stats, bônus a cada 10 pontos, habilidades e memórias inatas
+  builds.json       Builds
   memorias.json     Regras de capacidade, memórias de destaque e memory sets
-  equipamentos.json Equipamentos agrupados por arquétipo
+  equipamentos.json Equipamentos agrupados por função
   racas.json        Raças e bônus
   armas.json        Tipos de arma, tiers, rolls e tier list
-  regras.json       Regras do servidor e divergências com a wiki externa
+  regras.json       Regras da guilda, avisos e divergências com a wiki externa
+  andares/          Um arquivo por andar e o indice.json, com o resumo de cada um
 ```
 
 Para mudar conteúdo, edite só os arquivos de `data/`. O `js/app.js` não precisa ser alterado.
@@ -74,6 +80,20 @@ Copie um objeto existente em `data/builds.json` e ajuste os campos:
 - Nomes em `memorias` e `equipamento` que existirem em `memorias.json` ou `equipamentos.json` mostram o efeito automaticamente.
 
 Dica: antes de salvar, cole o JSON em um validador (por exemplo, jsonlint.com) para evitar vírgulas faltando.
+
+## Andares
+
+Cada andar tem um arquivo `data/andares/andar-N.json`:
+
+- `zonas`: `x` e `y` são a posição no mapa em porcentagem (0 a 100, a partir do canto de cima à esquerda). Com `null`, a zona só aparece na lista. `monstros` e `npcs` usam os nomes exatos das listas do mesmo arquivo.
+- `chefes`: `tipo` é `andar`, `medio` (subchefe) ou `campo`. `zona` usa o nome exato da zona.
+- `drops`: `chance` com `null` aparece como pendente de validação.
+
+Para criar um andar novo: copie um arquivo, ponha o mapa em `img/mapas/floor-N.webp`, uma miniatura em `img/mapas/mini/floor-N.webp` e acrescente a linha dele em `data/andares/indice.json`.
+
+## Links diretos
+
+Tudo que abre em modal tem link próprio, bom para colar no Discord. Use o botão "Copiar link". O formato é `pagina.html#tipo:id`, por exemplo `andares.html#chefe:1-illfang-the-kobold-lord`.
 
 ## Nível máximo
 

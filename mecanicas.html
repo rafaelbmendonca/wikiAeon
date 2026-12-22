@@ -4,57 +4,75 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mecânicas · AEON Wiki</title>
-  <meta name="description" content="Wiki de builds do servidor AEON para LinkStart.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0a12'/%3E%3Cpath d='M16 4l3 9 9 3-9 3-3 9-3-9-9-3 9-3z' fill='%239b7bff'/%3E%3C/svg%3E">
+  <meta name="description" content="Stats, memórias, armas e raças de LinkStart para consulta rápida.">
+  <meta name="theme-color" content="#23262b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AEON Wiki">
+  <meta property="og:title" content="Mecânicas · AEON Wiki">
+  <meta property="og:description" content="Stats, memórias, armas e raças de LinkStart para consulta rápida.">
+  <meta property="og:image" content="https://rafaelbmendonca.github.io/wikiAeon/img/previa.png">
+  <meta property="og:url" content="https://rafaelbmendonca.github.io/wikiAeon/mecanicas.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/zen-antique-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fontes/zen-kaku-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-pagina="mecanicas">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
-    <div class="topo__inner">
-      <a href="index.html" class="marca" aria-label="Início">
-        <span class="marca__emblema" aria-hidden="true">✧</span>
-        <span class="marca__nome" data-bind="nomeServidor">AEON</span>
-      </a>
-      <button class="menu-btn" aria-expanded="false" aria-controls="nav" type="button">Menu</button>
-      <nav id="nav" class="nav">
-        <a href="index.html">Início</a>
+    <div class="larg">
+      <a class="marca" href="index.html" aria-label="AEON, página inicial"><svg aria-hidden="true"><use href="img/simbolos.svg#emblema"/></svg>AEON</a>
+      <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="andares.html">Andares</a>
         <a href="classes.html">Classes</a>
         <a href="builds.html">Builds</a>
         <a href="calculadora.html">Calculadora</a>
-        <a href="mecanicas.html" aria-current="page">Mecânicas</a>
+        <a href="mecanicas.html" aria-current=page>Mecânicas</a>
         <a href="equipamentos.html">Equipamentos</a>
         <a href="regras.html">Regras</a>
-        <a class="btn btn--discord nav__discord" data-bind-href="discordConvite" target="_blank" rel="noopener">Discord</a>
+        <a class="btn" data-href="discordConvite" href="#" target="_blank" rel="noopener">Entrar no Discord</a>
       </nav>
     </div>
   </header>
 
-  <main id="conteudo">
-    <section class="secao">
-    <div class="secao__cab">
-      <h1 class="titulo-pagina">Mecânicas</h1>
-      <p class="secao__desc">Resumo da wiki de referência para consulta rápida.</p>
+  <main id="conteudo" tabindex="-1">
+    <div class="larg cab">
+      <h1>Mecânicas</h1>
+      <p class="apoio">Toque numa linha para abrir os detalhes. Os dados vêm da wiki de referência.</p>
     </div>
-      <div class="abas" role="tablist" id="abas-mecanicas">
-        <button role="tab" aria-selected="true" data-aba="stats">Stats</button>
-        <button role="tab" aria-selected="false" data-aba="memorias">Memórias</button>
-        <button role="tab" aria-selected="false" data-aba="armas">Armas</button>
-        <button role="tab" aria-selected="false" data-aba="racas">Raças</button>
+    <div class="larg" style="padding-bottom:72px">
+      <div class="abas" role="tablist" aria-label="Mecânicas" id="abas">
+        <button role="tab" type="button" id="t-stats" aria-controls="p-stats">Stats</button>
+        <button role="tab" type="button" id="t-memorias" aria-controls="p-memorias">Memórias</button>
+        <button role="tab" type="button" id="t-armas" aria-controls="p-armas">Armas</button>
+        <button role="tab" type="button" id="t-racas" aria-controls="p-racas">Raças</button>
       </div>
-      <div class="aba" id="aba-stats" role="tabpanel"></div>
-      <div class="aba" id="aba-memorias" role="tabpanel" hidden></div>
-      <div class="aba" id="aba-armas" role="tabpanel" hidden></div>
-      <div class="aba" id="aba-racas" role="tabpanel" hidden></div>
-    </section>
+      <div class="bl" role="tabpanel" id="p-stats" aria-labelledby="t-stats"></div>
+      <div class="bl" role="tabpanel" id="p-memorias" aria-labelledby="t-memorias" hidden></div>
+      <div class="bl" role="tabpanel" id="p-armas" aria-labelledby="t-armas" hidden></div>
+      <div class="bl" role="tabpanel" id="p-racas" aria-labelledby="t-racas" hidden></div>
+    </div>
   </main>
 
   <footer class="rodape">
-    <p><span data-bind="nomeServidor">AEON</span> · atualizado em <span data-bind="atualizadoEm"></span> · <span data-bind="nivelMaximoNota"></span></p>
-    <p>Dados técnicos de <a data-bind-href="wikiReferencia" target="_blank" rel="noopener">link-start.co/wiki</a> (site feito por fãs). Este site não é oficial.</p>
+    <div class="larg">
+      <p>Atualizado em <span data-txt="data"></span>. <span data-txt="nivelMaximoNota"></span></p>
+      <p>Dados técnicos e mapas do jogo via <a data-href="wikiReferencia" href="https://link-start.co/wiki" target="_blank" rel="noopener">link-start.co</a>, site feito por fãs. Esta wiki é da guilda AEON e não tem vínculo com o jogo.</p>
+    </div>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="modal" aria-labelledby="modal-titulo">
+    <div class="m__t">
+      <div><p class="m__k" id="modal-tipo"></p><h2 id="modal-titulo" tabindex="-1"></h2></div>
+      <button class="btn m__x" type="button" id="modal-fechar" aria-label="Fechar">×</button>
+    </div>
+    <div class="m__c" id="modal-corpo"></div>
+    <div class="m__p" id="modal-pe"></div>
+  </dialog>
+  <p class="sr" role="status" id="aviso-leitor"></p>
+  <div class="toast" id="toast" role="status" hidden></div>
   <script src="js/app.js"></script>
 </body>
 </html>

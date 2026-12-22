@@ -4,55 +4,68 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Regras · AEON Wiki</title>
-  <meta name="description" content="Wiki de builds do servidor AEON para LinkStart.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0a12'/%3E%3Cpath d='M16 4l3 9 9 3-9 3-3 9-3-9-9-3 9-3z' fill='%239b7bff'/%3E%3C/svg%3E">
+  <meta name="description" content="Regras da guilda AEON e avisos do servidor.">
+  <meta name="theme-color" content="#23262b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AEON Wiki">
+  <meta property="og:title" content="Regras · AEON Wiki">
+  <meta property="og:description" content="Regras da guilda AEON e avisos do servidor.">
+  <meta property="og:image" content="https://rafaelbmendonca.github.io/wikiAeon/img/previa.png">
+  <meta property="og:url" content="https://rafaelbmendonca.github.io/wikiAeon/regras.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/zen-antique-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fontes/zen-kaku-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-pagina="regras">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
-    <div class="topo__inner">
-      <a href="index.html" class="marca" aria-label="Início">
-        <span class="marca__emblema" aria-hidden="true">✧</span>
-        <span class="marca__nome" data-bind="nomeServidor">AEON</span>
-      </a>
-      <button class="menu-btn" aria-expanded="false" aria-controls="nav" type="button">Menu</button>
-      <nav id="nav" class="nav">
-        <a href="index.html">Início</a>
+    <div class="larg">
+      <a class="marca" href="index.html" aria-label="AEON, página inicial"><svg aria-hidden="true"><use href="img/simbolos.svg#emblema"/></svg>AEON</a>
+      <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="andares.html">Andares</a>
         <a href="classes.html">Classes</a>
         <a href="builds.html">Builds</a>
         <a href="calculadora.html">Calculadora</a>
         <a href="mecanicas.html">Mecânicas</a>
         <a href="equipamentos.html">Equipamentos</a>
-        <a href="regras.html" aria-current="page">Regras</a>
-        <a class="btn btn--discord nav__discord" data-bind-href="discordConvite" target="_blank" rel="noopener">Discord</a>
+        <a href="regras.html" aria-current=page>Regras</a>
+        <a class="btn" data-href="discordConvite" href="#" target="_blank" rel="noopener">Entrar no Discord</a>
       </nav>
     </div>
   </header>
 
-  <main id="conteudo">
-    <section class="secao">
-    <div class="secao__cab">
-      <h1 class="titulo-pagina">Regras e avisos do servidor</h1>
-      <p class="secao__desc">Quando a wiki externa e o Discord discordam, vale o Discord.</p>
+  <main id="conteudo" tabindex="-1">
+    <div class="larg cab">
+      <h1>Regras da guilda</h1>
+      <p class="apoio">Valem no Discord, no jogo e em qualquer outro ambiente da AEON.</p>
     </div>
-      <h2 class="sub sub--primeiro">Regras da guilda</h2>
-      <ol id="lista-guilda" class="regras-guilda"></ol>
-      <h2 class="sub">Sugestões e avisos de jogo</h2>
-      <div id="lista-regras" class="regras"></div>
-      <div id="bloco-divergencias" hidden>
-        <h2 class="sub">Divergências encontradas</h2>
-        <div id="lista-divergencias" class="regras"></div>
-      </div>
-    </section>
+    <div class="larg" style="padding-bottom:72px">
+      <ol class="regras" id="guilda"></ol>
+      <div class="grupo"><h2>Avisos do servidor</h2><div class="avisos" id="avisos"></div></div>
+      <div class="grupo" id="div-bloco" hidden><h2>Diferenças em relação à wiki externa</h2><div class="avisos" id="divergencias"></div></div>
+    </div>
   </main>
 
   <footer class="rodape">
-    <p><span data-bind="nomeServidor">AEON</span> · atualizado em <span data-bind="atualizadoEm"></span> · <span data-bind="nivelMaximoNota"></span></p>
-    <p>Dados técnicos de <a data-bind-href="wikiReferencia" target="_blank" rel="noopener">link-start.co/wiki</a> (site feito por fãs). Este site não é oficial.</p>
+    <div class="larg">
+      <p>Atualizado em <span data-txt="data"></span>. <span data-txt="nivelMaximoNota"></span></p>
+      <p>Dados técnicos e mapas do jogo via <a data-href="wikiReferencia" href="https://link-start.co/wiki" target="_blank" rel="noopener">link-start.co</a>, site feito por fãs. Esta wiki é da guilda AEON e não tem vínculo com o jogo.</p>
+    </div>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="modal" aria-labelledby="modal-titulo">
+    <div class="m__t">
+      <div><p class="m__k" id="modal-tipo"></p><h2 id="modal-titulo" tabindex="-1"></h2></div>
+      <button class="btn m__x" type="button" id="modal-fechar" aria-label="Fechar">×</button>
+    </div>
+    <div class="m__c" id="modal-corpo"></div>
+    <div class="m__p" id="modal-pe"></div>
+  </dialog>
+  <p class="sr" role="status" id="aviso-leitor"></p>
+  <div class="toast" id="toast" role="status" hidden></div>
   <script src="js/app.js"></script>
 </body>
 </html>

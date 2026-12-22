@@ -1,0 +1,70 @@
+{
+  "numero": 35,
+  "cidade": "Myujen",
+  "especial": true,
+  "mapa": "img/mapas/floor-35.webp",
+  "fonte": "https://link-start.co/wiki/floors/35",
+  "missoesTotal": 23,
+  "chefes": [
+    {"tipo": "andar", "nome": "Nicholas the Renegade", "nivel": "42", "zona": "The Giant Fir", "drops": [{"item": "Boxing Day", "chance": "0,05%"}, {"item": "Candy Cane", "chance": "Sempre"}, {"item": "Candycane", "chance": "0,05%"}, {"item": "Cardinal Heart", "chance": "1,5%"}, {"item": "Coalcleaver", "chance": "0,5%"}, {"item": "Divine Stone of Returning Soul", "chance": "1%"}, {"item": "Fairfrozen", "chance": "0,05%"}, {"item": "Fairylight", "chance": "0,05%"}, {"item": "Frost Cape", "chance": "0,5%"}, {"item": "Frostspire", "chance": "0,17%"}, {"item": "Healing Crystal Lv. 1", "chance": "5%"}, {"item": "Holly and Gold Cape", "chance": "0,3%"}, {"item": "Holly and Gold Hat", "chance": "0,35%"}, {"item": "Holly and Gold Mantle", "chance": "0,12%"}, {"item": "Hollybrand", "chance": "0,25%"}, {"item": "Hollythorn", "chance": "0,25%"}, {"item": "Hooded Cloak", "chance": "0,12%"}, {"item": "Ice Cape", "chance": "1,5%"}, {"item": "Icicle", "chance": "0,17%"}, {"item": "Jinglefang", "chance": "0,5%"}, {"item": "Peppermint", "chance": "0,1%"}, {"item": "Permafrost", "chance": "0,16%"}, {"item": "Renegade Hat", "chance": "0,35%"}, {"item": "Renegade's Cape", "chance": "0,12%"}, {"item": "Sleighbell", "chance": "0,5%"}, {"item": "Snowflake Cape", "chance": "1,5%"}, {"item": "Wintergreen", "chance": "0,25%"}, {"item": "Yukibeni", "chance": "0,1%"}, {"item": "Yulemaul", "chance": "0,1%"}]},
+    {"tipo": "medio", "nome": "Rednose", "nivel": "41", "zona": "Reindeer Nest", "drops": [{"item": "Glowing Tine", "chance": null}, {"item": "Healing Crystal Lv. 1", "chance": null}, {"item": "Reindeer Bells", "chance": null}, {"item": "Teleport Crystal", "chance": null}, {"item": "Yeti Fur", "chance": null}]}
+  ],
+  "monstros": [
+    {"nome": "Snow Rabbit", "nivel": "30", "drops": []},
+    {"nome": "Reindeer", "nivel": "31", "drops": []},
+    {"nome": "Evil Snowman", "nivel": "35", "drops": []},
+    {"nome": "Yeti", "nivel": "36", "drops": []},
+    {"nome": "Wandering Fir", "nivel": "39", "drops": []},
+    {"nome": "Present Mimic", "nivel": "40", "drops": []}
+  ],
+  "zonas": [
+    {"nome": "Frozen Falls", "tipo": "zona", "x": 51.5, "y": 15.0, "monstros": [], "npcs": []},
+    {"nome": "Frozen Spires", "tipo": "zona", "x": 41.0, "y": 18.0, "monstros": [], "npcs": []},
+    {"nome": "Uprooted Giant", "tipo": "zona", "x": 77.0, "y": 25.0, "monstros": [], "npcs": []},
+    {"nome": "Wayside Shrine", "tipo": "zona", "x": 27.5, "y": 25.5, "monstros": [], "npcs": []},
+    {"nome": "The Giant Fir", "tipo": "zona", "x": 68.5, "y": 32.0, "monstros": ["Wandering Fir"], "npcs": []},
+    {"nome": "Reindeer Nest", "tipo": "zona", "x": 88.0, "y": 32.5, "monstros": ["Reindeer"], "npcs": []},
+    {"nome": "Forest of Wandering", "tipo": "zona", "x": 27.5, "y": 41.5, "monstros": ["Snow Rabbit", "Evil Snowman", "Yeti", "Wandering Fir"], "npcs": []},
+    {"nome": "Old Watchtower", "tipo": "zona", "x": 87.0, "y": 48.0, "monstros": [], "npcs": ["Brandt"]},
+    {"nome": "Myujen", "tipo": "cidade", "x": 50.5, "y": 51.0, "monstros": [], "npcs": ["Argo", "Bruno", "Ansel", "Petra", "Greta", "Old Fritz", "Hedda", "Liesel", "Margit", "Issin", "Klein", "Lotte", "Brother Matthias", "Konrad", "Tilo", "Wilma", "Eckhart", "Holly", "Jonas"]},
+    {"nome": "Rock Arch", "tipo": "zona", "x": 13.0, "y": 52.5, "monstros": [], "npcs": []},
+    {"nome": "Thin Ice", "tipo": "zona", "x": 64.5, "y": 63.5, "monstros": [], "npcs": ["Osk"]},
+    {"nome": "Woodcutters' Mill", "tipo": "zona", "x": 76.5, "y": 73.5, "monstros": [], "npcs": ["Jakob"]},
+    {"nome": "Frozen Pond", "tipo": "zona", "x": 25.0, "y": 75.0, "monstros": [], "npcs": ["Ulrich", "Signe"]},
+    {"nome": "Waystones", "tipo": "zona", "x": 52.5, "y": 90.0, "monstros": [], "npcs": []}
+  ],
+  "npcs": [
+    {"nome": "Argo", "funcao": "Info Broker"},
+    {"nome": "Bruno", "funcao": "Baker"},
+    {"nome": "Ansel", "funcao": "Banker"},
+    {"nome": "Petra", "funcao": "Bazaar Broker"},
+    {"nome": "Greta", "funcao": "Carol Singer"},
+    {"nome": "Old Fritz", "funcao": "Chestnut Roaster"},
+    {"nome": "Hedda", "funcao": "Cocoa Seller"},
+    {"nome": "Liesel", "funcao": "Gift Seller"},
+    {"nome": "Margit", "funcao": "Innkeeper"},
+    {"nome": "Issin", "funcao": "Fuurinkazan"},
+    {"nome": "Klein", "funcao": "Fuurinkazan"},
+    {"nome": "Lotte", "funcao": "Girl"},
+    {"nome": "Brother Matthias", "funcao": "Priest"},
+    {"nome": "Konrad", "funcao": "Smith"},
+    {"nome": "Jakob", "funcao": "Woodcutter"},
+    {"nome": "Brandt", "funcao": "Map-Maker"},
+    {"nome": "Ulrich", "funcao": "Hunter"},
+    {"nome": "Tilo", "funcao": "Toymaker"},
+    {"nome": "Wilma", "funcao": "Pedlar"},
+    {"nome": "Eckhart", "funcao": "Ice Smith"},
+    {"nome": "Holly", "funcao": "Cane Trader"},
+    {"nome": "Osk", "funcao": "Sledge Hauler"},
+    {"nome": "Signe", "funcao": "Lamplighter"},
+    {"nome": "Jonas", "funcao": "Boy"},
+    {"nome": "Hanne", "funcao": "Wreath Maker"}
+  ],
+  "missoesPrincipais": [
+    {"nome": "Trouble in Myujen", "nivel": 1}
+  ],
+  "memorias": [
+    {"nome": "Whiteout", "de": ["Nicholas the Renegade"]}
+  ],
+  "memoriasQualquerMonstro": ["Awakener"]
+}

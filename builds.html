@@ -4,65 +4,74 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Builds · AEON Wiki</title>
-  <meta name="description" content="Wiki de builds do servidor AEON para LinkStart.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0a12'/%3E%3Cpath d='M16 4l3 9 9 3-9 3-3 9-3-9-9-3 9-3z' fill='%239b7bff'/%3E%3C/svg%3E">
+  <meta name="description" content="Builds da AEON para LinkStart, com foco na profissão ou com pontos divididos.">
+  <meta name="theme-color" content="#23262b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AEON Wiki">
+  <meta property="og:title" content="Builds · AEON Wiki">
+  <meta property="og:description" content="Builds da AEON para LinkStart, com foco na profissão ou com pontos divididos.">
+  <meta property="og:image" content="https://rafaelbmendonca.github.io/wikiAeon/img/previa.png">
+  <meta property="og:url" content="https://rafaelbmendonca.github.io/wikiAeon/builds.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/zen-antique-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fontes/zen-kaku-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-pagina="builds">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
-    <div class="topo__inner">
-      <a href="index.html" class="marca" aria-label="Início">
-        <span class="marca__emblema" aria-hidden="true">✧</span>
-        <span class="marca__nome" data-bind="nomeServidor">AEON</span>
-      </a>
-      <button class="menu-btn" aria-expanded="false" aria-controls="nav" type="button">Menu</button>
-      <nav id="nav" class="nav">
-        <a href="index.html">Início</a>
+    <div class="larg">
+      <a class="marca" href="index.html" aria-label="AEON, página inicial"><svg aria-hidden="true"><use href="img/simbolos.svg#emblema"/></svg>AEON</a>
+      <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="andares.html">Andares</a>
         <a href="classes.html">Classes</a>
-        <a href="builds.html" aria-current="page">Builds</a>
+        <a href="builds.html" aria-current=page>Builds</a>
         <a href="calculadora.html">Calculadora</a>
         <a href="mecanicas.html">Mecânicas</a>
         <a href="equipamentos.html">Equipamentos</a>
         <a href="regras.html">Regras</a>
-        <a class="btn btn--discord nav__discord" data-bind-href="discordConvite" target="_blank" rel="noopener">Discord</a>
+        <a class="btn" data-href="discordConvite" href="#" target="_blank" rel="noopener">Entrar no Discord</a>
       </nav>
     </div>
   </header>
 
-  <main id="conteudo">
-    <section class="secao">
-    <div class="secao__cab">
-      <h1 class="titulo-pagina">Builds</h1>
-      <p class="secao__desc">Builds com foco no stat da profissão (sugestão do servidor) e builds alternativas que dividem pontos. Filtre por arquétipo, classe ou tipo.</p>
+  <main id="conteudo" tabindex="-1">
+    <div class="larg cab">
+      <h1>Builds</h1>
+      <p class="apoio">O servidor sugere pôr todos os pontos no stat da profissão. As alternativas dividem os pontos entre stats.</p>
     </div>
-      <div class="filtros" role="group" aria-label="Filtros de builds">
-        <div class="chips" id="filtro-arquetipo"></div>
-        <div class="filtros__selects">
-          <label class="select"><span class="sr">Filtrar por classe</span>
-            <select id="filtro-classe"><option value="">Todas as classes</option></select>
-          </label>
-          <label class="select"><span class="sr">Filtrar por tipo</span>
-            <select id="filtro-tipo">
-              <option value="">Todos os tipos</option>
-              <option value="foco">Foco na profissão</option>
-              <option value="alternativa">Alternativas (pontos divididos)</option>
-            </select>
-          </label>
-        </div>
+    <div class="larg" style="padding-bottom:72px">
+      <div class="filtros" role="group" aria-label="Filtros">
+        <label class="rot">Função<select class="campo" id="f-arquetipo"><option value="">Todas</option></select></label>
+        <label class="rot">Classe<select class="campo" id="f-classe"><option value="">Todas</option></select></label>
+        <label class="rot">Tipo<select class="campo" id="f-tipo"><option value="">Todos</option><option value="foco">Foco na profissão</option><option value="alternativa">Pontos divididos</option></select></label>
       </div>
-      <div class="legenda" id="legenda"></div>
-      <div class="grade grade--builds" id="lista-builds"></div>
-      <p class="vazio" id="builds-vazio" hidden>Nenhuma build com esses filtros.</p>
-    </section>
+      <p class="nota bl" id="conta" role="status"></p>
+      <table class="clic" id="tabela"><thead><tr><th scope="col">Build</th><th scope="col" class="larga">Classe</th><th scope="col">Pontos</th><th scope="col" class="larga">Função</th></tr></thead><tbody></tbody></table>
+      <div id="vazio" hidden class="bl"><p>Nenhuma build com esses filtros.</p><button class="btn bl" type="button" id="limpar">Limpar filtros</button></div>
+      <div class="legenda nota" id="legenda"></div>
+    </div>
   </main>
 
   <footer class="rodape">
-    <p><span data-bind="nomeServidor">AEON</span> · atualizado em <span data-bind="atualizadoEm"></span> · <span data-bind="nivelMaximoNota"></span></p>
-    <p>Dados técnicos de <a data-bind-href="wikiReferencia" target="_blank" rel="noopener">link-start.co/wiki</a> (site feito por fãs). Este site não é oficial.</p>
+    <div class="larg">
+      <p>Atualizado em <span data-txt="data"></span>. <span data-txt="nivelMaximoNota"></span></p>
+      <p>Dados técnicos e mapas do jogo via <a data-href="wikiReferencia" href="https://link-start.co/wiki" target="_blank" rel="noopener">link-start.co</a>, site feito por fãs. Esta wiki é da guilda AEON e não tem vínculo com o jogo.</p>
+    </div>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="modal" aria-labelledby="modal-titulo">
+    <div class="m__t">
+      <div><p class="m__k" id="modal-tipo"></p><h2 id="modal-titulo" tabindex="-1"></h2></div>
+      <button class="btn m__x" type="button" id="modal-fechar" aria-label="Fechar">×</button>
+    </div>
+    <div class="m__c" id="modal-corpo"></div>
+    <div class="m__p" id="modal-pe"></div>
+  </dialog>
+  <p class="sr" role="status" id="aviso-leitor"></p>
+  <div class="toast" id="toast" role="status" hidden></div>
   <script src="js/app.js"></script>
 </body>
 </html>

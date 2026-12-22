@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andares · AEON Wiki</title>
+  <meta name="description" content="Mapa, chefes, monstros, zonas, NPCs e missões principais de cada andar de LinkStart.">
+  <meta name="theme-color" content="#23262b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AEON Wiki">
+  <meta property="og:title" content="Andares · AEON Wiki">
+  <meta property="og:description" content="Mapa, chefes, monstros, zonas, NPCs e missões principais de cada andar de LinkStart.">
+  <meta property="og:image" content="https://rafaelbmendonca.github.io/wikiAeon/img/previa.png">
+  <meta property="og:url" content="https://rafaelbmendonca.github.io/wikiAeon/andares.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/zen-antique-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fontes/zen-kaku-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-pagina="andares">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="larg">
+      <a class="marca" href="index.html" aria-label="AEON, página inicial"><svg aria-hidden="true"><use href="img/simbolos.svg#emblema"/></svg>AEON</a>
+      <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="andares.html" aria-current=page>Andares</a>
+        <a href="classes.html">Classes</a>
+        <a href="builds.html">Builds</a>
+        <a href="calculadora.html">Calculadora</a>
+        <a href="mecanicas.html">Mecânicas</a>
+        <a href="equipamentos.html">Equipamentos</a>
+        <a href="regras.html">Regras</a>
+        <a class="btn" data-href="discordConvite" href="#" target="_blank" rel="noopener">Entrar no Discord</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <div class="larg cab">
+      <nav class="abas" id="seletor" aria-label="Escolher andar"></nav>
+      <h1 class="bl" id="andar-titulo">Andares</h1>
+      <p class="apoio" id="andar-resumo"></p>
+    </div>
+    <div class="larg" id="andar-corpo" style="padding-bottom:72px"></div>
+  </main>
+
+  <footer class="rodape">
+    <div class="larg">
+      <p>Atualizado em <span data-txt="data"></span>. <span data-txt="nivelMaximoNota"></span></p>
+      <p>Dados técnicos e mapas do jogo via <a data-href="wikiReferencia" href="https://link-start.co/wiki" target="_blank" rel="noopener">link-start.co</a>, site feito por fãs. Esta wiki é da guilda AEON e não tem vínculo com o jogo.</p>
+    </div>
+  </footer>
+
+  <dialog id="modal" aria-labelledby="modal-titulo">
+    <div class="m__t">
+      <div><p class="m__k" id="modal-tipo"></p><h2 id="modal-titulo" tabindex="-1"></h2></div>
+      <button class="btn m__x" type="button" id="modal-fechar" aria-label="Fechar">×</button>
+    </div>
+    <div class="m__c" id="modal-corpo"></div>
+    <div class="m__p" id="modal-pe"></div>
+  </dialog>
+  <p class="sr" role="status" id="aviso-leitor"></p>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
