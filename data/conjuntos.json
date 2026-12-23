@@ -1,0 +1,838 @@
+{
+  "criterio": "Cada peça foi escolhida pelos bônus que a wiki de referência publica, na ordem de prioridade da build. É uma sugestão calculada, ainda não validada pela staff.",
+  "escudoCom": ["One-Handed Sword", "Dagger", "Rapier", "Spear"],
+  "acessorios": 2,
+  "builds": {
+    "guerreiro-dps": {
+      "status": "pendente",
+      "prioridade": ["Damage", "Crit Chance", "Crit Damage"],
+      "tiposArma": ["One-Handed Sword", "Dagger", "Rapier", "Spear", "Katana", "Greatsword", "Greathammer"],
+      "niveis": {
+        "10": {
+          "arma": ["Blade of Grass", "Duskfang", "Kingfisher", "Darksteel Spear", "Komorebi", "Gatebreaker"],
+          "capacete": "Wolfhide Hood",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Wolfhide Leggings",
+          "underarmor": "Midnight Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Crystal Ring", "Oak Charm"],
+          "reserva": {
+            "peitoral": "Wolfhide Coat",
+            "underarmor": "Darksteel Underarmor",
+            "escudo": "Steel Shield"
+          }
+        },
+        "20": {
+          "arma": ["Sandduster", "Pharoh", "Labyrinth Thorn", "Hornlance", "Gyuki", "Kingshorn", "Kingsmaul"],
+          "capacete": "Circlet of the Taurus King",
+          "peitoral": "Mighty Strap of Leather",
+          "perneira": "Colonel's Greaves",
+          "underarmor": "Taurus King's Mantle",
+          "escudo": "Fangward",
+          "acessorio": ["Crystal Ring", "Acacia Charm"],
+          "reserva": {
+            "capacete": "Moonshade Hood",
+            "peitoral": "Moonshade Jerkin",
+            "perneira": "Moonshade Leggings",
+            "underarmor": "Hornsteel Underarmor",
+            "escudo": "Stormsteel Shield"
+          }
+        },
+        "30": {
+          "arma": ["Duskbrand", "Nightsting", "Nightbloom", "Jadeward Lance", "Kinrou", "Kingshorn", "Kingsmaul"],
+          "capacete": "Circlet of the Taurus King",
+          "peitoral": "Mighty Strap of Leather",
+          "perneira": "Colonel's Greaves",
+          "underarmor": "Taurus King's Mantle",
+          "escudo": "Fangward",
+          "acessorio": ["Moonwell Ring", "Ancient Charm"],
+          "reserva": {
+            "capacete": "Moonshade Hood",
+            "peitoral": "Thornback Mantle",
+            "perneira": "Moonshade Leggings",
+            "underarmor": "Nightrune Underarmor",
+            "escudo": "Pagoda Shield"
+          },
+          "evento": ["Hollybrand", "Hollythorn", "Peppermint", "Frostspire", "Yukibeni", "Wintergreen", "Yulemaul", "Holly and Gold Hat", "Renegade's Cape"]
+        },
+        "40": {
+          "arma": ["Crimson Blade", "Heartsplinter", "Regina's Sting", "Heartskewer", "Hisui", "Heartrend", "Kingsmaul"],
+          "capacete": "Circlet of the Taurus King",
+          "peitoral": "Mighty Strap of Leather",
+          "perneira": "Colonel's Greaves",
+          "underarmor": "Goldvein Mantle",
+          "escudo": "Fangward",
+          "acessorio": ["Moonwell Ring", "Ancient Charm"],
+          "reserva": {
+            "capacete": "Moonshade Hood",
+            "peitoral": "Thornback Mantle",
+            "perneira": "Moonshade Leggings",
+            "underarmor": "Nightrune Underarmor",
+            "escudo": "Pagoda Shield"
+          },
+          "evento": ["Hollybrand", "Hollythorn", "Fairylight", "Fairfrozen", "Candycane", "Wintergreen", "Boxing Day", "Holly and Gold Hat", "Hooded Cloak"]
+        }
+      }
+    },
+    "guerreiro-critico": {
+      "status": "pendente",
+      "prioridade": ["Crit Chance", "Crit Damage", "Damage"],
+      "tiposArma": ["One-Handed Sword", "Dagger", "Rapier", "Spear", "Katana", "Greatsword", "Greathammer"],
+      "obsArma": "A build da comunidade usa Fairylight (Rapier, evento de Natal).",
+      "niveis": {
+        "10": {
+          "arma": ["Blade of Grass", "Duskfang", "Kingfisher", "Darksteel Spear", "Komorebi", "Gatebreaker"],
+          "capacete": "Wolfhide Hood",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Wolfhide Leggings",
+          "underarmor": "Midnight Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Crystal Ring", "Oak Charm"],
+          "reserva": {
+            "peitoral": "Wolfhide Coat",
+            "underarmor": "Darksteel Underarmor",
+            "escudo": "Steel Shield"
+          }
+        },
+        "20": {
+          "arma": ["Sandduster", "Pharoh", "Labyrinth Thorn", "Hornlance", "Gyuki", "Kingshorn", "Kingsmaul"],
+          "capacete": "Circlet of the Taurus King",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Colonel's Greaves",
+          "underarmor": "Midnight Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Crystal Ring", "Acacia Charm"],
+          "reserva": {
+            "capacete": "Moonshade Hood",
+            "peitoral": "Moonshade Jerkin",
+            "perneira": "Moonshade Leggings",
+            "underarmor": "Hornsteel Underarmor",
+            "escudo": "Stormsteel Shield"
+          }
+        },
+        "30": {
+          "arma": ["Duskbrand", "Nightsting", "Nightbloom", "Jadeward Lance", "Kinrou", "Kingshorn", "Kingsmaul"],
+          "capacete": "Circlet of the Taurus King",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Colonel's Greaves",
+          "underarmor": "Nightrune Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Ancient Charm", "Moonwell Ring"],
+          "reserva": {
+            "capacete": "Moonshade Hood",
+            "peitoral": "Thornback Mantle",
+            "perneira": "Moonshade Leggings",
+            "escudo": "Pagoda Shield"
+          },
+          "evento": ["Hollybrand", "Hollythorn", "Peppermint", "Frostspire", "Yukibeni", "Wintergreen", "Yulemaul", "Holly and Gold Hat", "Renegade's Cape"]
+        },
+        "40": {
+          "arma": ["Crimson Blade", "Heartsplinter", "Regina's Sting", "Heartskewer", "Hisui", "Heartrend", "Kingsmaul"],
+          "capacete": "Circlet of the Taurus King",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Colonel's Greaves",
+          "underarmor": "Nightrune Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Ancient Charm", "Moonwell Ring"],
+          "reserva": {
+            "capacete": "Moonshade Hood",
+            "peitoral": "Thornback Mantle",
+            "perneira": "Moonshade Leggings",
+            "escudo": "Pagoda Shield"
+          },
+          "evento": ["Hollybrand", "Hollythorn", "Fairylight", "Fairfrozen", "Candycane", "Wintergreen", "Boxing Day", "Holly and Gold Hat", "Hooded Cloak"]
+        }
+      }
+    },
+    "ladrao-critico": {
+      "status": "pendente",
+      "prioridade": ["Crit Chance", "Crit Damage", "Damage"],
+      "tiposArma": ["Dagger", "Rapier"],
+      "obsArma": "A comunidade usa Dagger ou Rapier.",
+      "niveis": {
+        "10": {
+          "arma": ["Duskfang", "Kingfisher"],
+          "capacete": "Wolfhide Hood",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Wolfhide Leggings",
+          "underarmor": "Midnight Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Crystal Ring", "Oak Charm"],
+          "reserva": {
+            "peitoral": "Wolfhide Coat",
+            "underarmor": "Darksteel Underarmor",
+            "escudo": "Steel Shield"
+          }
+        },
+        "20": {
+          "arma": ["Pharoh", "Labyrinth Thorn"],
+          "capacete": "Circlet of the Taurus King",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Colonel's Greaves",
+          "underarmor": "Midnight Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Crystal Ring", "Acacia Charm"],
+          "reserva": {
+            "capacete": "Moonshade Hood",
+            "peitoral": "Moonshade Jerkin",
+            "perneira": "Moonshade Leggings",
+            "underarmor": "Hornsteel Underarmor",
+            "escudo": "Stormsteel Shield"
+          }
+        },
+        "30": {
+          "arma": ["Nightsting", "Nightbloom"],
+          "capacete": "Circlet of the Taurus King",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Colonel's Greaves",
+          "underarmor": "Nightrune Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Ancient Charm", "Moonwell Ring"],
+          "reserva": {
+            "capacete": "Moonshade Hood",
+            "peitoral": "Thornback Mantle",
+            "perneira": "Moonshade Leggings",
+            "escudo": "Pagoda Shield"
+          },
+          "evento": ["Hollythorn", "Peppermint", "Holly and Gold Hat", "Renegade's Cape"]
+        },
+        "40": {
+          "arma": ["Heartsplinter", "Regina's Sting"],
+          "capacete": "Circlet of the Taurus King",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Colonel's Greaves",
+          "underarmor": "Nightrune Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Ancient Charm", "Moonwell Ring"],
+          "reserva": {
+            "capacete": "Moonshade Hood",
+            "peitoral": "Thornback Mantle",
+            "perneira": "Moonshade Leggings",
+            "escudo": "Pagoda Shield"
+          },
+          "evento": ["Hollythorn", "Fairylight", "Holly and Gold Hat", "Hooded Cloak"]
+        }
+      }
+    },
+    "sobrevivente-tank": {
+      "status": "pendente",
+      "prioridade": ["Max HP", "Resist", "Healing"],
+      "tiposArma": ["One-Handed Sword", "Dagger", "Rapier", "Spear"],
+      "obsArma": "Só os tipos que aceitam escudo.",
+      "niveis": {
+        "10": {
+          "arma": ["Blade of Grass", "Duskfang", "Kingfisher", "Darksteel Spear"],
+          "capacete": "Steel Helm",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Steel Greaves",
+          "underarmor": "Knight's Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Oak Charm", "Crystal Ring"],
+          "reserva": {
+            "peitoral": "Steel Chestplate",
+            "underarmor": "Darksteel Underarmor",
+            "escudo": "Steel Shield"
+          }
+        },
+        "20": {
+          "arma": ["Sandduster", "Pharoh", "Labyrinth Thorn", "Hornlance"],
+          "capacete": "Stormsteel Helm",
+          "peitoral": "Gilded General's Harness",
+          "perneira": "Colonel's Greaves",
+          "underarmor": "Taurus King's Mantle",
+          "escudo": "Bullwark",
+          "acessorio": ["Acacia Charm", "Oak Charm"],
+          "reserva": {
+            "peitoral": "Stormsteel Chestplate",
+            "perneira": "Stormsteel Greaves",
+            "underarmor": "Hornsteel Underarmor",
+            "escudo": "Stormsteel Shield"
+          }
+        },
+        "30": {
+          "arma": ["Duskbrand", "Nightsting", "Nightbloom", "Jadeward Lance"],
+          "capacete": "Jadeward Helm",
+          "peitoral": "Jadeward Breastplate",
+          "perneira": "Jadeward Greaves",
+          "underarmor": "Silverbough Underarmor",
+          "escudo": "Pagoda Shield",
+          "acessorio": ["Ancient Charm", "Elder Charm"],
+          "evento": ["Hollybrand", "Hollythorn", "Peppermint", "Frostspire", "Renegade Hat", "Renegade's Cape"]
+        },
+        "40": {
+          "arma": ["Crimson Blade", "Heartsplinter", "Regina's Sting", "Heartskewer"],
+          "capacete": "Hallowed Crown",
+          "peitoral": "Hallowed Cuirass",
+          "perneira": "Hallowed Legguards",
+          "underarmor": "Silverbough Underarmor",
+          "escudo": "Pagoda Shield",
+          "acessorio": ["Ancient Charm", "Elder Charm"],
+          "evento": ["Hollybrand", "Hollythorn", "Fairylight", "Fairfrozen", "Renegade Hat", "Hooded Cloak"]
+        }
+      }
+    },
+    "comandante-suporte": {
+      "status": "pendente",
+      "prioridade": ["SP Regen", "Skill Cooldown", "SP Max"],
+      "tiposArma": ["One-Handed Sword", "Dagger", "Rapier", "Spear", "Katana", "Greatsword", "Greathammer"],
+      "niveis": {
+        "10": {
+          "arma": ["Blade of Grass", "Duskfang", "Kingfisher", "Darksteel Spear", "Komorebi", "Gatebreaker"],
+          "capacete": "Wolfhide Hood",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Wolfhide Leggings",
+          "underarmor": "Hunter's Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Birch Charm", "Copper Ring"],
+          "reserva": {
+            "peitoral": "Wolfhide Coat",
+            "underarmor": "Wolfhide Underarmor",
+            "escudo": "Steel Shield"
+          }
+        },
+        "20": {
+          "arma": ["Sandduster", "Pharoh", "Labyrinth Thorn", "Hornlance", "Gyuki", "Kingshorn", "Kingsmaul"],
+          "capacete": "Circlet of the Taurus King",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Silkweave Leggings",
+          "underarmor": "Hunter's Underarmor",
+          "escudo": "Bullwark",
+          "acessorio": ["Birch Charm", "Copper Ring"],
+          "reserva": {
+            "capacete": "Wolfhide Hood",
+            "peitoral": "Silkweave Wrap",
+            "underarmor": "Wolfhide Underarmor",
+            "escudo": "Stormsteel Shield"
+          }
+        },
+        "30": {
+          "arma": ["Duskbrand", "Nightsting", "Nightbloom", "Jadeward Lance", "Kinrou", "Kingshorn", "Kingsmaul"],
+          "capacete": "Circlet of the Taurus King",
+          "peitoral": "Jadeward Breastplate",
+          "perneira": "Jadeward Greaves",
+          "underarmor": "Leafward Underarmor",
+          "escudo": "Pagoda Shield",
+          "acessorio": ["Ancient Charm", "Moonwell Ring"],
+          "reserva": {
+            "capacete": "Wolfhide Hood"
+          },
+          "evento": ["Hollybrand", "Hollythorn", "Peppermint", "Frostspire", "Yukibeni", "Wintergreen", "Yulemaul", "Renegade Hat", "Renegade's Cape"]
+        },
+        "40": {
+          "arma": ["Crimson Blade", "Heartsplinter", "Regina's Sting", "Heartskewer", "Hisui", "Heartrend", "Kingsmaul"],
+          "capacete": "Circlet of the Taurus King",
+          "peitoral": "Hallowed Cuirass",
+          "perneira": "Hallowed Legguards",
+          "underarmor": "Leafward Underarmor",
+          "escudo": "Pagoda Shield",
+          "acessorio": ["Ancient Charm", "Moonwell Ring"],
+          "reserva": {
+            "capacete": "Wolfhide Hood"
+          },
+          "evento": ["Hollybrand", "Hollythorn", "Fairylight", "Fairfrozen", "Candycane", "Wintergreen", "Boxing Day", "Renegade Hat", "Hooded Cloak"]
+        }
+      }
+    },
+    "domador-familiar": {
+      "status": "pendente",
+      "prioridade": ["Taming Luck", "Max HP", "Resist"],
+      "tiposArma": ["One-Handed Sword", "Dagger", "Rapier", "Spear", "Katana", "Greatsword", "Greathammer"],
+      "niveis": {
+        "10": {
+          "arma": ["Blade of Grass", "Duskfang", "Kingfisher", "Darksteel Spear", "Komorebi", "Gatebreaker"],
+          "capacete": "Steel Helm",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Steel Greaves",
+          "underarmor": "Knight's Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Oak Charm", "Pine Charm"],
+          "reserva": {
+            "peitoral": "Steel Chestplate",
+            "underarmor": "Darksteel Underarmor",
+            "escudo": "Steel Shield"
+          }
+        },
+        "20": {
+          "arma": ["Sandduster", "Pharoh", "Labyrinth Thorn", "Hornlance", "Gyuki", "Kingshorn", "Kingsmaul"],
+          "capacete": "Stormsteel Helm",
+          "peitoral": "Gilded General's Harness",
+          "perneira": "Colonel's Greaves",
+          "underarmor": "Taurus King's Mantle",
+          "escudo": "Bullwark",
+          "acessorio": ["Acacia Charm", "Oak Charm"],
+          "reserva": {
+            "peitoral": "Stormsteel Chestplate",
+            "perneira": "Stormsteel Greaves",
+            "underarmor": "Hornsteel Underarmor",
+            "escudo": "Stormsteel Shield"
+          }
+        },
+        "30": {
+          "arma": ["Duskbrand", "Nightsting", "Nightbloom", "Jadeward Lance", "Kinrou", "Kingshorn", "Kingsmaul"],
+          "capacete": "Jadeward Helm",
+          "peitoral": "Jadeward Breastplate",
+          "perneira": "Jadeward Greaves",
+          "underarmor": "Silverbough Underarmor",
+          "escudo": "Pagoda Shield",
+          "acessorio": ["Leo Claw Necklace", "Ancient Charm"],
+          "evento": ["Hollybrand", "Hollythorn", "Peppermint", "Frostspire", "Yukibeni", "Wintergreen", "Yulemaul", "Renegade Hat", "Renegade's Cape"]
+        },
+        "40": {
+          "arma": ["Crimson Blade", "Heartsplinter", "Regina's Sting", "Heartskewer", "Hisui", "Heartrend", "Kingsmaul"],
+          "capacete": "Hallowed Crown",
+          "peitoral": "Hallowed Cuirass",
+          "perneira": "Hallowed Legguards",
+          "underarmor": "Goldvein Mantle",
+          "escudo": "Pagoda Shield",
+          "acessorio": ["Leo Claw Necklace", "Ancient Charm"],
+          "reserva": {
+            "underarmor": "Silverbough Underarmor"
+          },
+          "evento": ["Hollybrand", "Hollythorn", "Fairylight", "Fairfrozen", "Candycane", "Wintergreen", "Boxing Day", "Renegade Hat", "Hooded Cloak"]
+        }
+      }
+    },
+    "estrategista-penetracao": {
+      "status": "pendente",
+      "prioridade": ["SP Max", "Crit Chance", "Crit Damage"],
+      "tiposArma": ["One-Handed Sword", "Dagger", "Rapier", "Spear", "Katana", "Greatsword", "Greathammer"],
+      "niveis": {
+        "10": {
+          "arma": ["Blade of Grass", "Duskfang", "Kingfisher", "Darksteel Spear", "Komorebi", "Gatebreaker"],
+          "capacete": "Wolfhide Hood",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Wolfhide Leggings",
+          "underarmor": "Midnight Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Crystal Ring", "Oak Charm"],
+          "reserva": {
+            "peitoral": "Wolfhide Coat",
+            "underarmor": "Darksteel Underarmor",
+            "escudo": "Steel Shield"
+          }
+        },
+        "20": {
+          "arma": ["Sandduster", "Pharoh", "Labyrinth Thorn", "Hornlance", "Gyuki", "Kingshorn", "Kingsmaul"],
+          "capacete": "Circlet of the Taurus King",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Colonel's Greaves",
+          "underarmor": "Midnight Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Crystal Ring", "Acacia Charm"],
+          "reserva": {
+            "capacete": "Moonshade Hood",
+            "peitoral": "Moonshade Jerkin",
+            "perneira": "Wolfhide Leggings",
+            "underarmor": "Hornsteel Underarmor",
+            "escudo": "Stormsteel Shield"
+          }
+        },
+        "30": {
+          "arma": ["Duskbrand", "Nightsting", "Nightbloom", "Jadeward Lance", "Kinrou", "Kingshorn", "Kingsmaul"],
+          "capacete": "Circlet of the Taurus King",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Thornback Leggings",
+          "underarmor": "Nightrune Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Moonwell Ring", "Ancient Charm"],
+          "reserva": {
+            "capacete": "Thornback Crest",
+            "peitoral": "Thornback Mantle",
+            "escudo": "Pagoda Shield"
+          },
+          "evento": ["Hollybrand", "Hollythorn", "Peppermint", "Frostspire", "Yukibeni", "Wintergreen", "Yulemaul", "Renegade Hat", "Renegade's Cape"]
+        },
+        "40": {
+          "arma": ["Crimson Blade", "Heartsplinter", "Regina's Sting", "Heartskewer", "Hisui", "Heartrend", "Kingsmaul"],
+          "capacete": "Circlet of the Taurus King",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Thornback Leggings",
+          "underarmor": "Nightrune Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Moonwell Ring", "Ancient Charm"],
+          "reserva": {
+            "capacete": "Thornback Crest",
+            "peitoral": "Thornback Mantle",
+            "escudo": "Pagoda Shield"
+          },
+          "evento": ["Hollybrand", "Hollythorn", "Fairylight", "Fairfrozen", "Candycane", "Wintergreen", "Boxing Day", "Renegade Hat", "Hooded Cloak"]
+        }
+      }
+    },
+    "ferreiro-forja": {
+      "status": "pendente",
+      "prioridade": ["Damage", "Max HP", "Resist"],
+      "tiposArma": ["One-Handed Sword", "Dagger", "Rapier", "Spear", "Katana", "Greatsword", "Greathammer"],
+      "niveis": {
+        "10": {
+          "arma": ["Blade of Grass", "Duskfang", "Kingfisher", "Darksteel Spear", "Komorebi", "Gatebreaker"],
+          "capacete": "Steel Helm",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Steel Greaves",
+          "underarmor": "Knight's Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Crystal Ring", "Oak Charm"],
+          "reserva": {
+            "peitoral": "Steel Chestplate",
+            "underarmor": "Darksteel Underarmor",
+            "escudo": "Steel Shield"
+          }
+        },
+        "20": {
+          "arma": ["Sandduster", "Pharoh", "Labyrinth Thorn", "Hornlance", "Gyuki", "Kingshorn", "Kingsmaul"],
+          "capacete": "Circlet of the Taurus King",
+          "peitoral": "Mighty Strap of Leather",
+          "perneira": "Colonel's Greaves",
+          "underarmor": "Taurus King's Mantle",
+          "escudo": "Bullwark",
+          "acessorio": ["Acacia Charm", "Crystal Ring"],
+          "reserva": {
+            "capacete": "Stormsteel Helm",
+            "peitoral": "Stormsteel Chestplate",
+            "perneira": "Stormsteel Greaves",
+            "underarmor": "Hornsteel Underarmor",
+            "escudo": "Stormsteel Shield"
+          }
+        },
+        "30": {
+          "arma": ["Duskbrand", "Nightsting", "Nightbloom", "Jadeward Lance", "Kinrou", "Kingshorn", "Kingsmaul"],
+          "capacete": "Jadeward Helm",
+          "peitoral": "Jadeward Breastplate",
+          "perneira": "Jadeward Greaves",
+          "underarmor": "Taurus King's Mantle",
+          "escudo": "Pagoda Shield",
+          "acessorio": ["Moonwell Ring", "Ancient Charm"],
+          "reserva": {
+            "underarmor": "Silverbough Underarmor"
+          },
+          "evento": ["Hollybrand", "Hollythorn", "Peppermint", "Frostspire", "Yukibeni", "Wintergreen", "Yulemaul", "Holly and Gold Hat", "Renegade's Cape"]
+        },
+        "40": {
+          "arma": ["Crimson Blade", "Heartsplinter", "Regina's Sting", "Heartskewer", "Hisui", "Heartrend", "Kingsmaul"],
+          "capacete": "Hallowed Crown",
+          "peitoral": "Hallowed Cuirass",
+          "perneira": "Hallowed Legguards",
+          "underarmor": "Goldvein Mantle",
+          "escudo": "Pagoda Shield",
+          "acessorio": ["Moonwell Ring", "Ancient Charm"],
+          "reserva": {
+            "underarmor": "Silverbough Underarmor"
+          },
+          "evento": ["Hollybrand", "Hollythorn", "Fairylight", "Fairfrozen", "Candycane", "Wintergreen", "Boxing Day", "Holly and Gold Hat", "Hooded Cloak"]
+        }
+      }
+    },
+    "alquimista-pocoes": {
+      "status": "pendente",
+      "prioridade": ["Healing", "SP Regen", "Max HP"],
+      "tiposArma": ["One-Handed Sword", "Dagger", "Rapier", "Spear", "Katana", "Greatsword", "Greathammer"],
+      "niveis": {
+        "10": {
+          "arma": ["Blade of Grass", "Duskfang", "Kingfisher", "Darksteel Spear", "Komorebi", "Gatebreaker"],
+          "capacete": "Boar Hide Helm",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Boar Hide Leggings",
+          "underarmor": "Darksteel Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Crystal Ring", "Birch Charm"],
+          "reserva": {
+            "peitoral": "Steel Chestplate",
+            "escudo": "Steel Shield"
+          }
+        },
+        "20": {
+          "arma": ["Sandduster", "Pharoh", "Labyrinth Thorn", "Hornlance", "Gyuki", "Kingshorn", "Kingsmaul"],
+          "capacete": "Greenleaf Hood",
+          "peitoral": "Gilded General's Harness",
+          "perneira": "Colonel's Greaves",
+          "underarmor": "Hornsteel Underarmor",
+          "escudo": "Bullwark",
+          "acessorio": ["Crystal Ring", "Acacia Charm"],
+          "reserva": {
+            "peitoral": "Stormsteel Chestplate",
+            "perneira": "Greenleaf Leggings",
+            "escudo": "Stormsteel Shield"
+          }
+        },
+        "30": {
+          "arma": ["Duskbrand", "Nightsting", "Nightbloom", "Jadeward Lance", "Kinrou", "Kingshorn", "Kingsmaul"],
+          "capacete": "Jadeward Helm",
+          "peitoral": "Jadeward Breastplate",
+          "perneira": "Jadeward Greaves",
+          "underarmor": "Silverbough Underarmor",
+          "escudo": "Pagoda Shield",
+          "acessorio": ["Moonwell Ring", "Crystal Ring"],
+          "evento": ["Hollybrand", "Hollythorn", "Peppermint", "Frostspire", "Yukibeni", "Wintergreen", "Yulemaul", "Renegade Hat", "Renegade's Cape"]
+        },
+        "40": {
+          "arma": ["Crimson Blade", "Heartsplinter", "Regina's Sting", "Heartskewer", "Hisui", "Heartrend", "Kingsmaul"],
+          "capacete": "Hallowed Crown",
+          "peitoral": "Hallowed Cuirass",
+          "perneira": "Hallowed Legguards",
+          "underarmor": "Silverbough Underarmor",
+          "escudo": "Pagoda Shield",
+          "acessorio": ["Moonwell Ring", "Crystal Ring"],
+          "evento": ["Hollybrand", "Hollythorn", "Fairylight", "Fairfrozen", "Candycane", "Wintergreen", "Boxing Day", "Renegade Hat", "Hooded Cloak"]
+        }
+      }
+    },
+    "sobrevivente-hibrido": {
+      "status": "pendente",
+      "prioridade": ["Max HP", "Resist", "Damage"],
+      "tiposArma": ["Dagger"],
+      "obsArma": "A build da comunidade usa Heartsplinter com encantamento Fire.",
+      "niveis": {
+        "10": {
+          "arma": ["Duskfang"],
+          "capacete": "Steel Helm",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Steel Greaves",
+          "underarmor": "Knight's Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Oak Charm", "Pine Charm"],
+          "reserva": {
+            "peitoral": "Steel Chestplate",
+            "underarmor": "Darksteel Underarmor",
+            "escudo": "Steel Shield"
+          }
+        },
+        "20": {
+          "arma": ["Pharoh"],
+          "capacete": "Circlet of the Taurus King",
+          "peitoral": "Gilded General's Harness",
+          "perneira": "Colonel's Greaves",
+          "underarmor": "Taurus King's Mantle",
+          "escudo": "Bullwark",
+          "acessorio": ["Acacia Charm", "Oak Charm"],
+          "reserva": {
+            "capacete": "Stormsteel Helm",
+            "peitoral": "Stormsteel Chestplate",
+            "perneira": "Stormsteel Greaves",
+            "underarmor": "Hornsteel Underarmor",
+            "escudo": "Stormsteel Shield"
+          }
+        },
+        "30": {
+          "arma": ["Nightsting"],
+          "capacete": "Jadeward Helm",
+          "peitoral": "Jadeward Breastplate",
+          "perneira": "Jadeward Greaves",
+          "underarmor": "Taurus King's Mantle",
+          "escudo": "Pagoda Shield",
+          "acessorio": ["Ancient Charm", "Elder Charm"],
+          "reserva": {
+            "underarmor": "Silverbough Underarmor"
+          },
+          "evento": ["Hollythorn", "Holly and Gold Hat", "Renegade's Cape"]
+        },
+        "40": {
+          "arma": ["Heartsplinter"],
+          "capacete": "Hallowed Crown",
+          "peitoral": "Hallowed Cuirass",
+          "perneira": "Hallowed Legguards",
+          "underarmor": "Goldvein Mantle",
+          "escudo": "Pagoda Shield",
+          "acessorio": ["Ancient Charm", "Elder Charm"],
+          "reserva": {
+            "underarmor": "Silverbough Underarmor"
+          },
+          "evento": ["Hollythorn", "Holly and Gold Hat", "Hooded Cloak"]
+        }
+      }
+    },
+    "ladrao-critico-hibrido": {
+      "status": "pendente",
+      "prioridade": ["Crit Chance", "Crit Damage", "Damage"],
+      "tiposArma": ["Dagger", "Rapier"],
+      "obsArma": "A comunidade usa Dagger ou Rapier.",
+      "niveis": {
+        "10": {
+          "arma": ["Duskfang", "Kingfisher"],
+          "capacete": "Wolfhide Hood",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Wolfhide Leggings",
+          "underarmor": "Midnight Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Crystal Ring", "Oak Charm"],
+          "reserva": {
+            "peitoral": "Wolfhide Coat",
+            "underarmor": "Darksteel Underarmor",
+            "escudo": "Steel Shield"
+          }
+        },
+        "20": {
+          "arma": ["Pharoh", "Labyrinth Thorn"],
+          "capacete": "Circlet of the Taurus King",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Colonel's Greaves",
+          "underarmor": "Midnight Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Crystal Ring", "Acacia Charm"],
+          "reserva": {
+            "capacete": "Moonshade Hood",
+            "peitoral": "Moonshade Jerkin",
+            "perneira": "Moonshade Leggings",
+            "underarmor": "Hornsteel Underarmor",
+            "escudo": "Stormsteel Shield"
+          }
+        },
+        "30": {
+          "arma": ["Nightsting", "Nightbloom"],
+          "capacete": "Circlet of the Taurus King",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Colonel's Greaves",
+          "underarmor": "Nightrune Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Ancient Charm", "Moonwell Ring"],
+          "reserva": {
+            "capacete": "Moonshade Hood",
+            "peitoral": "Thornback Mantle",
+            "perneira": "Moonshade Leggings",
+            "escudo": "Pagoda Shield"
+          },
+          "evento": ["Hollythorn", "Peppermint", "Holly and Gold Hat", "Renegade's Cape"]
+        },
+        "40": {
+          "arma": ["Heartsplinter", "Regina's Sting"],
+          "capacete": "Circlet of the Taurus King",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Colonel's Greaves",
+          "underarmor": "Nightrune Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Ancient Charm", "Moonwell Ring"],
+          "reserva": {
+            "capacete": "Moonshade Hood",
+            "peitoral": "Thornback Mantle",
+            "perneira": "Moonshade Leggings",
+            "escudo": "Pagoda Shield"
+          },
+          "evento": ["Hollythorn", "Fairylight", "Holly and Gold Hat", "Hooded Cloak"]
+        }
+      }
+    },
+    "domador-combate": {
+      "status": "pendente",
+      "prioridade": ["Damage", "Crit Chance", "Max HP"],
+      "tiposArma": ["One-Handed Sword", "Dagger", "Rapier", "Spear", "Katana", "Greatsword", "Greathammer"],
+      "obsArma": "A build da comunidade usa Boxing Day (Greathammer, evento de Natal).",
+      "niveis": {
+        "10": {
+          "arma": ["Blade of Grass", "Duskfang", "Kingfisher", "Darksteel Spear", "Komorebi", "Gatebreaker"],
+          "capacete": "Steel Helm",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Steel Greaves",
+          "underarmor": "Knight's Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Crystal Ring", "Oak Charm"],
+          "reserva": {
+            "peitoral": "Steel Chestplate",
+            "underarmor": "Darksteel Underarmor",
+            "escudo": "Steel Shield"
+          }
+        },
+        "20": {
+          "arma": ["Sandduster", "Pharoh", "Labyrinth Thorn", "Hornlance", "Gyuki", "Kingshorn", "Kingsmaul"],
+          "capacete": "Circlet of the Taurus King",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Colonel's Greaves",
+          "underarmor": "Taurus King's Mantle",
+          "escudo": "Bullwark",
+          "acessorio": ["Crystal Ring", "Acacia Charm"],
+          "reserva": {
+            "capacete": "Stormsteel Helm",
+            "peitoral": "Stormsteel Chestplate",
+            "perneira": "Stormsteel Greaves",
+            "underarmor": "Hornsteel Underarmor",
+            "escudo": "Stormsteel Shield"
+          }
+        },
+        "30": {
+          "arma": ["Duskbrand", "Nightsting", "Nightbloom", "Jadeward Lance", "Kinrou", "Kingshorn", "Kingsmaul"],
+          "capacete": "Circlet of the Taurus King",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Jadeward Greaves",
+          "underarmor": "Taurus King's Mantle",
+          "escudo": "Pagoda Shield",
+          "acessorio": ["Ancient Charm", "Moonwell Ring"],
+          "reserva": {
+            "capacete": "Jadeward Helm",
+            "peitoral": "Jadeward Breastplate",
+            "underarmor": "Nightrune Underarmor"
+          },
+          "evento": ["Hollybrand", "Hollythorn", "Peppermint", "Frostspire", "Yukibeni", "Wintergreen", "Yulemaul", "Holly and Gold Hat", "Renegade's Cape"]
+        },
+        "40": {
+          "arma": ["Crimson Blade", "Heartsplinter", "Regina's Sting", "Heartskewer", "Hisui", "Heartrend", "Kingsmaul"],
+          "capacete": "Blighted Crown",
+          "peitoral": "Hallowed Cuirass",
+          "perneira": "Hallowed Legguards",
+          "underarmor": "Goldvein Mantle",
+          "escudo": "Pagoda Shield",
+          "acessorio": ["Ancient Charm", "Moonwell Ring"],
+          "reserva": {
+            "capacete": "Hallowed Crown",
+            "underarmor": "Nightrune Underarmor"
+          },
+          "evento": ["Hollybrand", "Hollythorn", "Fairylight", "Fairfrozen", "Candycane", "Wintergreen", "Boxing Day", "Holly and Gold Hat", "Hooded Cloak"]
+        }
+      }
+    },
+    "mestre-taming-command": {
+      "status": "pendente",
+      "prioridade": ["SP Regen", "Skill Cooldown", "Max HP"],
+      "tiposArma": ["One-Handed Sword", "Dagger", "Rapier", "Spear", "Katana", "Greatsword", "Greathammer"],
+      "obsArma": "As builds da comunidade usam Peppermint (Rapier) ou Hollybrand (One-Handed Sword), do evento de Natal.",
+      "niveis": {
+        "10": {
+          "arma": ["Blade of Grass", "Duskfang", "Kingfisher", "Darksteel Spear", "Komorebi", "Gatebreaker"],
+          "capacete": "Wolfhide Hood",
+          "peitoral": "Coat of Midnight",
+          "perneira": "Steel Greaves",
+          "underarmor": "Hunter's Underarmor",
+          "escudo": "Fangward",
+          "acessorio": ["Birch Charm", "Copper Ring"],
+          "reserva": {
+            "peitoral": "Steel Chestplate",
+            "underarmor": "Wolfhide Underarmor",
+            "escudo": "Steel Shield"
+          }
+        },
+        "20": {
+          "arma": ["Sandduster", "Pharoh", "Labyrinth Thorn", "Hornlance", "Gyuki", "Kingshorn", "Kingsmaul"],
+          "capacete": "Stormsteel Helm",
+          "peitoral": "Gilded General's Harness",
+          "perneira": "Colonel's Greaves",
+          "underarmor": "Taurus King's Mantle",
+          "escudo": "Bullwark",
+          "acessorio": ["Acacia Charm", "Birch Charm"],
+          "reserva": {
+            "peitoral": "Stormsteel Chestplate",
+            "perneira": "Stormsteel Greaves",
+            "underarmor": "Hornsteel Underarmor",
+            "escudo": "Stormsteel Shield"
+          }
+        },
+        "30": {
+          "arma": ["Duskbrand", "Nightsting", "Nightbloom", "Jadeward Lance", "Kinrou", "Kingshorn", "Kingsmaul"],
+          "capacete": "Jadeward Helm",
+          "peitoral": "Jadeward Breastplate",
+          "perneira": "Jadeward Greaves",
+          "underarmor": "Leafward Underarmor",
+          "escudo": "Pagoda Shield",
+          "acessorio": ["Ancient Charm", "Elder Charm"],
+          "evento": ["Hollybrand", "Hollythorn", "Peppermint", "Frostspire", "Yukibeni", "Wintergreen", "Yulemaul", "Renegade Hat", "Renegade's Cape"]
+        },
+        "40": {
+          "arma": ["Crimson Blade", "Heartsplinter", "Regina's Sting", "Heartskewer", "Hisui", "Heartrend", "Kingsmaul"],
+          "capacete": "Hallowed Crown",
+          "peitoral": "Hallowed Cuirass",
+          "perneira": "Hallowed Legguards",
+          "underarmor": "Leafward Underarmor",
+          "escudo": "Pagoda Shield",
+          "acessorio": ["Ancient Charm", "Elder Charm"],
+          "evento": ["Hollybrand", "Hollythorn", "Fairylight", "Fairfrozen", "Candycane", "Wintergreen", "Boxing Day", "Renegade Hat", "Hooded Cloak"]
+        }
+      }
+    }
+  }
+}

@@ -8,7 +8,7 @@
 :root{
   color-scheme:dark;
   --fundo:#23262b;--superficie:#2c3036;--superficie-2:#383d45;--linha:#4a5059;--linha-forte:#858e99;
-  --texto:#e9ecef;--texto-2:#bcc3ca;--texto-3:#a0a8b1;--prata:#e4e7ea;--brasa:#f0876a;
+  --texto:#e9ecef;--texto-2:#bcc3ca;--texto-3:#a0a8b1;--prata:#e4e7ea;--placa:#c9cfd7;--brasa:#f0876a;
   --titulo:"Zen Antique",Georgia,serif;--corpo:"Zen Kaku Gothic New","Segoe UI",system-ui,sans-serif;
   --lado:clamp(16px,4vw,40px);
 }
@@ -196,6 +196,54 @@ tbody th{font-weight:700}
 .tot dd{font:400 2.5rem/1.1 var(--titulo)}
 .calc__r{position:sticky;top:96px}
 @media(max-width:900px){.calc{grid-template-columns:1fr}.calc__r{position:static}}
+
+/* Equipamentos */
+.painel{padding-top:32px}
+.filtros--cat{grid-template-columns:minmax(0,1.8fr) repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.filtros--cat{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.filtros--cat>:first-child{grid-column:1/-1}}
+.vitrine{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(calc(50% - 8px),196px),1fr));gap:32px 16px;margin-top:16px}
+@media(min-width:700px){.vitrine{gap:36px 24px}}
+.peca{display:block;text-decoration:none}
+.peca b{display:block;margin-top:10px;line-height:1.3}
+.peca:hover b,.li--peca:hover b{text-decoration:underline;text-decoration-color:var(--linha-forte)}
+.k{color:var(--texto-3);font-size:.875rem;line-height:1.45}
+.v{color:var(--texto-2);font-size:.9375rem;line-height:1.45}
+.v strong,.dl strong{color:var(--texto)}
+.peca .k,.peca .v{display:block;margin-top:2px}
+.placa{position:relative;display:grid;place-items:center;aspect-ratio:3/2;overflow:hidden;background:var(--placa)}
+.placa img{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.placa--capacete img{transform:scale(1.9);transform-origin:50% 22%}
+.placa--peitoral img{transform:scale(1.5);transform-origin:50% 42%}
+.placa--perneira img{transform:scale(1.7);transform-origin:50% 78%}
+.placa--underarmor img{transform:scale(1.35)}
+.placa--escudo img{transform:scale(1.25)}
+.placa--evento img{transform:none}
+.placa--sem{background:var(--superficie);color:var(--linha-forte)}
+.placa--sem .sim{width:44px;height:44px}
+.placa.esq{background:var(--superficie-2)}
+.placa--g{aspect-ratio:2/1}
+.tier{position:absolute;left:0;top:0;min-width:28px;height:28px;display:grid;place-items:center;background:var(--fundo);color:var(--texto);font:400 1.125rem/1 var(--titulo)}
+.mais{display:flex;margin:40px auto 0}
+.escolha{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;margin-bottom:40px}
+.escolha>label{flex:0 1 340px}
+.escolha .abas>*{color:var(--texto);font-size:1rem}
+.escolha .abas>[aria-pressed=true]{color:var(--fundo)}
+.conj{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:48px;align-items:start}
+.conj aside{position:sticky;top:96px}
+@media(max-width:900px){.conj{grid-template-columns:1fr}.conj aside{position:static}}
+.li--peca{grid-template-columns:132px minmax(0,1fr);gap:16px;padding:12px 8px 12px 0;align-items:start}
+.li--peca>span:last-child>*{display:block}
+.li--peca b{font-size:1.125rem;line-height:1.3;margin-bottom:2px}
+.li--peca .placa .tier{display:grid}
+.sob{padding:0 8px 14px 148px;margin-top:-4px}
+.sob a{display:inline-block;padding-block:4px;color:var(--texto-2)}
+@media(max-width:560px){.li--peca{grid-template-columns:96px minmax(0,1fr);gap:12px}.sob{padding-left:108px}}
+.ordem{counter-reset:o;margin-top:8px}
+.ordem li{counter-increment:o;padding:2px 0}
+.ordem li::before{content:counter(o) ". ";color:var(--texto-3)}
+@media(min-width:901px){.duas{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}}
+.aviso{padding:12px 16px;border:1px solid var(--linha-forte)}
+.dl .gr{font:400 1.75rem/1.1 var(--titulo)}
 
 /* Texto em definição (modal, regras) */
 .dl{border-top:1px solid var(--linha)}

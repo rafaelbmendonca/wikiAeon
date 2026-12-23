@@ -60,5 +60,12 @@
       "status": "servidor"
     }
   ],
-  "divergencias": []
+  "divergencias": [
+    {
+      "titulo": "Kurenai",
+      "servidor": "Greatsword, tier S.",
+      "wiki": "Katana, tier Z, limitada a 850 unidades.",
+      "decisao": "Vale o que o servidor confirmou. O ataque (20) e a durabilidade (520) ainda são os da wiki."
+    }
+  ]
 }

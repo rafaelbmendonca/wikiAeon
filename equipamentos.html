@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Equipamentos · AEON Wiki</title>
-  <meta name="description" content="Peças de LinkStart com bônus de dano, crítico e defesa, e onde cada uma cai.">
+  <meta name="description" content="Todas as armas, armaduras e acessórios de LinkStart, com onde conseguir cada um, e o conjunto sugerido para cada build da AEON.">
   <meta name="theme-color" content="#23262b">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AEON Wiki">
   <meta property="og:title" content="Equipamentos · AEON Wiki">
-  <meta property="og:description" content="Peças de LinkStart com bônus de dano, crítico e defesa, e onde cada uma cai.">
+  <meta property="og:description" content="Todas as armas, armaduras e acessórios de LinkStart, com onde conseguir cada um, e o conjunto sugerido para cada build da AEON.">
   <meta property="og:image" content="https://rafaelbmendonca.github.io/wikiAeon/img/previa.png">
   <meta property="og:url" content="https://rafaelbmendonca.github.io/wikiAeon/equipamentos.html">
   <meta name="twitter:card" content="summary_large_image">
@@ -40,15 +40,40 @@
   <main id="conteudo" tabindex="-1">
     <div class="larg cab">
       <h1>Equipamentos</h1>
-      <p class="apoio">Peças com bônus relevantes para cada função. Abra uma delas para ver quem derruba e com que chance.</p>
+      <p class="apoio">Todas as peças do jogo e onde conseguir cada uma. Em Por build, veja o conjunto sugerido para o seu nível.</p>
     </div>
-    <div class="larg cols" id="lista" style="padding-bottom:72px"></div>
+    <div class="larg" style="padding-bottom:72px">
+      <div class="abas" id="abas" role="tablist" aria-label="Equipamentos">
+        <button type="button" role="tab" id="t-catalogo" aria-controls="p-catalogo" aria-selected="true">Catálogo</button>
+        <button type="button" role="tab" id="t-builds" aria-controls="p-builds" aria-selected="false" tabindex="-1">Por build</button>
+      </div>
+      <div id="p-catalogo" role="tabpanel" aria-labelledby="t-catalogo" class="painel">
+        <div class="filtros filtros--cat" role="group" aria-label="Filtros">
+          <label class="rot">Buscar<input class="campo" id="f-q" type="search" placeholder="Nome, bônus ou quem derruba" autocomplete="off"></label>
+          <label class="rot">Tipo<select class="campo" id="f-tipo"><option value="">Todos</option></select></label>
+          <label class="rot">Tier<select class="campo" id="f-tier"><option value="">Todos</option><option>Z</option><option>S</option><option>A</option><option>B</option><option>C</option><option value="sem">Sem tier</option></select></label>
+          <label class="rot">Andar<select class="campo" id="f-andar"><option value="">Todos</option></select></label>
+          <label class="rot">Ordenar por<select class="campo" id="f-ordem"><option value="">Tier</option><option value="nivel">Nível, do menor</option><option value="nivel-desc">Nível, do maior</option><option value="ataque">Ataque</option><option value="nome">Nome</option></select></label>
+        </div>
+        <p class="nota bl" id="conta" role="status"></p>
+        <ul class="vitrine" id="grade"></ul>
+        <div id="vazio" hidden class="bl"><p>Nenhuma peça com esses filtros.</p><button class="btn bl" type="button" id="limpar">Limpar filtros</button></div>
+        <button class="btn mais" type="button" id="mais" hidden>Mostrar mais peças</button>
+      </div>
+      <div id="p-builds" role="tabpanel" aria-labelledby="t-builds" class="painel" hidden>
+        <div class="escolha">
+          <label class="rot">Build<select class="campo" id="c-build"></select></label>
+          <div class="rot"><span id="r-nivel">Seu nível</span><div class="abas" id="c-nivel-abas" role="group" aria-labelledby="r-nivel"></div></div>
+        </div>
+        <div id="conjunto"></div>
+      </div>
+    </div>
   </main>
 
   <footer class="rodape">
     <div class="larg">
       <p>Atualizado em <span data-txt="data"></span>. <span data-txt="nivelMaximoNota"></span></p>
-      <p>Dados técnicos e mapas do jogo via <a data-href="wikiReferencia" href="https://link-start.co/wiki" target="_blank" rel="noopener">link-start.co</a>, site feito por fãs. Esta wiki é da guilda AEON e não tem vínculo com o jogo.</p>
+      <p>Dados técnicos, mapas e imagens do jogo via <a data-href="wikiReferencia" href="https://link-start.co/wiki" target="_blank" rel="noopener">link-start.co</a>, site feito por fãs. Esta wiki é da guilda AEON e não tem vínculo com o jogo.</p>
     </div>
   </footer>
 

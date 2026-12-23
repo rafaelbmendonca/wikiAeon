@@ -23,11 +23,5 @@
     { "nome": "Speed", "faixa": "2–5", "tags": ["utilidade"] }
   ],
   "obsRolls": "A wiki lista os rolls, mas não diz quais são melhores para cada função. A associação por arquétipo aqui é uma sugestão pelo nome do stat. Pendente de validação.",
-  "tierList": {
-    "Z": ["Fairfrozen", "Heartrend", "Heartskewer", "Heartsplinter", "Kingsmaul", "Kurenai", "Lordsplitter", "Sandduster"],
-    "S": ["Blade of Grass", "Peppermint", "Yukibeni", "Yulemaul"],
-    "A": ["Duskfang", "Frostspire", "Gatebreaker", "Goldmaul", "Haymaker", "Heronbeak", "Icicle", "Kingfisher", "Kingshorn", "Kinrou", "Komorebi", "Permafrost", "Pharoh", "Regina's Sting", "Shiden", "Steelmaul", "Stormcrown", "Thicketfang", "Wind Fleuret", "Wolftooth"],
-    "B": ["Anneal Blade", "Hollybrand", "Hollythorn", "Wintergreen"]
-  },
-  "obsTierList": "Tier list de armas do site de referência. Armas Z limitadas (ex.: Kingsmaul, Crimson Blade) dropam como Z até acabar o estoque e depois como S."
+  "obsTierList": "Os tiers vêm do catálogo de equipamentos. Armas Z limitadas (ex.: Kingsmaul, Crimson Blade) dropam como Z até acabar o estoque e depois como S."
 }

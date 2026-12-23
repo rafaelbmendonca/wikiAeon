@@ -43,12 +43,6 @@
       "Smith's Arm"
     ],
     "memoriasComunidade": [],
-    "equipamento": [
-      "Mighty Strap of Leather",
-      "Circlet of the Taurus King",
-      "Goldvein Mantle",
-      "Moonwell Ring"
-    ],
     "rolls": [
       "Damage",
       "Penetration",
@@ -101,12 +95,6 @@
     "memoriasComunidade": [
       "Back Cut",
       "Regina's Venom"
-    ],
-    "equipamento": [
-      "Ancient Charm",
-      "Nightrune / Midnight Underarmor",
-      "Moonshade Hood / Jerkin / Leggings",
-      "Colonel's Greaves"
     ],
     "rolls": [
       "Crit Chance",
@@ -168,12 +156,6 @@
       "Air Dash",
       "Back Cut"
     ],
-    "equipamento": [
-      "Ancient Charm",
-      "Nightrune / Midnight Underarmor",
-      "Moonshade Hood / Jerkin / Leggings",
-      "Colonel's Greaves"
-    ],
     "rolls": [
       "Crit Chance",
       "Crit Damage"
@@ -225,7 +207,7 @@
       }
     ],
     "arma": {
-      "texto": "Escudo recomendado: Pagoda Shield ou Bullwark. Arma pendente de validação.",
+      "texto": "Use com escudo: One-Handed Sword, Dagger, Rapier ou Spear. A arma ideal está pendente de validação.",
       "status": "pendente"
     },
     "memorias": [
@@ -238,14 +220,6 @@
     "memoriasComunidade": [
       "Counter Guard",
       "Open Wounds"
-    ],
-    "equipamento": [
-      "Hallowed Cuirass",
-      "Heartstone Harness",
-      "Hallowed Crown",
-      "Rotwalker Greaves",
-      "Pagoda Shield",
-      "Bullwark"
     ],
     "rolls": [
       "Max HP"
@@ -298,7 +272,6 @@
       "Lord's Command",
       "Pack Leader"
     ],
-    "equipamento": [],
     "rolls": [
       "SP Regen",
       "Skill Cooldown"
@@ -342,7 +315,6 @@
       "Shrug It Off",
       "Trophy Hunter"
     ],
-    "equipamento": [],
     "rolls": [],
     "notas": [
       "Foco em Taming confirmado no Discord do servidor.",
@@ -383,7 +355,6 @@
       "Bloodletting"
     ],
     "memoriasComunidade": [],
-    "equipamento": [],
     "rolls": [
       "Penetration",
       "SP Max"
@@ -424,7 +395,6 @@
       "Fine Edge"
     ],
     "memoriasComunidade": [],
-    "equipamento": [],
     "rolls": [],
     "notas": [
       "Hammer Followup às vezes incendeia o alvo com um ataque básico."
@@ -460,7 +430,6 @@
     },
     "memorias": [],
     "memoriasComunidade": [],
-    "equipamento": [],
     "rolls": [],
     "notas": [
       "Splash Potions (tecla R) arremessa poções em aliados; aumenta a toxicidade."
@@ -511,10 +480,6 @@
     "memoriasComunidade": [
       "Open Wounds",
       "Counter Guard"
-    ],
-    "equipamento": [
-      "Hallowed Cuirass",
-      "Heartstone Harness"
     ],
     "rolls": [
       "Max HP"
@@ -577,10 +542,6 @@
       "Air Dash",
       "Back Cut"
     ],
-    "equipamento": [
-      "Ancient Charm",
-      "Moonshade Hood / Jerkin / Leggings"
-    ],
     "rolls": [
       "Crit Chance",
       "Crit Damage"
@@ -639,7 +600,6 @@
     "memoriasComunidade": [
       "Feint Reader"
     ],
-    "equipamento": [],
     "rolls": [
       "Damage"
     ],
@@ -686,7 +646,6 @@
       "Lord's Command",
       "Trophy Hunter"
     ],
-    "equipamento": [],
     "rolls": [],
     "notas": [
       "Mestre dos truques não tem stat de profissão, então divide pontos por natureza. Ganha +5 pontos a cada 10 níveis."

@@ -11,23 +11,25 @@ classes.html       Classes do servidor
 builds.html        Builds com filtros (função, classe, tipo)
 calculadora.html   Calculadora de pontos de stat
 mecanicas.html     Stats, memórias, armas e raças (abas)
-equipamentos.html  Equipamentos de destaque
+equipamentos.html  Catálogo com todas as peças e conjunto sugerido por build (abas)
 regras.html        Regras da guilda, avisos e divergências
 DESIGN.md          Cores, fontes e regras visuais. Leia antes de mexer no CSS
 css/style.css      Visual
 js/app.js          Lógica de todas as páginas (modal, skeleton, mapa, busca)
 fontes/            Fontes do site, com as licenças
 img/mapas/         Mapas dos andares (mini/ são as miniaturas)
-img/simbolos.svg   Emblema e símbolos das classes
+img/itens/         Imagens dos equipamentos
+img/simbolos.svg   Emblema, símbolos das classes e dos espaços de equipamento
 data/              Todo o conteúdo editável
   config.json       Nome do servidor, link do Discord, nível máximo, funções, selos, regras da calculadora
   classes.json      Os 9 cargos de classe e o traço (Trait) de cada um
   stats.json        Os 8 stats, bônus a cada 10 pontos, habilidades e memórias inatas
   builds.json       Builds
   memorias.json     Regras de capacidade, memórias de destaque e memory sets
-  equipamentos.json Equipamentos agrupados por função
+  equipamentos.json Todas as peças do jogo, uma por linha
+  conjuntos.json    Peças sugeridas para cada build nos níveis 10, 20, 30 e 40
   racas.json        Raças e bônus
-  armas.json        Tipos de arma, tiers, rolls e tier list
+  armas.json        Tipos de arma, tiers e rolls
   regras.json       Regras da guilda, avisos e divergências com a wiki externa
   andares/          Um arquivo por andar e o indice.json, com o resumo de cada um
 ```
@@ -63,7 +65,6 @@ Copie um objeto existente em `data/builds.json` e ajuste os campos:
   "arma": { "texto": "Katana", "status": "servidor" },
   "memorias": ["Final Stand"],
   "memoriasComunidade": [],
-  "equipamento": ["Hallowed Cuirass"],
   "rolls": ["Damage"],
   "notas": ["Observação do servidor"],
   "comunidade": null,
@@ -77,9 +78,34 @@ Copie um objeto existente em `data/builds.json` e ajuste os campos:
 
 - `classe` deve ser um `id` de `classes.json`: guerreiro, ladrao, comandante, ferreiro, alquimista, domador, sobrevivente, estrategista ou mestre.
 - `arquetipos` usa os `id` de `config.json`: dps, tank, critico, suporte ou utilidade.
-- Nomes em `memorias` e `equipamento` que existirem em `memorias.json` ou `equipamentos.json` mostram o efeito automaticamente.
+- Nomes em `memorias` que existirem em `memorias.json` mostram o efeito automaticamente.
+- O equipamento da build fica em `conjuntos.json`, com o mesmo `id`. Sem ele, a build aparece normalmente, só não tem conjunto.
 
 Dica: antes de salvar, cole o JSON em um validador (por exemplo, jsonlint.com) para evitar vírgulas faltando.
+
+## Equipamentos
+
+Cada peça é uma linha de `data/equipamentos.json`. Campos que a fonte não informa ficam de fora, e a página mostra "Pendente de validação" ou "não informado".
+
+- `espaco`: arma, capacete, peitoral, perneira, underarmor, capa, escudo ou acessorio. `tipo` só existe em armas.
+- `tier`: Z, S, A, B ou C. A tier list da página de mecânicas sai daqui.
+- `bonus`: nome do bônus em inglês e o número, sem `%`. Ex.: `{ "Crit Chance": 3 }`.
+- `imagem`: nome do arquivo em `img/itens/`. Sem esse campo, aparece o símbolo do espaço.
+- `origens`: `drop` (`de`, `andar`, `chance`), `loja` (`npc`, `andar`, `preco`), `troca`, `missao` ou `texto`. Use o nome exato do monstro ou NPC que está no arquivo do andar.
+- `status`: use `servidor` quando a staff confirmar. Se a wiki disser outra coisa, explique em `divergencia`.
+
+## Conjuntos por build
+
+`data/conjuntos.json` guarda só os nomes das peças. Bônus, origem e soma saem do catálogo. Para trocar uma peça, troque o nome dela.
+
+- `prioridade`: os três bônus que a build procura, em ordem.
+- `arma`: a melhor de cada tipo em `tiposArma`.
+- `reserva`: peça de loja ou de forja para usar enquanto a principal não cai.
+- `evento`: opções do evento de Natal, mostradas à parte.
+- `escudoCom` (no topo): tipos de arma que aceitam escudo. Regra do servidor: Greatsword, Greathammer e Katana não aceitam.
+- `status`: troque `pendente` por `servidor` quando a staff validar o conjunto.
+
+Como a sugestão foi calculada: cada bônus foi dividido pelo valor médio daquele roll (`armas.json`) e multiplicado pelo peso da prioridade (1; 0,75; 0,5). Max HP e Resist contam um pouco em todas as builds. Nas armas, vale o ataque, somado aos stats extras do tier.
 
 ## Andares
 

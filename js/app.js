@@ -43,6 +43,50 @@
   const marcos = (cfg, s) => dl(s.marcos.map((m) => [`${m.pontos} pontos`,
     `<b>${esc(m.nome)}</b>${esc(m.efeito)}${m.status ? ` ${PENDENTE}` : ""}${m.pontos > maxTraco(cfg) ? ` <span class="fora">Fora de alcance no nível ${cfg.nivelMaximo}.</span>` : ""}`]));
 
+  // ---------- equipamentos ----------
+  const ESPACO = { arma: ["Arma", "Armas"], capacete: ["Capacete", "Capacetes"], peitoral: ["Peitoral", "Peitorais"], perneira: ["Perneira", "Perneiras"], underarmor: ["Underarmor", "Underarmors"], capa: ["Capa", "Capas"], escudo: ["Escudo", "Escudos"], acessorio: ["Acessório", "Acessórios"] };
+  const TIPOS_ARMA = ["One-Handed Sword", "Dagger", "Rapier", "Spear", "Katana", "Greatsword", "Greathammer"];
+  const TIERS = ["Z", "S", "A", "B", "C"], ROLLS = { B: 1, A: 2, S: 3, Z: 4 };
+  const SEM_PORCENTO = new Set(["Max HP", "SP Max", "Parry", "Speed"]);
+  const num = (n) => Number(n).toLocaleString("pt-BR");
+  const valor = (k, v) => `${v < 0 ? "−" : "+"}${num(Math.abs(v))}${SEM_PORCENTO.has(k) ? "" : "%"}`;
+  const nomeEspaco = (i) => i.tipo || ESPACO[i.espaco][0];
+  // Bônus em uma linha; os que a build procura vêm antes e em negrito.
+  function bonusTxt(i, max = 99, pri = []) {
+    const b = Object.entries(i.bonus || {}).sort(([x], [y]) => (pri.includes(x) ? pri.indexOf(x) : 9) - (pri.includes(y) ? pri.indexOf(y) : 9));
+    return b.slice(0, max).map(([k, v]) => (pri.includes(k) ? `<strong>${valor(k, v)} ${esc(k)}</strong>` : `${valor(k, v)} ${esc(k)}`)).join(", ") + (b.length > max ? ` e mais ${b.length - max}` : "");
+  }
+  const placa = (i, cls = "") => `<span class="placa placa--${i.espaco} ${i.imagem ? "" : "placa--sem"} ${i.evento ? "placa--evento" : ""} ${cls}">${i.imagem ? `<img src="img/itens/${esc(i.imagem)}" alt="" loading="lazy" decoding="async" data-esp="${i.espaco}">` : simbolo(`esp-${i.espaco}`)}${i.tier ? `<span class="tier"><span class="sr">Tier </span>${esc(i.tier)}</span>` : ""}</span>`;
+  // Imagem que não carregar vira o símbolo do espaço.
+  document.addEventListener("error", (e) => { const m = e.target; if (m.dataset?.esp) { m.parentNode.classList.add("placa--sem"); m.outerHTML = simbolo(`esp-${m.dataset.esp}`); } }, true);
+  const numerosArma = (i) => `Ataque ${i.ataque ?? "não informado"}${i.durabilidade ? `, durab. ${num(i.durabilidade)}` : ""}`;
+  function ondeCurto(i) {
+    const o = i.origens || [], d = o.filter((x) => x.tipo === "drop"), l = o.filter((x) => x.tipo === "loja"), t = o.find((x) => x.tipo === "troca"), m = o.find((x) => x.tipo === "missao");
+    return [d.length && `Cai de ${esc(d[0].de)}, andar ${d[0].andar} (${esc(d[0].chance.toLowerCase())})${d.length > 1 ? ` e mais ${d.length - 1}` : ""}`,
+      l.length && `Loja, ${num(l[0].preco)} Col`, t && `${num(t.preco)} candy canes em Myujen`, m && `Missão ${esc(m.nome)}`,
+      ...(i.receitas || []).map((r) => `${esc(r.pericia)}${r.nivel ? ` ${r.nivel}` : ""}`)].filter(Boolean).join(" ou ") || "Origem não informada";
+  }
+  const aceitaEscudo = (cj, tipos) => tipos.filter((t) => cj.escudoCom.includes(t));
+  const pecasFixas = (n) => [["capacete", n.capacete], ["peitoral", n.peitoral], ["perneira", n.perneira], ["underarmor", n.underarmor], ["capa", n.capa], ...(n.acessorio || []).map((x) => ["acessorio", x])].filter((x) => x[1]);
+  const linkConjunto = (id, nv) => `equipamentos.html?${new URLSearchParams({ aba: "builds", build: id, ...(nv ? { nivel: nv } : {}) })}`;
+  function textoConjunto(b, cj, nv) {
+    const c = cj.builds[b.id], n = c && c.niveis[nv]; if (!n) return "";
+    return [`Armas: ${n.arma.join(", ")}`, ...pecasFixas(n).filter(([e]) => e !== "acessorio").map(([e, x]) => `${ESPACO[e][0]}: ${x}`),
+      n.escudo && `Escudo: ${n.escudo}${aceitaEscudo(cj, c.tiposArma).length < c.tiposArma.length ? ` (só com ${cj.escudoCom.join(", ")})` : ""}`, n.acessorio && `Acessórios: ${n.acessorio.join(" e ")}`].filter(Boolean).join("\n");
+  }
+
+  // Abas com setas do teclado. ver(id, clicou) mostra o painel.
+  function iniciarAbas(aoTrocar = () => {}) {
+    const tabs = $$("#abas [role=tab]");
+    const ver = (id, clicou) => {
+      const t = $(`#t-${id}`) ? id : tabs[0].id.slice(2);
+      tabs.forEach((b) => { const on = b.id === `t-${t}`; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; $(`#${b.getAttribute("aria-controls")}`).hidden = !on; });
+      aoTrocar(t, clicou);
+    };
+    tabs.forEach((b, i) => { b.addEventListener("click", () => ver(b.id.slice(2), true)); b.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; ver(n.id.slice(2), true); n.focus(); } }); });
+    return ver;
+  }
+
   function esqLinhas(n, titulo = true) {
     const w = [58, 44, 66, 50, 38, 62, 47];
     return `<div>${titulo ? '<span class="esq esq--h"></span>' : ""}${Array.from({ length: n }, (_, i) => `<div class="esq-l"><span class="esq" style="width:${w[i % 7]}%"></span><span class="esq"></span></div>`).join("")}</div>`;
@@ -78,15 +122,12 @@
   const achar = (lista, sl) => lista.find((x) => slug(x.nome) === sl) || nada();
   const zonaLink = (a, nome) => `<a ${ref("zona", `${a.numero}-${slug(nome)}`)}>${esc(nome)}</a>`;
 
-  // Procura um item em todos os andares, na lista de equipamentos e na tier list.
-  const partes = (nome) => nome.split(" / ");
-
-  function textoBuild(b, classes, cfg) {
+  function textoBuild(b, classes, cfg, cj) {
     const c = classes.find((x) => x.id === b.classe);
     return [`**${b.nome}** (${c.cargo} / ${c.traco})`, `Pontos: ${b.pontos.foco}`, `Marcos: ${b.marcosChave.join(" · ")}`,
       b.raca.length && `Raça: ${b.raca.map((r) => `${r.nome} (${r.motivo})`).join(" ou ")}`,
       b.memorias.length && `Memórias: ${b.memorias.join(", ")}`,
-      b.equipamento.length && `Equipamento: ${b.equipamento.join(", ")}`,
+      cj.builds[b.id] && `Equipamento no nível ${cfg.nivelMaximo} (sugestão pelos bônus)\n${textoConjunto(b, cj, cfg.nivelMaximo)}`,
       b.rolls.length && `Rolls: ${b.rolls.join(", ")}`,
       `Status: ${cfg.status[b.status].rotulo}`, new URL(`builds.html#build:${b.id}`, location.href).href].filter(Boolean).join("\n");
   }
@@ -120,21 +161,38 @@
       return { tipo: `NPC, andar ${a.numero}`, titulo: n.nome,
         html: dl([["Função", esc(n.funcao)], ["Onde fica", z.length ? z.map((x) => zonaLink(a, x.nome)).join(", ") : `A fonte não diz o lugar. ${PENDENTE}`]]) };
     } },
-    item: { esq: () => esqLinhas(2, false) + esqLinhas(3), async ver(id) {
-      const [{ equipamentos, armas }, ands] = await Promise.all([lerVarios("equipamentos", "armas"), lerAndares()]);
-      const eq = equipamentos.flatMap((g) => g.itens).find((i) => slug(i.nome) === id || partes(i.nome).some((p) => slug(p) === id));
-      const alvo = new Set(eq ? partes(eq.nome).map(slug) : []); alvo.add(id);
-      let nome = eq && slug(eq.nome) === id ? eq.nome : null; const onde = [];
-      for (const a of ands) for (const [t, lista] of [["chefe", a.chefes], ["monstro", a.monstros]]) for (const x of lista) for (const d of x.drops) {
-        if (alvo.has(slug(d.item))) { onde.push([a, t, x, d]); nome = nome || (slug(d.item) === id ? d.item : null); }
+    item: { esq: () => '<span class="esq placa placa--g"></span>' + esqLinhas(5, false) + esqLinhas(3), async ver(id) {
+      const [{ equipamentos, conjuntos, builds, config }, ands] = await Promise.all([lerVarios("equipamentos", "conjuntos", "builds", "config"), lerAndares()]);
+      const drops = ands.flatMap((a) => [["chefe", a.chefes], ["monstro", a.monstros]].flatMap(([t, l]) => l.flatMap((x) => x.drops.map((d) => ({ a, t, x, d, s: slug(d.item) })))));
+      const quem = (o) => linha(o.t, `${o.a.numero}-${slug(o.x.nome)}`, o.x.nome, o.d.chance ? esc(o.d.chance) : PENDENTE, `Andar ${o.a.numero}`);
+      const i = equipamentos.find((x) => slug(x.nome) === id);
+      if (!i) { // materiais e consumíveis: só se sabe quem derruba
+        const l = drops.filter((o) => o.s === id); if (!l.length) nada();
+        return { tipo: "Item", titulo: l[0].d.item, html: bloco("Onde cai", linhas(l.map(quem))) };
       }
-      let tier = null;
-      for (const [t, l] of Object.entries(armas.tierList)) for (const n of l) if (slug(n) === id) { tier = t; nome = nome || n; }
-      if (!nome && !eq) nada();
-      return { tipo: eq ? "Equipamento" : tier ? "Arma" : "Item", titulo: nome || eq.nome,
-        html: (eq || tier ? dl([eq && ["Bônus", esc(eq.bonus)], eq && eq.slot !== "—" && ["Espaço", esc(eq.slot)], eq && eq.nivel && ["Nível", eq.nivel], tier && ["Tier list", `Tier ${esc(tier)} na wiki de referência`]]) : "")
-          + bloco("Onde cai", onde.length ? linhas(onde.map(([a, t, x, d]) => linha(t, `${a.numero}-${slug(x.nome)}`, x.nome, d.chance ? esc(d.chance) : PENDENTE, `Andar ${a.numero}${alvo.size > 1 && eq && slug(d.item) !== slug(eq.nome) ? `, ${esc(d.item)}` : ""}`)))
-            : `<p class="apoio">A fonte não diz quem derruba este item nos andares 1, 2, 3 e 35. ${PENDENTE}</p>`) };
+      const fixo = (b, d = "", sub = "") => `<li><div class="li"><b>${b}</b><span class="d">${d}</span>${sub ? `<span class="s">${sub}</span>` : ""}</div></li>`;
+      const temModal = new Set([...drops.map((o) => o.s), ...equipamentos.map((x) => slug(x.nome))]);
+      const doTipo = (t) => (i.origens || []).filter((o) => o.tipo === t);
+      const lojas = [...doTipo("loja").map((o) => { const a = ands.find((x) => x.numero === o.andar), z = a.zonas.find((x) => x.npcs.includes(o.npc)); return linha("npc", `${o.andar}-${slug(o.npc)}`, o.npc, `${num(o.preco)} Col`, `${z ? `${esc(z.nome)}, andar` : "Andar"} ${o.andar}`); }),
+        ...doTipo("troca").map((o) => linha("zona", `${o.andar}-${slug(o.zona)}`, `Loja de doces de ${o.zona}`, `${num(o.preco)} candy canes`, `Andar ${o.andar}, evento de Natal`))];
+      const cai = doTipo("drop").map((o) => { const a = ands.find((x) => x.numero === o.andar), ch = a.chefes.some((c) => c.nome === o.de); return linha(ch ? "chefe" : "monstro", `${o.andar}-${slug(o.de)}`, o.de, esc(o.chance), `${ch ? '<span class="chefe">Chefe</span>, andar' : "Andar"} ${o.andar}`); });
+      const outros = [...doTipo("missao").map((o) => fixo(esc(o.nome), "Missão", `Andar ${o.andar}`))];
+      const textos = doTipo("texto").map((o) => `<p class="apoio">${esc(o.texto)}</p>`).join("");
+      const receitas = (i.receitas || []).map((r) => bloco(`${esc(r.pericia)}${r.nivel ? `, nível ${r.nivel}` : ""}`, linhas(r.materiais.map(([m, q]) => (temModal.has(slug(m)) ? linha("item", slug(m), m, `${q}×`) : fixo(esc(m), `${q}×`)))))).join("");
+      const usam = builds.map((b) => { const c = conjuntos.builds[b.id]; const nv = c ? Object.entries(c.niveis).filter(([, n]) => [...n.arma, n.escudo, ...pecasFixas(n).map((x) => x[1]), ...(n.evento || [])].includes(i.nome)).map(([k]) => k) : [];
+        return nv.length ? `<li><a class="li" href="${linkConjunto(b.id, nv[nv.length - 1])}"><b>${esc(b.nome)}</b><span class="d">Nível ${nv.join(", ")}</span></a></li>` : ""; }).filter(Boolean);
+      const tier = i.tier ? `<b>${esc(i.tier)}</b>${[ROLLS[i.tier] && plural(ROLLS[i.tier], "stat extra", "stats extras"), i.estoqueZ && `limitada a ${num(i.estoqueZ)} unidades`].filter(Boolean).join(", ")}` : i.receitas ? "Depende da forja" : PENDENTE;
+      const arma = i.espaco === "arma";
+      return { tipo: `${esc(nomeEspaco(i))}${i.evento ? ", evento de Natal" : ""}`, titulo: i.nome,
+        html: placa({ ...i, tier: null }, "placa--g") + (i.divergencia ? `<p class="aviso">${esc(i.divergencia)}</p>` : "")
+          + dl([arma && ["Ataque", i.ataque ? `<b class="gr">${num(i.ataque)}</b>` : PENDENTE], arma && ["Durabilidade", i.durabilidade ? num(i.durabilidade) : PENDENTE], arma && ["Tier", tier], ["Nível", `${i.nivel || "Sem nível mínimo"}`], ["Andar", i.andar ? `<a href="andares.html?andar=${i.andar}">Andar ${i.andar}</a>` : PENDENTE], ["Vende por", i.venda ? `${num(i.venda)} Col` : "Não informado"], ["Origem do dado", selo(config, i.status)]])
+          + bloco("Bônus", i.bonus ? dl(Object.entries(i.bonus).map(([k, v]) => [esc(k), `<b>${valor(k, v)}</b>`])) : arma ? `<p class="apoio">Sem bônus fixo.${ROLLS[i.tier] ? ` O tier ${esc(i.tier)} rola ${plural(ROLLS[i.tier], "stat extra", "stats extras")}.` : ""}</p>` : `<p class="apoio">A fonte não lista bônus para esta peça.</p>`)
+          + bloco("Efeito", i.efeito ? `<p>${esc(i.efeito)}</p>` : "")
+          + bloco("Bônus por versão", i.versoes ? dl(i.versoes.map((v) => [`Nível ${v.nivel}`, bonusTxt(v)])) : "")
+          + bloco("Quem derruba", cai.length ? linhas(cai) : "") + bloco("Onde comprar", lojas.length ? linhas(lojas) : "") + receitas + bloco("Missão que dá a peça", outros.length ? linhas(outros) : "") + textos
+          + (i.origens || i.receitas ? "" : bloco("Onde conseguir", `<p>A fonte não diz. ${PENDENTE}</p>`))
+          + bloco("Pedida em missões", i.missoes ? linhas(i.missoes.map((m) => fixo(esc(m)))) : "")
+          + bloco("Builds que usam", usam.length ? linhas(usam) + `<p class="nota bl">Sugestão calculada pelos bônus. ${PENDENTE}</p>` : "") };
     } },
     memoria: { esq: () => esqTexto(3) + esqLinhas(3), async ver(id) {
       const [{ memorias }, ands] = await Promise.all([lerVarios("memorias"), lerAndares()]);
@@ -181,11 +239,12 @@
         pe: `<a class="btn btn--1" href="${linkCalc(c.id)}">Abrir na calculadora</a>` };
     } },
     build: { esq: () => esqTexto(2) + esqLinhas(3) + esqLinhas(4) + esqLinhas(3), async ver(id) {
-      const { builds, classes, config, memorias, equipamentos } = await lerVarios("builds", "classes", "config", "memorias", "equipamentos");
+      const { builds, classes, config, memorias, equipamentos, conjuntos } = await lerVarios("builds", "classes", "config", "memorias", "equipamentos", "conjuntos");
       const b = builds.find((x) => x.id === id) || nada(); const c = classes.find((x) => x.id === b.classe); const alt = b.tipo === "alternativa";
       const mem = b.memorias.map((n) => { const m = memorias.lista.find((x) => x.nome === n);
         return m && m.categoria === "Skill" ? `<li><div class="li"><b>${esc(n)}</b><span class="d">${esc(m.tier)}</span><span class="s">${esc(m.efeito)}</span></div></li>` : linha("memoria", slug(n), n, m ? esc(m.tier) : "", m ? esc(m.efeito) : ""); });
-      const eq = b.equipamento.map((n) => { const i = equipamentos.flatMap((g) => g.itens).find((x) => x.nome === n); return linha("item", slug(n), n, i && i.nivel ? `Nv ${i.nivel}` : "", i ? esc(i.bonus) : ""); });
+      const cj = conjuntos.builds[b.id], nv = cj && cj.niveis[config.nivelMaximo], peca = (n) => equipamentos.find((x) => x.nome === n);
+      const eq = nv ? [...(cj.tiposArma.length <= 2 ? nv.arma.map((n) => ["arma", n]) : []), ...pecasFixas(nv), ...(nv.escudo ? [["escudo", nv.escudo]] : [])].map(([e, n]) => linha("item", slug(n), n, e === "arma" ? esc(peca(n).tipo) : ESPACO[e][0], bonusTxt(peca(n), 4, cj.prioridade) || numerosArma(peca(n)))) : [];
       const rel = b.relacionadas.map((r) => builds.find((x) => x.id === r)).filter(Boolean);
       return { tipo: `${alt ? "Build com pontos divididos" : "Build com foco na profissão"}`, titulo: b.nome,
         html: dl([["Classe", `<a ${ref("classe", c.id)}>${esc(c.cargo)}</a>`], ["Pontos", `${esc(b.pontos.foco)} ${alt ? "" : selo(config, "sugestao")}`], ["Função", b.arquetipos.map((a) => esc(arqNome(config, a))).join(", ")], ["Origem", selo(config, b.status)]])
@@ -193,13 +252,13 @@
           + bloco("Raça", b.raca.length ? linhas(b.raca.map((r) => linha("raca", slug(r.nome), r.nome, r.status === "pendente" ? PENDENTE : "", esc([r.motivo, r.obs].filter(Boolean).join(". "))))) : "")
           + bloco("Memórias", mem.length ? linhas(mem) : "")
           + bloco("Memórias vistas na comunidade", b.memoriasComunidade.length ? linhas(b.memoriasComunidade.map((n) => linha("memoria", slug(n), n))) : "")
-          + bloco("Equipamento", eq.length ? linhas(eq) : "")
+          + bloco(`Equipamento no nível ${config.nivelMaximo}`, eq.length ? `${linhas(eq)}<p class="nota bl">Escolhido pelos bônus. ${PENDENTE}</p><a class="btn bl" href="${linkConjunto(b.id)}">Ver armas e outros níveis</a>` : "")
           + bloco("Arma", `<p>${esc(b.arma.texto)} ${b.arma.status === "pendente" && !/pendente/i.test(b.arma.texto) ? PENDENTE : ""}</p>${b.rolls.length ? `<p class="apoio">Rolls: ${b.rolls.map(esc).join(", ")}.</p>` : ""}`)
           + bloco("Observações", b.notas.length ? b.notas.map((n) => `<p class="apoio">${esc(n)}</p>`).join("") : "")
           + bloco(alt ? "Versão com foco total" : "Versão com pontos divididos", rel.length ? linhas(rel.map((r) => linha("build", r.id, r.nome))) : "")
           + (b.comunidade ? `<p class="nota">Baseada em "${esc(b.comunidade.titulo)}". ${esc(b.comunidade.resumo)}</p>` : ""),
         pe: `<button class="btn btn--1" type="button" data-copiar="build">Copiar build</button><a class="btn" href="${linkCalc(b.classe, b.pontos.distribuicao)}">Abrir na calculadora</a>`,
-        copiar: textoBuild(b, classes, config) };
+        copiar: textoBuild(b, classes, config, conjuntos) };
     } }
   };
 
@@ -310,7 +369,7 @@
   async function busca() {
     const inp = $("#busca"), res = $("#busca-res"); let idx = null;
     const montar = async () => {
-      const [{ builds, classes, stats, memorias, equipamentos, racas, armas }, ands] = await Promise.all([lerVarios("builds", "classes", "stats", "memorias", "equipamentos", "racas", "armas"), lerAndares()]);
+      const [{ builds, classes, stats, memorias, equipamentos, racas }, ands] = await Promise.all([lerVarios("builds", "classes", "stats", "memorias", "equipamentos", "racas"), lerAndares()]);
       const m = new Map();
       const add = (tipo, id, nome, rot, extra = "") => { const k = `${tipo}:${id}`; if (!m.has(k)) m.set(k, { tipo, id, nome, rot, n: norm(nome), x: norm(`${nome} ${extra}`) }); };
       for (const a of ands) {
@@ -322,8 +381,7 @@
       builds.forEach((b) => add("build", b.id, b.nome, "Build", [b.classe, ...b.memorias, ...b.raca.map((r) => r.nome)].join(" ")));
       classes.forEach((c) => add("classe", c.id, c.cargo, "Classe", `${c.traco} ${c.habilidade.nome}`));
       stats.forEach((s) => add("stat", s.id, `${s.nome} (${s.original})`, "Stat", s.marcos.map((x) => x.nome).join(" ")));
-      equipamentos.forEach((g) => g.itens.forEach((i) => add("item", slug(i.nome), i.nome, "Equipamento", i.bonus)));
-      Object.values(armas.tierList).flat().forEach((n) => add("item", slug(n), n, "Arma"));
+      equipamentos.forEach((i) => add("item", slug(i.nome), i.nome, `${nomeEspaco(i)}, Nv ${i.nivel}`, `${ESPACO[i.espaco][0]} ${Object.keys(i.bonus || {}).join(" ")}`));
       ands.forEach((a) => [...a.chefes, ...a.monstros].forEach((c) => c.drops.forEach((d) => add("item", slug(d.item), d.item, "Item"))));
       memorias.lista.filter((x) => x.categoria !== "Skill").forEach((x) => add("memoria", slug(x.nome), x.nome, "Memória", x.efeito));
       ands.forEach((a) => [...a.memorias.map((x) => x.nome), ...a.memoriasQualquerMonstro].forEach((n) => add("memoria", slug(n), n, "Memória")));
@@ -455,23 +513,83 @@
     },
 
     async mecanicas() {
-      const { stats, memorias: m, armas: a, racas, config } = await lerVarios("stats", "memorias", "armas", "racas", "config");
+      const { stats, memorias: m, armas: a, racas, config, equipamentos } = await lerVarios("stats", "memorias", "armas", "racas", "config", "equipamentos");
       $("#p-stats").innerHTML = `<ul class="linhas">${stats.map((s) => linha("stat", s.id, s.nome, esc(s.original), `A cada 10 pontos: ${esc(s.por10)}`)).join("")}</ul><p class="nota bl">${esc(config.nivelMaximoNota)}</p>`;
       $("#p-memorias").innerHTML = `<h2>Como funciona</h2><ul class="linhas bl">${m.regras.map((r) => `<li><p class="apoio" style="padding:12px 0">${esc(r)}</p></li>`).join("")}</ul>
         <div class="grupo"><h2>Memórias de destaque</h2>${linhas(m.lista.map((x) => (x.categoria === "Skill" ? `<li><div class="li"><b>${esc(x.nome)}</b><span class="d">Tier ${esc(x.tier)}</span><span class="s">${esc(x.efeito)}</span></div></li>` : linha("memoria", slug(x.nome), x.nome, `Tier ${esc(x.tier)}`, esc(x.efeito)))))}</div>
         <div class="grupo"><h2>Conjuntos</h2>${dl(m.sets.map((s) => [esc(s.nome), `<b>${esc(s.chefe)}</b>${s.pecas.length ? s.pecas.map((x) => `<a ${ref("memoria", slug(x.replace(/ \([A-Z]\)$/, "")))}>${esc(x)}</a>`).join(", ") : "Peças não listadas na fonte."}`]))}<p class="nota bl">${PENDENTE} ${esc(m.obsSets.replace(/ ?Pendente de validação\.?/i, ""))}</p></div>`;
       $("#p-armas").innerHTML = `<h2>Tipos de arma</h2><div class="rolar" tabindex="0" role="region" aria-label="Tabela de tipos de arma"><table><thead><tr>${["Tipo", "Golpes", "Dano por golpe", "Golpe final", "Sequência", "Alcance", "Tempo (s)", "Movimento"].map((x) => `<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${a.tipos.map((t) => `<tr><th scope="row" class="n">${esc(t.nome)}</th>${[t.hits, t.porHit, t.finisher, t.total, t.alcance, t.swing].map((n) => `<td class="n">${String(n).replace(".", ",")}</td>`).join("")}<td class="n">${esc(t.mov.replace("finisher", "golpe final"))}</td></tr>`).join("")}</tbody></table></div><p class="nota bl">${esc(a.obsTipos)}</p>
         <div class="grupo"><h2>Tiers e rolls</h2><p class="apoio">${esc(a.tiers)}</p><table class="bl"><thead><tr><th scope="col">Roll</th><th scope="col">Faixa</th><th scope="col">Função sugerida</th></tr></thead><tbody>${a.rolls.map((r) => `<tr><th scope="row">${esc(r.nome)}</th><td class="n">${esc(r.faixa)}</td><td class="apoio">${r.tags.map((t) => esc(arqNome(config, t))).join(", ")}</td></tr>`).join("")}</tbody></table><p class="nota bl">${PENDENTE} ${esc(a.obsRolls.replace(/ ?Pendente de validação\.?/i, ""))}</p></div>
-        <div class="grupo"><h2>Tier list de armas</h2>${Object.entries(a.tierList).map(([t, l]) => `<h3 class="bl">Tier ${esc(t)}</h3><ul class="linhas cols-l">${l.map((n) => linha("item", slug(n), n)).join("")}</ul>`).join("")}<p class="nota bl">${esc(a.obsTierList)}</p></div>`;
+        <div class="grupo"><h2>Tier list de armas</h2>${["Z", "S", "A", "B"].map((t) => `<h3 class="bl">Tier ${t}</h3><ul class="linhas cols-l">${equipamentos.filter((i) => i.tier === t).sort((x, y) => x.nome.localeCompare(y.nome)).map((i) => linha("item", slug(i.nome), i.nome, esc(i.tipo))).join("")}</ul>`).join("")}<p class="nota bl">${esc(a.obsTierList)}</p></div>`;
       $("#p-racas").innerHTML = linhas(racas.map((r) => linha("raca", slug(r.nome), r.nome, esc(r.chance), esc(r.bonus))));
-      const tabs = $$("#abas [role=tab]");
-      const ver = (id, url) => { const t = $(`#t-${id}`) ? id : "stats"; tabs.forEach((b) => { const on = b.id === `t-${t}`; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; $(`#${b.getAttribute("aria-controls")}`).hidden = !on; }); if (url) history.replaceState(null, "", `#${t}`); };
-      tabs.forEach((b, i) => { b.addEventListener("click", () => ver(b.id.slice(2), true)); b.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; ver(n.id.slice(2), true); n.focus(); } }); });
+      const ver = iniciarAbas((t, clicou) => clicou && history.replaceState(null, "", `#${t}`));
       ver({ memoria: "memorias", raca: "racas", stat: "stats", item: "armas" }[lerHash()?.[0]] || location.hash.slice(1));
     },
 
     async equipamentos() {
-      $("#lista").innerHTML = (await ler("equipamentos")).map((g) => `<div><h2>${esc(g.grupo)}</h2><div class="bl" style="margin-top:12px">${linhas(g.itens.map((i) => linha("item", slug(i.nome), i.nome, i.nivel ? `Nv ${i.nivel}` : "", esc(i.bonus))))}</div></div>`).join("");
+      const p = new URLSearchParams(location.search), POR_VEZ = 48;
+      $("#grade").innerHTML = Array.from({ length: 12 }, () => `<li><span class="esq placa"></span><span class="esq" style="width:70%;margin-top:10px"></span><span class="esq" style="width:45%;margin-top:8px"></span></li>`).join("");
+      $("#conjunto").innerHTML = `<div class="conj"><div>${esqLinhas(8)}</div><div>${esqLinhas(4)}</div></div>`;
+      const { equipamentos, conjuntos, builds, classes, config } = await lerVarios("equipamentos", "conjuntos", "builds", "classes", "config");
+      const por = new Map(equipamentos.map((i) => [i.nome, i]));
+      const url = (o) => { const q = new URLSearchParams(Object.entries(o).filter(([, v]) => v)); history.replaceState(history.state, "", location.pathname + (q.size ? `?${q}` : "") + location.hash); };
+
+      // Catálogo
+      const f = { q: $("#f-q"), tipo: $("#f-tipo"), tier: $("#f-tier"), andar: $("#f-andar"), ordem: $("#f-ordem") }; let mostrando = POR_VEZ;
+      const opt = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`;
+      f.tipo.insertAdjacentHTML("beforeend", `<optgroup label="Armas">${opt("arma", "Todas as armas")}${TIPOS_ARMA.map((t) => opt(t, t)).join("")}</optgroup><optgroup label="Armadura e acessórios">${Object.entries(ESPACO).filter(([k]) => k !== "arma").map(([k, v]) => opt(k, v[1])).join("")}</optgroup>`);
+      f.andar.insertAdjacentHTML("beforeend", [...new Set(equipamentos.map((i) => i.andar).filter(Boolean))].sort((a, b) => a - b).map((a) => opt(a, `Andar ${a}${a === 35 ? " (Natal)" : ""}`)).join(""));
+      const texto = new Map(equipamentos.map((i) => [i, norm([i.nome, i.tipo, ESPACO[i.espaco][0], ...Object.keys(i.bonus || {}), ...(i.origens || []).map((o) => o.de || o.npc || o.nome), ...(i.receitas || []).flatMap((r) => [r.pericia, ...r.materiais.map((m) => m[0])])].join(" "))]));
+      const rank = (i) => (i.tier ? TIERS.indexOf(i.tier) : 9);
+      const nome = (a, b) => a.nome.localeCompare(b.nome);
+      const ORDEM = { "": (a, b) => rank(a) - rank(b) || b.nivel - a.nivel || nome(a, b), nivel: (a, b) => a.nivel - b.nivel || nome(a, b), "nivel-desc": (a, b) => b.nivel - a.nivel || rank(a) - rank(b) || nome(a, b), ataque: (a, b) => (b.ataque || 0) - (a.ataque || 0) || nome(a, b), nome };
+      const cartao = (i) => `<li><a class="peca" ${ref("item", slug(i.nome))}>${placa(i)}<b>${esc(i.nome)}</b><span class="k">${esc(nomeEspaco(i))}, Nv ${i.nivel}${i.andar ? `, andar ${i.andar}` : ""}</span><span class="v">${i.espaco === "arma" ? numerosArma(i) : bonusTxt(i, 3) || "Sem bônus"}</span></a></li>`;
+      const ver = (mudou) => {
+        const v = Object.fromEntries(Object.entries(f).map(([k, e]) => [k, e.value.trim()])), t = norm(v.q).split(/\s+/).filter(Boolean);
+        if (mudou) { mostrando = POR_VEZ; url(v); }
+        const l = equipamentos.filter((i) => (!v.tipo || i.espaco === v.tipo || i.tipo === v.tipo) && (!v.tier || (v.tier === "sem" ? !i.tier : i.tier === v.tier)) && (!v.andar || i.andar === +v.andar) && t.every((w) => texto.get(i).includes(w))).sort(ORDEM[v.ordem] || ORDEM[""]);
+        $("#grade").innerHTML = l.slice(0, mostrando).map(cartao).join("");
+        $("#conta").textContent = l.length > mostrando ? `${l.length} peças, mostrando ${mostrando}` : plural(l.length, "peça", "peças");
+        $("#vazio").hidden = !!l.length; $("#mais").hidden = l.length <= mostrando;
+      };
+      Object.entries(f).forEach(([k, e]) => { e.value = p.get(k) || ""; if (e.selectedIndex < 0) e.value = ""; e.addEventListener(k === "q" ? "input" : "change", () => ver(true)); });
+      $("#limpar").addEventListener("click", () => { Object.values(f).forEach((e) => (e.value = "")); ver(true); f.q.focus(); });
+      $("#mais").addEventListener("click", () => { const n = mostrando; mostrando += POR_VEZ; ver(); $$("#grade a")[n]?.focus({ preventScroll: true }); });
+
+      // Por build
+      const sb = $("#c-build"), sn = $("#c-nivel-abas"), NIVEIS = ["10", "20", "30", "40"]; let nivel = NIVEIS.includes(p.get("nivel")) ? p.get("nivel") : "40";
+      sb.innerHTML = classes.map((c) => `<optgroup label="${esc(c.cargo)}">${builds.filter((b) => b.classe === c.id && conjuntos.builds[b.id]).map((b) => opt(b.id, b.nome)).join("")}</optgroup>`).join("");
+      if (conjuntos.builds[p.get("build")]) sb.value = p.get("build");
+      sn.innerHTML = NIVEIS.map((n) => `<button type="button" data-n="${n}">${n}</button>`).join("");
+      const linhaPeca = (i, rot, pri, motivo = "", reserva = null, obs = "") => `<li><a class="li li--peca" ${ref("item", slug(i.nome))} data-titulo="${esc(i.nome)}">${placa(i)}<span><span class="k">${esc(rot)}, Nv ${i.nivel}</span><b>${esc(i.nome)}</b><span class="v">${i.espaco === "arma" ? `${numerosArma(i)}${i.bonus ? `. ${bonusTxt(i, 99, pri)}` : ""}` : bonusTxt(i, 99, pri)}</span>${motivo ? `<span class="v">${motivo}</span>` : ""}<span class="k">${ondeCurto(i)}</span></span></a>${obs ? `<p class="k sob">${obs}</p>` : ""}${reserva ? `<p class="k sob">Enquanto não cai: <a ${ref("item", slug(reserva.nome))}>${esc(reserva.nome)}</a>, ${bonusTxt(reserva, 3, pri)}</p>` : ""}</li>`;
+      const verConj = (mudou) => {
+        const b = builds.find((x) => x.id === sb.value), c = conjuntos.builds[b.id], n = c.niveis[nivel], pri = c.prioridade;
+        $$("button", sn).forEach((x) => x.setAttribute("aria-pressed", x.dataset.n === nivel));
+        if (mudou) url({ aba: "builds", build: b.id, nivel });
+        // Por que esta arma: maior ataque do tipo ou troca de ataque por stats extras.
+        const porqueArma = (i) => { const m = equipamentos.filter((x) => x.tipo === i.tipo && x.nivel <= +nivel && !x.evento && x.ataque).sort((x, y) => y.ataque - x.ataque)[0];
+          return i.ataque >= m.ataque ? "Maior ataque do tipo neste nível." : `Tem ${m.ataque - i.ataque} de ataque a menos que ${esc(m.nome)}, mas compensa com ${ROLLS[i.tier] ? `${plural(ROLLS[i.tier], "stat extra", "stats extras")} do tier ${i.tier}` : "os bônus"}.`; };
+        const semTipo = c.tiposArma.filter((t) => !n.arma.some((x) => por.get(x).tipo === t));
+        const motivo = (i) => (Object.keys(i.bonus || {}).some((k) => pri.includes(k)) ? "" : "Sem um bônus forte da build neste espaço, vale a peça mais resistente.");
+        const comEscudo = aceitaEscudo(conjuntos, c.tiposArma);
+        const soma = {}; pecasFixas(n).forEach(([, x]) => Object.entries(por.get(x).bonus || {}).forEach(([k, v]) => (soma[k] = (soma[k] || 0) + v)));
+        const totais = Object.entries(soma).sort(([x], [y]) => (pri.includes(x) ? pri.indexOf(x) : 9) - (pri.includes(y) ? pri.indexOf(y) : 9));
+        const arma = `<h2>${n.arma.length > 1 ? "Melhor arma de cada tipo" : "Arma"}</h2>${c.obsArma ? `<p class="apoio">${esc(c.obsArma)}</p>` : c.tiposArma.length === TIPOS_ARMA.length ? `<p class="apoio">O tipo ideal ainda não foi validado. Escolha o que você prefere jogar.</p>` : ""}<div class="bl">${linhas(n.arma.map((x) => linhaPeca(por.get(x), por.get(x).tipo, pri, porqueArma(por.get(x)))))}</div>${semTipo.length ? `<p class="nota bl">Ainda não existe ${semTipo.join(" nem ")} até o nível ${nivel}.</p>` : ""}`;
+        const armadura = `<h2>Armadura e acessórios</h2><div class="bl">${linhas([...pecasFixas(n), ...(n.escudo ? [["escudo", n.escudo]] : [])].map(([e, x]) => linhaPeca(por.get(x), ESPACO[e][0], pri, motivo(por.get(x)), n.reserva && n.reserva[e] ? por.get(n.reserva[e]) : null, e === "escudo" && comEscudo.length < c.tiposArma.length ? `Só com ${conjuntos.escudoCom.slice(0, -1).join(", ")} ou ${conjuntos.escudoCom.slice(-1)}.` : "")))}</div>`;
+        $("#conjunto").innerHTML = `<div class="conj"><div>${c.tiposArma.length <= 2 ? `${arma}<div class="grupo">${armadura}</div>` : `${armadura}<div class="grupo">${arma}</div>`}</div>
+          <aside><h2>${esc(b.nome)}</h2><p class="bl">${selo(config, c.status)}</p><p class="apoio" style="margin-top:12px">${esc(conjuntos.criterio)}</p>
+            <h3 class="bl">Prioridade da build</h3><ol class="ordem">${pri.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+            <h3 class="bl">Soma dos bônus</h3><p class="nota">Sem contar arma e escudo.</p><div style="margin-top:8px">${dl(totais.map(([k, v]) => [esc(k), pri.includes(k) ? `<strong>${valor(k, +v.toFixed(2))}</strong>` : valor(k, +v.toFixed(2))]))}</div>
+            <div class="calc__bt bl"><button class="btn btn--1" type="button" id="c-copiar-conj">Copiar conjunto</button><a class="btn" ${ref("build", b.id)} data-titulo="${esc(b.nome)}">Ver a build</a></div>
+          </aside></div>
+          <div class="grupo"><h2>Opção do evento de Natal</h2>${n.evento ? `<p class="apoio">Peças do andar 35, que dependem do evento. Podem substituir as de cima.${nivel === "40" ? " As de nível 30 também têm versão de nível 40, mas a fonte só publica os números da versão 30." : ""}</p><div class="bl">${`<ul class="linhas duas">${n.evento.map((x) => linhaPeca(por.get(x), nomeEspaco(por.get(x)), pri)).join("")}</ul>`}</div>` : `<p class="apoio">Existem versões de nível 10 e 20 dessas peças, mas a fonte só publica os números das versões de nível 30 e 40. ${PENDENTE}</p>`}</div>`;
+        $("#c-copiar-conj").addEventListener("click", () => copiar([`**${b.nome}, equipamento no nível ${nivel}** (sugestão pelos bônus)`, `Prioridade: ${pri.join(", ")}`, textoConjunto(b, conjuntos, nivel), new URL(linkConjunto(b.id, nivel), location.href).href].join("\n")));
+      };
+      sb.addEventListener("change", () => verConj(true));
+      sn.addEventListener("click", (e) => { const x = e.target.closest("button"); if (x) { nivel = x.dataset.n; verConj(true); } });
+
+      ver(); verConj();
+      iniciarAbas((t, clicou) => { if (clicou) t === "builds" ? verConj(true) : ver(true); })(p.get("aba") || "catalogo");
     },
 
     async regras() {
