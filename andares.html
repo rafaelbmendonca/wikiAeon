@@ -4,65 +4,71 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Andares · AEON Wiki</title>
-  <meta name="description" content="Mapa, chefes, monstros, zonas, NPCs e missões principais de cada andar de LinkStart.">
-  <meta name="theme-color" content="#23262b">
+  <meta name="description" content="Mapa, chefes, drops, monstros, NPCs e missões principais de cada andar de LinkStart.">
+  <meta name="theme-color" content="#F5F1E8">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AEON Wiki">
   <meta property="og:title" content="Andares · AEON Wiki">
-  <meta property="og:description" content="Mapa, chefes, monstros, zonas, NPCs e missões principais de cada andar de LinkStart.">
+  <meta property="og:description" content="Mapa, chefes, drops, monstros, NPCs e missões principais de cada andar de LinkStart.">
   <meta property="og:image" content="https://rafaelbmendonca.github.io/wikiAeon/img/previa.png">
   <meta property="og:url" content="https://rafaelbmendonca.github.io/wikiAeon/andares.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-  <link rel="preload" href="fontes/zen-antique-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fontes/zen-kaku-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fontes/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
 </head>
 <body data-pagina="andares">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
-    <div class="larg">
-      <a class="marca" href="index.html" aria-label="AEON, página inicial"><svg aria-hidden="true"><use href="img/simbolos.svg#emblema"/></svg>AEON</a>
-      <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <div class="barra-menu">
+      <a class="marca" href="index.html" aria-label="AEON, página inicial"><svg class="sim" aria-hidden="true"><use href="img/simbolos.svg#emblema"/></svg>AEON</a>
+      <button class="btn btn--tinta menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav class="nav" id="nav" aria-label="Principal">
-        <a href="andares.html" aria-current=page>Andares</a>
-        <a href="classes.html">Classes</a>
+        <a href="andares.html" aria-current="page">Andares</a>
+        <a href="arsenal.html">Arsenal</a>
+        <a href="memorias.html">Memórias</a>
         <a href="builds.html">Builds</a>
         <a href="calculadora.html">Calculadora</a>
-        <a href="mecanicas.html">Mecânicas</a>
-        <a href="equipamentos.html">Equipamentos</a>
         <a href="regras.html">Regras</a>
-        <a class="btn" data-href="discordConvite" href="#" target="_blank" rel="noopener">Entrar no Discord</a>
+        <a class="so-celular" data-href="discordConvite" href="https://discord.gg/mMVj8qZWc2" target="_blank" rel="noopener">Entrar no Discord</a>
       </nav>
+      <button class="redondo redondo--limpo" type="button" data-buscar aria-label="Buscar na wiki"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 5 5"/></svg></button>
+      <a class="btn btn--tinta discord" data-href="discordConvite" href="https://discord.gg/mMVj8qZWc2" target="_blank" rel="noopener">Discord</a>
     </div>
   </header>
 
   <main id="conteudo" tabindex="-1">
-    <div class="larg cab">
-      <nav class="abas" id="seletor" aria-label="Escolher andar"></nav>
-      <h1 class="bl" id="andar-titulo">Andares</h1>
-      <p class="apoio" id="andar-resumo"></p>
-    </div>
-    <div class="larg" id="andar-corpo" style="padding-bottom:72px"></div>
+    <section class="heroi heroi--andar"><div id="heroi"></div><div class="heroi__pe" id="placar"></div></section>
+    <div class="larg" id="andar"></div>
   </main>
 
-  <footer class="rodape">
-    <div class="larg">
-      <p>Atualizado em <span data-txt="data"></span>. <span data-txt="nivelMaximoNota"></span></p>
-      <p>Dados técnicos, mapas e imagens do jogo via <a data-href="wikiReferencia" href="https://link-start.co/wiki" target="_blank" rel="noopener">link-start.co</a>, site feito por fãs. Esta wiki é da guilda AEON e não tem vínculo com o jogo.</p>
-    </div>
+  <footer class="rodape larg">
+    <p>Atualizado em <span data-txt="data"></span>. <span data-txt="nivelMaximoNota"></span></p>
+    <p>Dados técnicos, mapas e imagens do jogo via <a data-href="wikiReferencia" href="https://link-start.co/wiki" target="_blank" rel="noopener">link-start.co</a>, site feito por fãs. Paisagens ilustradas para esta wiki. A AEON não tem vínculo com o jogo.</p>
   </footer>
 
-  <dialog id="modal" aria-labelledby="modal-titulo">
-    <div class="m__t">
-      <div><p class="m__k" id="modal-tipo"></p><h2 id="modal-titulo" tabindex="-1"></h2></div>
-      <button class="btn m__x" type="button" id="modal-fechar" aria-label="Fechar">×</button>
+  <dialog class="janela" id="janela" aria-labelledby="janela-titulo">
+    <button class="redondo redondo--tinta janela__x" type="button" id="janela-fechar" aria-label="Fechar"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    <div class="janela__rolo" id="janela-rolo">
+      <div class="capa" id="janela-capa">
+        <div id="janela-fundo"></div>
+        <div class="capa__t"><p id="janela-tipo"></p><h2 id="janela-titulo" tabindex="-1"></h2><p id="janela-sub"></p></div>
+        <div id="janela-fig"></div>
+      </div>
+      <div class="janela__lado" id="janela-lado">
+        <div class="janela__acoes"><button class="btn btn--linha" type="button" id="janela-voltar" hidden>Voltar</button><button class="btn btn--linha" type="button" id="janela-copiar">Copiar link</button><span id="janela-extra"></span></div>
+        <div class="janela__corpo" id="janela-corpo"></div>
+      </div>
     </div>
-    <div class="m__c" id="modal-corpo"></div>
-    <div class="m__p" id="modal-pe"></div>
+  </dialog>
+  <dialog class="busca-janela" id="busca-janela" aria-label="Buscar na wiki">
+    <form class="campo-busca" role="search"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="Buscar na wiki" placeholder="Arma, memória, chefe ou NPC" autocomplete="off"><button class="redondo redondo--limpo" type="button" data-fechar aria-label="Fechar a busca"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
+    <div class="res" hidden></div>
   </dialog>
   <p class="sr" role="status" id="aviso-leitor"></p>
   <div class="toast" id="toast" role="status" hidden></div>
-  <script src="js/app.js"></script>
+  <noscript><p class="larg">Esta wiki precisa de JavaScript para mostrar os dados.</p></noscript>
 </body>
 </html>

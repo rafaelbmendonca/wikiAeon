@@ -1,0 +1,9 @@
+{
+  "Banker": "banco", "Bazaar Broker": "bazar", "Bounties": "recompensas", "Contracts": "contratos",
+  "Smith": "ferreiro", "Blacksmith": "ferreiro", "Ice Smith": "ferreiro do gelo", "Armourer": "armaduras", "Tailor": "alfaiate", "Tanner": "couro",
+  "Cook": "comida", "Baker": "padaria", "Innkeeper": "pousada", "Barkeep": "taverna",
+  "Quartermaster": "suprimentos", "Merchant": "comércio", "Item Seller": "itens", "Trinket Seller": "acessórios", "Gift Seller": "presentes", "Sweet Seller": "doces", "Cane Trader": "troca de candy canes",
+  "Herbalist": "ervas", "Apothecary": "poções", "Healer": "cura", "Angler": "pesca", "Woodcutter": "lenha",
+  "Informant": "informações", "Information Broker": "informações", "Info Broker": "informações",
+  "Raid Leader": "raid", "Raid Captain": "raid", "Rookie Trainer": "treino de novatos", "Town Guard": "guarda"
+}

@@ -1,0 +1,25 @@
+/* Valores do design. O papel de cada um está em DESIGN.md. Use sempre a variável, nunca o valor solto. */
+@font-face{font-family:"Schibsted Grotesk";src:url(../fontes/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(../fontes/source-serif-4.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Zen Kaku Gothic New";src:url(../fontes/zen-kaku-900-nome.woff2) format("woff2");font-weight:900;font-display:swap;unicode-range:U+300C-300D,U+30A4,U+30AA,U+30F3}
+
+:root{
+  /* Base */
+  --papel:#F5F1E8;--papel-2:#E9E3D5;--branco:#fff;--tinta:#15171A;--tinta-2:#4C4F53;--grafite:#2A2D31;
+  --linha:#CDC6B6;--borda:#8F8877;--vermelho:#C4180C;--vermelho-2:#A81208;
+  /* Texto sobre tinta */
+  --claro-2:#C9C4B8;--linha-escura:#3A3D42;
+  /* Tiers */
+  --tier-z:var(--vermelho);--tier-s:var(--tinta);--tier-a:#E2A32A;--tier-b:#A9BCE3;--tier-c:#D3CBBA;--fundo-z:#F2D5CC;
+  /* Destaque de seção; páginas e cartões trocam estes dois pela cor do andar ou da função */
+  --cor:var(--tinta);--sobre:var(--branco);
+  /* Letra */
+  --titulo:"Schibsted Grotesk",Arial,sans-serif;--leitura:"Source Serif 4",Georgia,serif;--nome:"Zen Kaku Gothic New","Schibsted Grotesk",sans-serif;
+  --t-heroi:clamp(3.25rem,8.6vw,7.75rem);--t-pagina:clamp(3.5rem,9vw,8.5rem);--t-secao:clamp(1.875rem,3.2vw,2.75rem);--t-bloco:1.375rem;--t-corpo:1.0625rem;--t-menor:1rem;--t-nota:.9375rem;
+  /* Espaço, sempre em múltiplos de 4 */
+  --lado:clamp(16px,4vw,56px);--secao:clamp(64px,7vw,96px);
+  /* Cantos e sombra */
+  --r-g:28px;--r-m:20px;--r-p:14px;--r-pilula:999px;
+  --sombra:0 10px 30px rgb(21 23 26/.16);--sombra-g:0 18px 40px rgb(21 23 26/.28);
+}
+@media(max-width:700px){:root{--r-g:24px;--r-m:18px}}

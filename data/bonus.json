@@ -1,0 +1,23 @@
+{
+  "Damage": "aumenta o dano",
+  "Crit Chance": "acerta mais críticos",
+  "Crit Damage": "deixa o crítico mais forte",
+  "Penetration": "fura parte da defesa",
+  "Slash Damage": "aumenta o dano de corte",
+  "Pierce Damage": "aumenta o dano de perfuração",
+  "Blunt Damage": "aumenta o dano de impacto",
+  "Skill Cooldown": "recarrega as skills mais rápido",
+  "SP Regen": "recupera SP mais rápido",
+  "SP Max": "aumenta o SP máximo",
+  "Max HP": "aumenta a vida máxima",
+  "HP Regen": "regenera vida com o tempo",
+  "Healing": "melhora a cura",
+  "Resist": "reduz o dano recebido",
+  "Blunt Resist": "reduz o dano de impacto recebido",
+  "Posture Reduction": "protege a postura",
+  "Parry": "melhora o parry",
+  "Speed": "deixa você mais rápido",
+  "Drop Luck": "aumenta a sorte nos drops",
+  "Taming Luck": "aumenta a sorte ao domesticar",
+  "Mining Luck": "aumenta a sorte na mineração"
+}

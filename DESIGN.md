@@ -1,60 +1,67 @@
-# DESIGN.md · AEON Wiki
+# Design da AEON Wiki
 
-Direção: **Emblema da guilda**. Grafite e prata, como o ícone do servidor no Discord. O emblema é a peça principal; o resto é silencioso, feito de linhas e tabelas, para consulta rápida no meio do jogo. Só existe tema escuro.
+Direção: **cada andar é um destino**. Papel claro, letra pesada, paisagens ilustradas e cor com função. O site parece um menu de jogo, não um painel.
 
-Origem das escolhas: o ícone do servidor, os mapas do jogo e o público (jogadores consultando no celular ou numa segunda tela). Nenhum site foi usado como modelo visual; o catálogo de equipamentos segue a organização de dados do link-start.co.
+Os valores ficam em `css/tokens.css`. No CSS use sempre a variável, nunca o valor solto.
 
-## Cor
+## Cores
 
-| Token | Valor | Papel |
+| Variável | Valor | Papel |
 |---|---|---|
-| `--fundo` | `#23262b` | Fundo de todas as páginas |
-| `--superficie` | `#2c3036` | Modal, campos e linha em foco |
-| `--superficie-2` | `#383d45` | Hover e skeleton |
-| `--linha` | `#4a5059` | Divisórias |
-| `--linha-forte` | `#858e99` | Borda de campos e botões |
-| `--texto` | `#e9ecef` | Texto principal, títulos e links |
-| `--texto-2` | `#bcc3ca` | Texto de apoio |
-| `--texto-3` | `#a0a8b1` | Rótulos e notas |
-| `--prata` | `#e4e7ea` | Botão principal, item ativo |
-| `--placa` | `#c9cfd7` | Fundo das imagens de equipamento |
-| `--brasa` | `#f0876a` | **Só chefes** (losango no mapa, rótulo) e erros |
+| `--papel` | #F5F1E8 | Fundo das páginas |
+| `--papel-2` | #E9E3D5 | Fundo das peças, trilho das barras, item ligado do menu |
+| `--branco` | #FFFFFF | Cartões, menu e campos |
+| `--tinta` | #15171A | Texto, blocos escuros, botão neutro, tier S |
+| `--tinta-2` | #4C4F53 | Texto de apoio |
+| `--linha` / `--borda` | #CDC6B6 / #8F8877 | Divisórias / contorno de campos e botões |
+| `--vermelho` | #C4180C | Ação principal, chefe no mapa, tier Z |
 
-A brasa nunca é decoração. Se algo não é chefe nem erro, não usa brasa.
+**Tiers:** Z vermelho, S tinta, A #E2A32A, B #A9BCE3, C #D3CBBA. A letra do tier sempre aparece, a cor nunca vai sozinha.
 
-## Tipografia
+**Andares** (em `data/andares/indice.json`): 1 #3B7420, 2 #A94B14, 3 #1D6647, 35 #3B589F.
 
-- **Zen Antique** (400): nome da guilda, títulos de página e de modal. Nunca em texto corrido.
-- **Zen Kaku Gothic New** (400 e 700): todo o resto.
-- Escala: 14, 16, 18, 22, 28, 40, 64 px e o título da capa (até 120 px). Texto corrido em 16 px ou mais, no máximo 68 caracteres por linha.
-- As fontes ficam em `fontes/`, com as licenças (SIL OFL).
+**Funções de build** (em `data/config.json`): dano #15171A, crítico #EDB42F, tanque #1D6647, suporte #3B589F, profissão #A94B14.
 
-## Espaço e forma
+A cor do andar ou da função entra pela variável `--cor`, e o texto por cima usa `--sobre`. O site escolhe texto claro ou escuro sozinho.
 
-- Escala de 4: 4, 8, 12, 16, 24, 32, 48, 72, 96.
-- Largura máxima do conteúdo: 1200 px.
-- Cantos retos. Sem sombra e sem degradê.
-- Conteúdo em listas e tabelas com linhas finas, não em cards. A exceção é a vitrine de equipamentos, onde a imagem é o que a pessoa procura; mesmo lá não há caixa, borda nem sombra em volta.
+## Letra
 
-## Componentes
+- **Schibsted Grotesk**: títulos (800 e 900), botões, números e interface. Títulos grandes usam espaço apertado entre letras.
+- **Source Serif 4** (classe `.leitura`): o que se lê com calma, como efeitos e explicações. No mínimo 17 px.
+- **Zen Kaku Gothic New 900**: só o nome 「イオン」. O arquivo tem apenas esses caracteres.
 
-- **Botão principal**: fundo prata, texto grafite. Um por área.
-- **Botão secundário**: borda `--linha-forte`, fundo transparente.
-- **Linha clicável**: a linha inteira abre o modal; hover em `--superficie`.
-- **Ponto do mapa**: círculo = cidade, ponto pequeno = zona, losango brasa = zona com chefe.
-- **Selo**: texto com forma, sem cor. Cheio = validada pelo servidor; contorno = sugestão; sublinhado = wiki; tracejado = pendente.
-- **Modal**: painel lateral no desktop e folha de baixo no celular. Fecha com Esc, clique fora ou botão. Tem link próprio.
-- **Placa**: retângulo prata (3:2) que recebe a imagem da peça, com a letra do tier no canto. Sem imagem, a placa fica grafite com o símbolo do espaço. Nunca use imagem de outra peça no lugar.
-- **Vitrine**: grade de placas, 2 colunas no celular e 5 no desktop. Embaixo da placa: nome, tipo com nível e andar, números.
-- **Linha de peça**: placa pequena à esquerda; nome, bônus e origem à direita. Em negrito, só os bônus que a build procura.
-- **Skeleton**: repete o formato do conteúdo que vai entrar.
-- Alvo de toque: 44 px (pontos do mapa: 32 px, com a lista de zonas como alternativa).
-- Foco visível: contorno prata de 2 px, afastado 3 px.
+Texto corrido tem 17 px ou mais e nenhum texto fica abaixo de 14 px. Só a primeira letra dos títulos é maiúscula.
 
-## Imagens e movimento
+## Forma e espaço
 
-- Mapas: arquivos originais em `img/mapas/`, exibidos em prata por filtro CSS.
-- Equipamentos: arquivos originais em `img/itens/`, em cor (a cor identifica a peça), assentados na placa com `mix-blend-mode: multiply`.
-- Símbolos: `img/simbolos.svg`. Os das classes são os mesmos sinais usados nos cargos do Discord; os `esp-*` são os espaços de equipamento.
-- Sem emoji, foto ou ilustração genérica.
-- Movimento: a agulha do emblema se acomoda ao abrir a página inicial e o modal desliza. Mais nada. Tudo desliga com `prefers-reduced-motion`.
+- Cantos: paisagens e janelas 28 px, cartões e painéis 20 px, campos e placas 14 px, botões em pílula.
+- Espaços em múltiplos de 4. Entre seções, de 64 a 96 px (`--secao`).
+- Sombra só no que flutua (menu, busca, cartões de andar, janela) e nas peças recortadas.
+- O título de seção tem uma linha que vai até o link da direita (`.cab`).
+
+## Imagens
+
+- **Paisagens** (`img/paisagens/`): ilustrações 3D feitas para esta wiki, uma por andar, em duas versões (larga e `-alto`). Não são cenas do jogo.
+- **Peças** (`img/itens/`): imagem do jogo com o fundo recortado. Sem imagem, aparece o símbolo do espaço.
+- **Mapas** (`img/mapas/`): mapas do jogo recoloridos com a paleta de cada andar.
+- **Símbolos** (`img/simbolos.svg`): emblema, classes e espaços de equipamento.
+
+## Peças da interface
+
+- **Topo da página**: cada página tem o seu (paisagem, preto, amarelo, azul ou vermelho), para não ficarem iguais.
+- **Botões**: vermelho para a ação principal da tela, tinta para ação neutra, contorno para as outras.
+- **Pílulas** (`.chip`): filtros. A ligada fica em tinta.
+- **Janela de detalhes**: à esquerda, quem ou o que é, com a cor do tier ou do andar. À direita, a resposta, sempre começando por "Onde cai" ou "O que faz".
+- **Barras de atributo**: o texto embaixo diz o que significa a barra cheia.
+- **Selos**: tracejado quer dizer pendente de validação.
+
+## Acessibilidade
+
+- Contraste mínimo de 4,5:1 nos textos.
+- Alvos de toque com 44 px ou mais, fora links no meio do texto e pontos do mapa (32 px, que também estão na lista de zonas).
+- Tudo funciona pelo teclado, com contorno visível. A tecla `/` abre a busca.
+- Quem pede menos movimento no sistema não vê animações.
+
+## Evitar
+
+Degradê decorativo, vidro fosco, emoji como ícone, texto em caixa alta com letras espaçadas, etiqueta em cima de todo título, cartão com borda colorida de um lado só e texto de enfeite que não ajuda ninguém a jogar.

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memórias · AEON Wiki</title>
+  <meta name="description" content="O efeito de cada memória de LinkStart e onde ela cai.">
+  <meta name="theme-color" content="#F5F1E8">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AEON Wiki">
+  <meta property="og:title" content="Memórias · AEON Wiki">
+  <meta property="og:description" content="O efeito de cada memória de LinkStart e onde ela cai.">
+  <meta property="og:image" content="https://rafaelbmendonca.github.io/wikiAeon/img/previa.png">
+  <meta property="og:url" content="https://rafaelbmendonca.github.io/wikiAeon/memorias.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/paisagens/andar-3.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-pagina="memorias">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="barra-menu">
+      <a class="marca" href="index.html" aria-label="AEON, página inicial"><svg class="sim" aria-hidden="true"><use href="img/simbolos.svg#emblema"/></svg>AEON</a>
+      <button class="btn btn--tinta menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="andares.html">Andares</a>
+        <a href="arsenal.html">Arsenal</a>
+        <a href="memorias.html" aria-current="page">Memórias</a>
+        <a href="builds.html">Builds</a>
+        <a href="calculadora.html">Calculadora</a>
+        <a href="regras.html">Regras</a>
+        <a class="so-celular" data-href="discordConvite" href="https://discord.gg/mMVj8qZWc2" target="_blank" rel="noopener">Entrar no Discord</a>
+      </nav>
+      <button class="redondo redondo--limpo" type="button" data-buscar aria-label="Buscar na wiki"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 5 5"/></svg></button>
+      <a class="btn btn--tinta discord" data-href="discordConvite" href="https://discord.gg/mMVj8qZWc2" target="_blank" rel="noopener">Discord</a>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="heroi heroi--memorias"><img src="img/paisagens/andar-3.webp" alt="" width="1600" height="1000"><div class="heroi__pe"><div class="placa-titulo"><h1>Memórias</h1><p class="leitura">O que cada uma faz e onde ela cai.</p></div></div></section>
+    <div class="larg">
+      <div class="barra-filtro"><div class="chips" id="m-filtro" role="group" aria-label="Função"></div>
+        <form class="campo-busca campo-busca--p" role="search"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 5 5"/></svg><label class="sr" for="m-q">Buscar memória</label><input id="m-q" type="search" placeholder="Nome ou efeito, como cura" autocomplete="off"></form></div>
+      <p class="sr" id="m-conta" role="status"></p>
+      <div id="lista"></div>
+      <div class="vazio" id="m-vazio" hidden><p>Nenhuma memória com esses filtros.</p><button class="btn" type="button" id="m-limpar">Limpar filtros</button></div>
+      <section class="sec" id="sem"></section>
+      <section class="sec" id="regras-memorias"></section>
+    </div>
+  </main>
+
+  <footer class="rodape larg">
+    <p>Atualizado em <span data-txt="data"></span>. <span data-txt="nivelMaximoNota"></span></p>
+    <p>Dados técnicos, mapas e imagens do jogo via <a data-href="wikiReferencia" href="https://link-start.co/wiki" target="_blank" rel="noopener">link-start.co</a>, site feito por fãs. Paisagens ilustradas para esta wiki. A AEON não tem vínculo com o jogo.</p>
+  </footer>
+
+  <dialog class="janela" id="janela" aria-labelledby="janela-titulo">
+    <button class="redondo redondo--tinta janela__x" type="button" id="janela-fechar" aria-label="Fechar"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    <div class="janela__rolo" id="janela-rolo">
+      <div class="capa" id="janela-capa">
+        <div id="janela-fundo"></div>
+        <div class="capa__t"><p id="janela-tipo"></p><h2 id="janela-titulo" tabindex="-1"></h2><p id="janela-sub"></p></div>
+        <div id="janela-fig"></div>
+      </div>
+      <div class="janela__lado" id="janela-lado">
+        <div class="janela__acoes"><button class="btn btn--linha" type="button" id="janela-voltar" hidden>Voltar</button><button class="btn btn--linha" type="button" id="janela-copiar">Copiar link</button><span id="janela-extra"></span></div>
+        <div class="janela__corpo" id="janela-corpo"></div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="busca-janela" id="busca-janela" aria-label="Buscar na wiki">
+    <form class="campo-busca" role="search"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="Buscar na wiki" placeholder="Arma, memória, chefe ou NPC" autocomplete="off"><button class="redondo redondo--limpo" type="button" data-fechar aria-label="Fechar a busca"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
+    <div class="res" hidden></div>
+  </dialog>
+  <p class="sr" role="status" id="aviso-leitor"></p>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <noscript><p class="larg">Esta wiki precisa de JavaScript para mostrar os dados.</p></noscript>
+</body>
+</html>

@@ -1,6 +1,7 @@
 [
   {
     "id": "guerreiro-dps",
+    "capa": "Crimson Blade",
     "nome": "Guerreiro de Dano",
     "classe": "guerreiro",
     "arquetipos": [
@@ -58,6 +59,7 @@
   },
   {
     "id": "guerreiro-critico",
+    "capa": "Regina's Sting",
     "nome": "Guerreiro Crítico",
     "classe": "guerreiro",
     "arquetipos": [
@@ -113,6 +115,7 @@
   },
   {
     "id": "ladrao-critico",
+    "capa": "Heartsplinter",
     "nome": "Ladrão Crítico",
     "classe": "ladrao",
     "arquetipos": [
@@ -172,6 +175,7 @@
   },
   {
     "id": "sobrevivente-tank",
+    "capa": "Pagoda Shield",
     "nome": "Sobrevivente Tanque",
     "classe": "sobrevivente",
     "arquetipos": [
@@ -235,6 +239,7 @@
   },
   {
     "id": "comandante-suporte",
+    "capa": "Heartskewer",
     "nome": "Comandante de Party",
     "classe": "comandante",
     "arquetipos": [
@@ -285,6 +290,7 @@
   },
   {
     "id": "domador-familiar",
+    "capa": "Heartrend",
     "nome": "Domador com Familiar",
     "classe": "domador",
     "arquetipos": [
@@ -328,6 +334,7 @@
   },
   {
     "id": "estrategista-penetracao",
+    "capa": "Hisui",
     "nome": "Estrategista",
     "classe": "estrategista",
     "arquetipos": [
@@ -368,6 +375,7 @@
   },
   {
     "id": "ferreiro-forja",
+    "capa": "Kingsmaul",
     "nome": "Ferreiro de Forja",
     "classe": "ferreiro",
     "arquetipos": [
@@ -405,6 +413,7 @@
   },
   {
     "id": "alquimista-pocoes",
+    "capa": "Heartskewer",
     "nome": "Alquimista",
     "classe": "alquimista",
     "arquetipos": [
@@ -440,6 +449,7 @@
   },
   {
     "id": "sobrevivente-hibrido",
+    "capa": "Heartsplinter",
     "nome": "Sobrevivente Tanque Híbrido",
     "classe": "sobrevivente",
     "arquetipos": [
@@ -497,6 +507,7 @@
   },
   {
     "id": "ladrao-critico-hibrido",
+    "capa": "Regina's Sting",
     "nome": "Ladrão Crítico Híbrido",
     "classe": "ladrao",
     "arquetipos": [
@@ -559,6 +570,7 @@
   },
   {
     "id": "domador-combate",
+    "capa": "Kingsmaul",
     "nome": "Domador de Combate",
     "classe": "domador",
     "arquetipos": [
@@ -616,6 +628,7 @@
   },
   {
     "id": "mestre-taming-command",
+    "capa": "Crimson Blade",
     "nome": "Mestre dos Truques: Domesticação e Comando",
     "classe": "mestre",
     "arquetipos": [

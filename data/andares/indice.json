@@ -1,6 +1,6 @@
 [
-  {"numero": 1, "cidade": "Town of Beginnings", "especial": false, "chefe": "Illfang the Kobold Lord", "chefeNivel": 12, "nivelMonstros": "1–11", "monstros": 26, "chefes": 3, "npcs": 32},
-  {"numero": 2, "cidade": "Urbus", "especial": false, "chefe": "Asterius the Taurus King", "chefeNivel": 20, "nivelMonstros": "11–19", "monstros": 8, "chefes": 5, "npcs": 28},
-  {"numero": 3, "cidade": "Kales'Oh", "especial": false, "chefe": "Nerius the Evil Treant", "chefeNivel": 40, "nivelMonstros": "20–34", "monstros": 18, "chefes": 3, "npcs": 60},
-  {"numero": 35, "cidade": "Myujen", "especial": true, "chefe": "Nicholas the Renegade", "chefeNivel": 42, "nivelMonstros": "30–40", "monstros": 6, "chefes": 2, "npcs": 25}
+  {"numero": 1, "cor": "#3B7420", "tema": "Campos, florestas e kobolds.", "cidade": "Town of Beginnings", "especial": false, "chefe": "Illfang the Kobold Lord", "chefeNivel": 12, "nivelMonstros": "1–11", "monstros": 26, "chefes": 3, "npcs": 32},
+  {"numero": 2, "cor": "#A94B14", "tema": "Savana, minas e tauros.", "cidade": "Urbus", "especial": false, "chefe": "Asterius the Taurus King", "chefeNivel": 20, "nivelMonstros": "11–19", "monstros": 8, "chefes": 5, "npcs": 28},
+  {"numero": 3, "cor": "#1D6647", "tema": "Floresta na névoa, elfos e treants.", "cidade": "Kales'Oh", "especial": false, "chefe": "Nerius the Evil Treant", "chefeNivel": 40, "nivelMonstros": "20–34", "monstros": 18, "chefes": 3, "npcs": 60},
+  {"numero": 35, "cor": "#3B589F", "tema": "Vila na neve, no evento de Natal.", "cidade": "Myujen", "especial": true, "chefe": "Nicholas the Renegade", "chefeNivel": 42, "nivelMonstros": "30–40", "monstros": 6, "chefes": 2, "npcs": 25}
 ]

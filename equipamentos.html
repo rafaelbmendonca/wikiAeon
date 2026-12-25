@@ -3,90 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Equipamentos · AEON Wiki</title>
-  <meta name="description" content="Todas as armas, armaduras e acessórios de LinkStart, com onde conseguir cada um, e o conjunto sugerido para cada build da AEON.">
-  <meta name="theme-color" content="#23262b">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="AEON Wiki">
-  <meta property="og:title" content="Equipamentos · AEON Wiki">
-  <meta property="og:description" content="Todas as armas, armaduras e acessórios de LinkStart, com onde conseguir cada um, e o conjunto sugerido para cada build da AEON.">
-  <meta property="og:image" content="https://rafaelbmendonca.github.io/wikiAeon/img/previa.png">
-  <meta property="og:url" content="https://rafaelbmendonca.github.io/wikiAeon/equipamentos.html">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
-  <link rel="preload" href="fontes/zen-antique-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fontes/zen-kaku-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
+  <title>AEON Wiki</title>
+  <meta name="robots" content="noindex">
+  <!-- Página antiga. Continua aqui para os links já colados no Discord funcionarem. -->
+  <script>
+    var p = new URLSearchParams(location.search), b = p.get("build"), n = p.get("nivel");
+    var porBuild = p.get("aba") === "builds"; p.delete("aba");
+    location.replace((porBuild ? (b ? "build.html?id=" + encodeURIComponent(b) + (n ? "&nivel=" + encodeURIComponent(n) : "") : "builds.html") : "arsenal.html" + (p.toString() ? "?" + p : "")) + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0;url=arsenal.html"></noscript>
 </head>
-<body data-pagina="equipamentos">
-  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-  <header class="topo">
-    <div class="larg">
-      <a class="marca" href="index.html" aria-label="AEON, página inicial"><svg aria-hidden="true"><use href="img/simbolos.svg#emblema"/></svg>AEON</a>
-      <button class="btn menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-      <nav class="nav" id="nav" aria-label="Principal">
-        <a href="andares.html">Andares</a>
-        <a href="classes.html">Classes</a>
-        <a href="builds.html">Builds</a>
-        <a href="calculadora.html">Calculadora</a>
-        <a href="mecanicas.html">Mecânicas</a>
-        <a href="equipamentos.html" aria-current=page>Equipamentos</a>
-        <a href="regras.html">Regras</a>
-        <a class="btn" data-href="discordConvite" href="#" target="_blank" rel="noopener">Entrar no Discord</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="conteudo" tabindex="-1">
-    <div class="larg cab">
-      <h1>Equipamentos</h1>
-      <p class="apoio">Todas as peças do jogo e onde conseguir cada uma. Em Por build, veja o conjunto sugerido para o seu nível.</p>
-    </div>
-    <div class="larg" style="padding-bottom:72px">
-      <div class="abas" id="abas" role="tablist" aria-label="Equipamentos">
-        <button type="button" role="tab" id="t-catalogo" aria-controls="p-catalogo" aria-selected="true">Catálogo</button>
-        <button type="button" role="tab" id="t-builds" aria-controls="p-builds" aria-selected="false" tabindex="-1">Por build</button>
-      </div>
-      <div id="p-catalogo" role="tabpanel" aria-labelledby="t-catalogo" class="painel">
-        <div class="filtros filtros--cat" role="group" aria-label="Filtros">
-          <label class="rot">Buscar<input class="campo" id="f-q" type="search" placeholder="Nome, bônus ou quem derruba" autocomplete="off"></label>
-          <label class="rot">Tipo<select class="campo" id="f-tipo"><option value="">Todos</option></select></label>
-          <label class="rot">Tier<select class="campo" id="f-tier"><option value="">Todos</option><option>Z</option><option>S</option><option>A</option><option>B</option><option>C</option><option value="sem">Sem tier</option></select></label>
-          <label class="rot">Andar<select class="campo" id="f-andar"><option value="">Todos</option></select></label>
-          <label class="rot">Ordenar por<select class="campo" id="f-ordem"><option value="">Tier</option><option value="nivel">Nível, do menor</option><option value="nivel-desc">Nível, do maior</option><option value="ataque">Ataque</option><option value="nome">Nome</option></select></label>
-        </div>
-        <p class="nota bl" id="conta" role="status"></p>
-        <ul class="vitrine" id="grade"></ul>
-        <div id="vazio" hidden class="bl"><p>Nenhuma peça com esses filtros.</p><button class="btn bl" type="button" id="limpar">Limpar filtros</button></div>
-        <button class="btn mais" type="button" id="mais" hidden>Mostrar mais peças</button>
-      </div>
-      <div id="p-builds" role="tabpanel" aria-labelledby="t-builds" class="painel" hidden>
-        <div class="escolha">
-          <label class="rot">Build<select class="campo" id="c-build"></select></label>
-          <div class="rot"><span id="r-nivel">Seu nível</span><div class="abas" id="c-nivel-abas" role="group" aria-labelledby="r-nivel"></div></div>
-        </div>
-        <div id="conjunto"></div>
-      </div>
-    </div>
-  </main>
-
-  <footer class="rodape">
-    <div class="larg">
-      <p>Atualizado em <span data-txt="data"></span>. <span data-txt="nivelMaximoNota"></span></p>
-      <p>Dados técnicos, mapas e imagens do jogo via <a data-href="wikiReferencia" href="https://link-start.co/wiki" target="_blank" rel="noopener">link-start.co</a>, site feito por fãs. Esta wiki é da guilda AEON e não tem vínculo com o jogo.</p>
-    </div>
-  </footer>
-
-  <dialog id="modal" aria-labelledby="modal-titulo">
-    <div class="m__t">
-      <div><p class="m__k" id="modal-tipo"></p><h2 id="modal-titulo" tabindex="-1"></h2></div>
-      <button class="btn m__x" type="button" id="modal-fechar" aria-label="Fechar">×</button>
-    </div>
-    <div class="m__c" id="modal-corpo"></div>
-    <div class="m__p" id="modal-pe"></div>
-  </dialog>
-  <p class="sr" role="status" id="aviso-leitor"></p>
-  <div class="toast" id="toast" role="status" hidden></div>
-  <script src="js/app.js"></script>
-</body>
+<body><p>Esta página mudou de lugar. <a href="arsenal.html">Abrir a página nova</a></p></body>
 </html>

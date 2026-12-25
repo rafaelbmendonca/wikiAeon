@@ -11,30 +11,30 @@
     "pontos": 5,
     "aCadaNiveis": 10
   },
-  "atualizadoEm": "2026-12-23",
+  "atualizadoEm": "2026-12-25",
   "arquetipos": [
     {
-      "id": "dps",
+      "id": "dps", "curto": "Dano", "cor": "#15171A",
       "nome": "Dano (DPS)",
       "descricao": "Maximiza dano por golpe e por skill."
     },
     {
-      "id": "tank",
+      "id": "tank", "curto": "Tanque", "cor": "#1D6647",
       "nome": "Vida / Sobrevivência (Tank)",
       "descricao": "HP, resistência e cura para aguentar a linha de frente."
     },
     {
-      "id": "critico",
+      "id": "critico", "curto": "Crítico", "cor": "#EDB42F",
       "nome": "Crítico",
       "descricao": "Chance e dano crítico, sangramento a partir de críticos."
     },
     {
-      "id": "suporte",
+      "id": "suporte", "curto": "Suporte", "cor": "#3B589F",
       "nome": "Suporte / Party",
       "descricao": "Buffs de grupo, redução de dano e geração de SP."
     },
     {
-      "id": "utilidade",
+      "id": "utilidade", "curto": "Profissão", "cor": "#A94B14",
       "nome": "Utilidade / Profissão",
       "descricao": "Forja, poções, familiares e informação."
     }

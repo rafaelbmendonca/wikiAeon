@@ -1,0 +1,6 @@
+{
+  "destaque": "Kurenai",
+  "dropsRaros": ["Fairylight", "Blade of Grass", "Crimson Blade", "Heartrend", "Kingsmaul"],
+  "memorias": ["Final Stand", "Whiteout", "Heartsap", "King's Hammer", "Bloodletting", "Taurus Roar"],
+  "builds": ["ladrao-critico", "guerreiro-dps", "sobrevivente-tank", "comandante-suporte"]
+}
