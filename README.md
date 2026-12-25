@@ -154,14 +154,6 @@ O nível máximo fica em `data/config.json` (`nivelMaximo`). Quando o jogo aumen
 
 Divergências entre a wiki externa e o servidor ficam em `data/regras.json` (`divergencias`). Se a lista estiver vazia, a seção não aparece.
 
-## Publicar no GitHub Pages
-
-1. Crie um repositório no GitHub e envie todos os arquivos desta pasta (mantendo as subpastas).
-2. No repositório, vá em Settings > Pages.
-3. Em "Build and deployment", escolha "Deploy from a branch", branch `main` e pasta `/ (root)`. Salve.
-4. Em alguns minutos o site fica disponível em `https://SEU-USUARIO.github.io/NOME-DO-REPO/`.
-
-Para editar depois: abra o arquivo em `data/` no GitHub, clique no lápis, edite e faça commit. O site atualiza sozinho.
 
 ## Testar localmente
 
